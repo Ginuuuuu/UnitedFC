@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, DM_Sans, League_Spartan, Parisienne } from "next/font/google";
 import type { ReactNode } from "react";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -50,7 +52,11 @@ export default function RootLayout({
       lang="en"
       className={`${leagueSpartan.variable} ${dmSans.variable} ${bebasNeue.variable} ${parisienne.variable}`}
     >
-      <body className="min-h-screen bg-background font-body text-text antialiased">{children}</body>
+      <body className="flex min-h-screen flex-col bg-background font-body text-text antialiased">
+        <Navbar />
+        <div className="flex-1">{children}</div>
+        <Footer />
+      </body>
     </html>
   );
 }
