@@ -1,19 +1,45 @@
 @import "tailwindcss";
 
 :root {
-  --color-background: #ffffff;
-  --color-background-alt: #f5f2ef;
+  --color-background: #0d0d0f;
+  --color-navbar: #151518;
+  --color-surface: #1e1e22;
   --color-primary: #5a0008;
+  --color-primary-hover: #78000b;
   --color-accent: #c79a72;
-  --color-text: #242124;
+  --color-heading: #f5f2ef;
+  --color-text: #a6a1a3;
+  --color-divider: #383438;
+
+  --container-max: 1152px;
+  --section-padding-x: 1.5rem;
+  --section-padding-y: 4rem;
+  --navbar-height: 64px;
+  --hero-title-size: 3.5rem;
+  --section-title-size: 2.25rem;
+  --stat-value-size: 3.75rem;
+  --body-size: 1rem;
 }
+
+@import "../styles/responsive/mobile.css";
+@import "../styles/responsive/hd-720.css";
+@import "../styles/responsive/fhd-1080.css";
+@import "../styles/responsive/qhd-2k.css";
+@import "../styles/responsive/uhd-4k.css";
+@import "../styles/responsive/uhd-6k.css";
+@import "../styles/responsive/uhd-8k.css";
+@import "../styles/responsive/uhd-16k.css";
 
 @theme inline {
   --color-background: var(--color-background);
-  --color-background-alt: var(--color-background-alt);
+  --color-navbar: var(--color-navbar);
+  --color-surface: var(--color-surface);
   --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
   --color-accent: var(--color-accent);
+  --color-heading: var(--color-heading);
   --color-text: var(--color-text);
+  --color-divider: var(--color-divider);
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
@@ -27,6 +53,7 @@
     background-color: var(--color-background);
     color: var(--color-text);
     font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
   }
 
   body {
@@ -44,6 +71,6 @@
   h5,
   h6 {
     font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
-    color: var(--color-text);
+    color: var(--color-heading);
   }
 }

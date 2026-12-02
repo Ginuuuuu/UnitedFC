@@ -1,0 +1,13 @@
+/* 16K Display View (14000px and above, centered around 15360x8640) */
+@media screen and (min-width: 14000px) {
+  :root {
+    --container-max: 7680px;
+    --section-padding-x: 16rem;
+    --section-padding-y: 22rem;
+    --navbar-height: 220px;
+    --hero-title-size: 24rem;
+    --section-title-size: 13rem;
+    --stat-value-size: 19rem;
+    --body-size: 4.5rem;
+  }
+}

@@ -1,0 +1,13 @@
+/* 1080p Full HD View (1600px to 2399.98px, centered around 1920x1080) */
+@media screen and (min-width: 1600px) and (max-width: 2399.98px) {
+  :root {
+    --container-max: 1360px;
+    --section-padding-x: 3rem;
+    --section-padding-y: 5.5rem;
+    --navbar-height: 68px;
+    --hero-title-size: 4.5rem;
+    --section-title-size: 2.625rem;
+    --stat-value-size: 4.25rem;
+    --body-size: 1.0625rem;
+  }
+}

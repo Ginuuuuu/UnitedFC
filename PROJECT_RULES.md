@@ -8,24 +8,27 @@ This document is the permanent development guideline for all future development 
 
 ### Approved Colour Palette
 
-The five colours below are the **only** permitted brand colours in the project:
+The colours below are the **only** permitted brand colours in the project:
 
-| Purpose            | Colour         | Hex       | CSS Variable             |
-| ------------------ | -------------- | --------- | ------------------------ |
-| Primary Background | White          | `#FFFFFF` | `--color-background`     |
-| Alternate Sections | Warm Off-white | `#F5F2EF` | `--color-background-alt` |
-| Primary Brand      | Deep Burgundy  | `#5A0008` | `--color-primary`        |
-| Gold Accents       | Muted Gold     | `#C79A72` | `--color-accent`         |
-| Typography         | Charcoal       | `#242124` | `--color-text`           |
+| Element                  | Colour           | Hex       | CSS Variable            |
+| ------------------------ | ---------------- | --------- | ----------------------- |
+| Main page background     | Obsidian Black   | `#0D0D0F` | `--color-background`    |
+| Navbar                   | Charcoal Surface | `#151518` | `--color-navbar`        |
+| Surface token (reserved) | Deep Slate       | `#1E1E22` | `--color-surface`       |
+| Primary buttons          | Deep Burgundy    | `#5A0008` | `--color-primary`       |
+| Button hover             | Crimson Burgundy | `#78000B` | `--color-primary-hover` |
+| Highlights / icons       | Muted Gold       | `#C79A72` | `--color-accent`        |
+| Main headings            | Warm Off-white   | `#F5F2EF` | `--color-heading`       |
+| Paragraphs               | Muted Ash        | `#A6A1A3` | `--color-text`          |
+| Dividers                 | Subtle Slate     | `#383438` | `--color-divider`       |
 
-- Always reference colours through centralized CSS variables or their mapped Tailwind theme tokens (`bg-background`, `bg-background-alt`, `text-primary`, `bg-primary`, `text-accent`, `text-text`, etc.).
+- Always reference colours through centralized CSS variables or their mapped Tailwind theme tokens (`bg-background`, `bg-navbar`, `bg-primary`, `hover:bg-primary-hover`, `text-accent`, `text-heading`, `text-text`, `bg-divider`, `divide-divider`).
+- **Strictly do not use boxed cards or element outlines anywhere on the website.**
 - Never introduce additional brand colours, arbitrary Tailwind colour values, or inline hex values in components.
-- Never use gradients unless explicitly approved in a future design phase.
-- Use opacity variations of approved colours only when necessary while maintaining contrast and readability.
 
 ### Approved Typography System
 
-The four Google Font families below are the **only** approved fonts in the project, loaded centrally via `next/font/google` in `src/app/layout.tsx`:
+The four Google Font families below are the **only** approved fonts in the project, loaded centrally via `next/font/google` in `src/app/layout.jsx`:
 
 | Role              | Font Family    | Weights            | CSS Variable     |
 | ----------------- | -------------- | ------------------ | ---------------- |
@@ -43,16 +46,17 @@ The four Google Font families below are the **only** approved fonts in the proje
 
 - Follow the established Next.js App Router directory structure under `src/`:
   - `src/app/` — route segments, layouts, global styles, and API route handlers.
-  - `src/components/` — reusable UI and layout components separated by responsibility.
+  - `src/components/` — reusable UI, home, and layout components separated by responsibility.
   - `src/config/` — centralized site and navigation configuration.
   - `src/constants/` — shared immutable route and design constants.
+  - `src/data/` — structured content data separated from presentation components.
+  - `src/hooks/` — reusable client hooks.
   - `src/lib/` — server-only infrastructure modules (`redis`, `postgres`) isolated from UI components.
   - `src/schemas/` — Zod runtime validation schemas.
-  - `src/types/` — shared TypeScript interfaces and inferred schema types.
 - Keep business logic, validation schemas, and infrastructure connections separate from React UI components.
 - Never expose server credentials (`REDIS_URL`, `DATABASE_URL`, PostgreSQL credentials) to client-side code.
 - Keep configuration centralized and avoid duplicating constants or settings across files.
-- Use strict TypeScript across the codebase.
+- Use JavaScript (`.js` / `.jsx`) consistently across the codebase.
 
 ---
 
@@ -61,7 +65,6 @@ The four Google Font families below are the **only** approved fonts in the proje
 - Write human-readable code with clear, descriptive variable, function, and file names.
 - Avoid unnecessary abbreviations, overly clever one-liners, and speculative abstractions.
 - Keep functions small, focused, and shallowly nested with early returns.
-- Define explicit reusable TypeScript types instead of using `any`.
 - Avoid duplicating logic or configurations.
 - Keep imports organized and maintain consistent formatting with Prettier and ESLint.
 - Add comments only where the intent or non-obvious rationale genuinely needs explanation.
@@ -75,7 +78,7 @@ The four Google Font families below are the **only** approved fonts in the proje
 - Always inspect existing files and configuration before modifying anything.
 - Never overwrite or delete existing work without explicit authorization.
 - Keep changes strictly within task scope; do not make unrelated modifications or implement unrequested features.
-- Run validation checks (`npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run build`) before committing.
+- Run validation checks (`npm run lint`, `npm run format:check`, `npm run build`) before committing.
 - Update `README.md` and `PROJECT_RULES.md` whenever project architecture or conventions change.
 
 ---

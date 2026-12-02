@@ -1,0 +1,13 @@
+/* 2K QHD View (2400px to 3399.98px, centered around 2560x1440) */
+@media screen and (min-width: 2400px) and (max-width: 3399.98px) {
+  :root {
+    --container-max: 1680px;
+    --section-padding-x: 4rem;
+    --section-padding-y: 6.5rem;
+    --navbar-height: 76px;
+    --hero-title-size: 5.5rem;
+    --section-title-size: 3.25rem;
+    --stat-value-size: 5rem;
+    --body-size: 1.25rem;
+  }
+}
