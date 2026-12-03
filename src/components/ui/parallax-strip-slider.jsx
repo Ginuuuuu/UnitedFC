@@ -173,6 +173,7 @@ export default function ParallaxStripSlider({
   showControls = true,
   accentColor = "#ffffff",
   backgroundColor = "#0b0b0c",
+  onSlideChange,
 }) {
   const [current, setCurrent] = useState(0);
   const [incoming, setIncoming] = useState(null);
@@ -193,8 +194,9 @@ export default function ParallaxStripSlider({
       isAnimating.current = true;
       setDirection(transitionDirection);
       setIncoming(next);
+      onSlideChange?.(next);
     },
-    [current, total],
+    [current, total, onSlideChange],
   );
 
   const onNext = useCallback(() => goTo((current + 1) % total, "next"), [current, total, goTo]);

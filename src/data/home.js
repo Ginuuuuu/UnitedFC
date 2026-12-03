@@ -11,16 +11,38 @@ export const HERO_DATA = {
   revealImage: "/images/hero-stadium.jpg",
 };
 
-export const ABOUT_DATA = {
-  eyebrow: "Club News • Dec 2026",
-  title: "UnitedFC Prepares for Inaugural DIVUP5 Season",
-  description:
-    "United Thamizhagam FC steps onto the pitch for a ten-match competitive campaign — building squad chemistry, tactical discipline, and matchday culture from day one.",
-  ctaLabel: "Follow the Campaign",
-  ctaHref: ROUTES.DIVUP,
-  image: "/images/news-pitch.jpg",
-  imageAlt: "UnitedFC match football on the pitch ahead of the DIVUP5 kickoff",
-};
+export const ABOUT_SLIDES = [
+  {
+    eyebrow: "Club News • Dec 2026",
+    title: "UnitedFC Prepares for Inaugural DIVUP5 Season",
+    description:
+      "United Thamizhagam FC steps onto the pitch for a ten-match competitive campaign — building squad chemistry, tactical discipline, and matchday culture from day one.",
+    ctaLabel: "Follow the Campaign",
+    ctaHref: ROUTES.DIVUP,
+    src: "/images/news-pitch.jpg",
+    imageAlt: "UnitedFC match football on the pitch ahead of the DIVUP5 kickoff",
+  },
+  {
+    eyebrow: "Club News • Academy Pathway",
+    title: "UnitedFC Launches Chennai Youth Conditioning Block",
+    description:
+      "Bi-weekly tactical development sessions open for U-18 and U-21 players focused on high-tempo pressing triggers, positional rotations, and match video review.",
+    ctaLabel: "Explore News Updates",
+    ctaHref: ROUTES.NEWS,
+    src: "/images/news-academy.jpg",
+    imageAlt: "Players preparing on pitch beside match footballs for youth training",
+  },
+  {
+    eyebrow: "Club News • Road to CFA",
+    title: "Matchday Operations & Open Trial Schedule Confirmed",
+    description:
+      "Full front-office governance, volunteer touchline crews, and competitive 11-a-side selection windows lock in ahead of our next qualifying ten-match block.",
+    ctaLabel: "View Trial Schedule",
+    ctaHref: ROUTES.SQUAD,
+    src: "/images/news-chapter.jpg",
+    imageAlt: "Championship silverware and official match football on turf before kickoff",
+  },
+];
 
 export const CLUB_STATS = [
   { value: "25+", label: "Years of Glory" },
@@ -80,7 +102,7 @@ export const CLUB_VOICES = [
     name: "Mithun",
     role: "Club Captain & Defense",
     mark: "unitedfc",
-    image: "/images/voices/voice-1.png",
+    image: "/images/voices/cutout-1.png",
     segments: [
       { text: "The real ", highlight: true },
       { text: "strength of UnitedFC ", highlight: false },
@@ -94,7 +116,7 @@ export const CLUB_VOICES = [
     name: "Surya Prakash",
     role: "Deep Holding Midfielder",
     mark: "divup",
-    image: "/images/voices/voice-2.png",
+    image: "/images/voices/cutout-2.png",
     segments: [
       { text: "Every fixture ", highlight: true },
       { text: "under the floodlights ", highlight: false },
@@ -108,7 +130,7 @@ export const CLUB_VOICES = [
     name: "Dinesh Pandiyan",
     role: "First Team Goalkeeper",
     mark: "enomotia",
-    image: "/images/voices/voice-3.png",
+    image: "/images/voices/cutout-3.png",
     segments: [
       { text: "Clean sheets ", highlight: true },
       { text: "begin long before ", highlight: false },
@@ -122,7 +144,7 @@ export const CLUB_VOICES = [
     name: "Arjun Tamizh",
     role: "Sporting Strategy",
     mark: "project2047",
-    image: "/images/voices/voice-4.png",
+    image: "/images/voices/cutout-4.png",
     segments: [
       { text: "One badge ", highlight: true },
       { text: "forged from grassroots ", highlight: false },

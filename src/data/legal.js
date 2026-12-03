@@ -37,6 +37,7 @@ export const COOKIE_BANNER_DATA = {
 };
 
 export const COOKIES_PAGE_DATA = {
+  lastUpdated: "DECEMBER 2026",
   hero: {
     word: "cookies",
     description:
@@ -47,77 +48,63 @@ export const COOKIES_PAGE_DATA = {
       "Instant preference updates anytime",
     ],
   },
-  intro: {
-    eyebrow: "01 / TELEMETRY & STORAGE GOVERNANCE",
-    title: "Built Clean. No Hidden Trackers.",
-    description:
-      "United Thamizhagam FC (operated by ENOMOTIA) operates on a strict privacy-minimal architecture. Browser cookies and local storage keys are limited solely to technical stability, supporter preference memory, and anonymized club analytics.",
-    meta: [
-      { label: "LAST UPDATED", value: "DEC 2026" },
-      { label: "TRACKERS SOLD", value: "ZERO" },
-      { label: "CONSENT RECORD", value: "LOCAL ONLY" },
-      { label: "CONTROLLER", value: "ENOMOTIA" },
-    ],
-  },
   sections: [
     {
       number: "01",
-      title: "Strictly Necessary Cookies",
-      body: "These tokens keep core club features operational — including security request checks on contact & trial dispatches, route transitions, and saving your cookie consent decision under the `unitedfc_cookie_consent` key. Disabling browser storage globally may disrupt form submissions.",
+      title: "WHO IS RESPONSIBLE",
+      paragraphs: [
+        "United Thamizhagam FC (operated by ENOMOTIA at Chennai Grassroots Complex, Tamil Nadu 600001) maintains the UnitedFC website strictly as a club and competition information platform.",
+        "Questions about browser storage, cookie choices, or club digital governance can be directed to hello@unitedfc.club.",
+      ],
     },
     {
       number: "02",
-      title: "Functional Club Preferences",
-      body: "Preference storage remembers non-identifying interface choices such as your selected positional filter in the First Team Directory or active framework pillar on the DIVUP governance page so you do not lose context when switching routes.",
+      title: "STRICTLY NECESSARY STORAGE",
+      paragraphs: [
+        "Essential browser storage runs automatically to keep core website navigation, routing state, and Club Desk form submissions reliable across desktop and mobile sessions.",
+        "Your explicit cookie consent selection is stored locally inside your browser under the key unitedfc_cookie_consent so the bottom-right notice remembers your choice without repeatedly interrupting your reading.",
+      ],
     },
     {
       number: "03",
-      title: "Aggregated Matchday Analytics",
-      body: "When consented, lightweight telemetry measures page load health, match-log readership, and timeline engagement in aggregate. UnitedFC never builds individual advertising profiles or sells visitor data to third-party brokers.",
+      title: "FUNCTIONAL CLUB PREFERENCES",
+      paragraphs: [
+        "When preference storage is permitted, the website remembers non-identifying interface selections such as positional unit filters in the First Team Directory and active competition pillars across the DIVUP pages.",
+        "These local entries contain zero names, emails, or personal identifiers and never track activity outside UnitedFC pages.",
+      ],
     },
     {
       number: "04",
-      title: "Third-Party Links & Social Channels",
-      body: "Links out to club social channels (X, Instagram, LinkedIn, Facebook) navigate directly to external platforms governed by their respective cookie policies. No hidden social tracking pixels load inside UnitedFC pages without interaction.",
+      title: "MATCHDAY ANALYTICS TELEMETRY",
+      paragraphs: [
+        "If you accept optional analytics, aggregated traffic measurements record overall page load health, match-log readership trends, and navigation flow across fixtures and news dispatches.",
+        "UnitedFC never builds behavioral advertising profiles, never deploys third-party ad-network pixels, and never sells visitor metrics to data brokers.",
+      ],
     },
     {
       number: "05",
-      title: "Retention Schedule",
-      body: "Session tokens expire immediately when your browser closes. Consent choices persist locally for up to 12 months unless cleared via browser settings or updated manually through our Cookie Preferences controller below.",
+      title: "EXTERNAL SOCIAL CHANNELS",
+      paragraphs: [
+        "Links leading to UnitedFC social channels including X, LinkedIn, Instagram, and Facebook navigate directly to external services operated by independent providers.",
+        "Those external platforms set their own cookies only once you leave the UnitedFC domain and are governed entirely by their own privacy and cookie policies.",
+      ],
     },
     {
       number: "06",
-      title: "Browser & Device Controls",
-      body: "Modern browsers allow blocking or clearing site storage at any time via privacy settings. Blocking strictly necessary storage only clears saved consent choices and preference filters without affecting access to match logs or fixtures.",
+      title: "STORAGE LIFESPAN & RETENTION",
+      paragraphs: [
+        "Session-level preference states clear automatically when your browser window closes, while your stored cookie consent decision remains saved locally for up to twelve months unless reset sooner.",
+        "Aggregated operational page telemetry is periodically rotated and never persists personal IP logs alongside browser preferences.",
+      ],
     },
-  ],
-  tableTitle: "Registered Storage & Cookie Ledger",
-  tableHeaders: ["Storage Key", "Category", "Purpose", "Duration"],
-  tableRows: [
-    [
-      "unitedfc_cookie_consent",
-      "Strictly Necessary",
-      "Stores your accepted/rejected cookie categories locally",
-      "12 Months",
-    ],
-    [
-      "unitedfc_unit_filter",
-      "Club Preferences",
-      "Maintains positional unit selection in the Squad directory",
-      "Session",
-    ],
-    [
-      "unitedfc_divup_tab",
-      "Club Preferences",
-      "Preserves active sporting & governance tab on DIVUP routes",
-      "Session",
-    ],
-    [
-      "_ufc_telemetry",
-      "Match Analytics",
-      "Aggregated anonymous page performance and fixture reads",
-      "30 Days",
-    ],
+    {
+      number: "07",
+      title: "MANAGING YOUR PREFERENCES",
+      paragraphs: [
+        "You can accept, reject optional storage, or customize individual categories anytime using the Cookie Preferences control panel on this website.",
+        "You may also clear or block browser storage completely inside your browser security settings at any point without losing access to public club dispatches or fixtures.",
+      ],
+    },
   ],
   relatedLinks: [
     { label: "Privacy Policy", href: ROUTES.PRIVACY },
@@ -126,6 +113,7 @@ export const COOKIES_PAGE_DATA = {
 };
 
 export const PRIVACY_PAGE_DATA = {
+  lastUpdated: "DECEMBER 2026",
   hero: {
     word: "privacy",
     description:
@@ -136,82 +124,71 @@ export const PRIVACY_PAGE_DATA = {
       "Direct deletion & access desk",
     ],
   },
-  intro: {
-    eyebrow: "01 / DATA STEWARDSHIP CHARTER",
-    title: "Your Information Belongs on the Pitch Scope — Nowhere Else.",
-    description:
-      "ENOMOTIA and United Thamizhagam FC collect only the information voluntarily submitted through open trial applications, matchday volunteer sign-ups, fixture invitations, and newsletter dispatches.",
-    meta: [
-      { label: "DATA CONTROLLER", value: "ENOMOTIA" },
-      { label: "REPLY SLA", value: "14 DAYS" },
-      { label: "DATA BROKERING", value: "NEVER" },
-      { label: "CONTACT DESK", value: "HELLO@UNITEDFC.CLUB" },
-    ],
-  },
   sections: [
     {
       number: "01",
-      title: "Information We Collect Directly",
-      body: "When you submit the Club Desk dispatch form, apply for open squad trials, join matchday volunteers, or subscribe to club newsletters, we record only the name, email address, track selection, and message details you provide.",
+      title: "WHO IS RESPONSIBLE",
+      paragraphs: [
+        "ENOMOTIA and United Thamizhagam FC operate this website and oversee all personal records submitted through club applications, volunteer rosters, fixture inquiries, and matchday updates.",
+        "You can reach the club data desk at any time regarding your records via hello@unitedfc.club.",
+      ],
     },
     {
       number: "02",
-      title: "Player Profiles & DIVUP Match Records",
-      body: "Registered first-team players appear in public matchday squads alongside playing position, squad number, and aggregate DIVUP match performance metrics verified under club sporting governance.",
+      title: "WHAT THIS WEBSITE RECORDS",
+      paragraphs: [
+        "Browsing public UnitedFC pages requires no account creation. When consented, only aggregated traffic patterns, viewport compatibility metrics, and basic navigation performance are evaluated to keep matchday pages fast.",
+        "UnitedFC does not collect financial card numbers on this site, does not sell supporter records, and does not share mailing lists with third-party advertisers.",
+      ],
     },
     {
       number: "03",
-      title: "Matchday Photography, Reels & Media",
-      body: "Open fixtures and training nights at Chennai Grassroots Complex may be photographed or filmed for match logs and club documentaries. Any attendee or player requesting removal of specific media may write to hello@unitedfc.club with the fixture date.",
+      title: "OPEN TRIAL APPLICATIONS",
+      paragraphs: [
+        "When you submit a trial inquiry through the Contact Us desk, UnitedFC collects your full name, email address, preferred playing role, and brief sporting background.",
+        "These details are reviewed exclusively by technical scouting leads to schedule upcoming ten-match cycle assessment slots and communicate ground timings in Chennai.",
+      ],
     },
     {
       number: "04",
-      title: "Youth & U-18 Trialist Safeguards",
-      body: "Minors participating in club assessment trials must submit emergency guardian contact authorization prior to taking the pitch. Minor contact details are excluded from public marketing distributions.",
+      title: "MATCHDAY VOLUNTEER CREWS",
+      paragraphs: [
+        "Volunteers registering for Touchline Operations, Media & Reels, Stats Logging, or Fan Zone Hosting share contact details used strictly for fixture briefings, pitchside accreditation, and matchday scheduling.",
+        "Volunteer records are never repurposed for commercial outreach outside official United Thamizhagam FC match operations.",
+      ],
     },
     {
       number: "05",
-      title: "Data Retention & Security Controls",
-      body: "Trial and volunteer submissions are retained only across active ten-match cycles or operational seasons. Club databases enforce strict least-privilege access restricted to verified technical and operations leads.",
+      title: "PLAYER PROFILES & DIVUP RECORDS",
+      paragraphs: [
+        "Active first-team players registered under UnitedFC sporting governance appear publicly with their club name, squad number, tactical role, and verified DIVUP competition indicators.",
+        "Private residential addresses, personal contact numbers, and medical clearance documents remain offline inside restricted club administration records and are never displayed publicly.",
+      ],
     },
     {
       number: "06",
-      title: "Your Access, Correction & Erasure Rights",
-      body: "You may request a copy of personal records held by UnitedFC, request corrections to squad or contact records, or ask for full deletion at any time by contacting hello@unitedfc.club.",
+      title: "MATCHDAY PHOTOGRAPHY & REELS",
+      paragraphs: [
+        "Public fixtures, open trial scrimmages, and club training sessions at Chennai Grassroots Complex may be photographed or filmed for editorial match logs and documentary archives.",
+        "Any player, attendee, or visiting opponent requesting removal of a specific photograph or video clip may contact hello@unitedfc.club with the fixture date for prompt action.",
+      ],
     },
     {
       number: "07",
-      title: "Policy Updates & Incident Escalation",
-      body: "Material changes to how ENOMOTIA handles club, player, or supporter data are published directly on this page with an updated revision stamp. Urgent privacy concerns receive priority escalation to club leadership.",
+      title: "YOUTH SAFEGUARDS & RETENTION",
+      paragraphs: [
+        "Applicants under eighteen years of age participating in UnitedFC trials must provide verified parental or guardian emergency contact clearance prior to stepping onto the pitch.",
+        "Trial submissions, friendly fixture requests, and volunteer notes are retained strictly for the active ten-match cycle or competitive season and purged once operational use concludes.",
+      ],
     },
-  ],
-  tableTitle: "Club Data Processing Matrix",
-  tableHeaders: ["Data Scope", "Collected Details", "Operational Basis", "Retention"],
-  tableRows: [
-    [
-      "Squad Trialists",
-      "Name, email, preferred position, trial dates",
-      "Sporting selection & scheduling",
-      "1 Season",
-    ],
-    [
-      "Matchday Volunteers",
-      "Name, email, ops crew track, availability",
-      "Matchday briefing & accreditation",
-      "Active Season",
-    ],
-    [
-      "First Team Profiles",
-      "Player name, number, position & DIVUP telemetry",
-      "Legitimate sporting record",
-      "Active Career / Archive",
-    ],
-    [
-      "Newsletter Subscribers",
-      "Email address submitted in footer",
-      "Explicit opt-in consent",
-      "Until Unsubscribe",
-    ],
+    {
+      number: "08",
+      title: "YOUR RIGHTS & DELETION DESK",
+      paragraphs: [
+        "You hold full rights to request a summary of any personal information held by UnitedFC, request factual corrections to squad or inquiry records, or request permanent erasure of your submissions.",
+        "Send any access, update, or deletion request directly to hello@unitedfc.club for human review within fourteen business days.",
+      ],
+    },
   ],
   relatedLinks: [
     { label: "Cookies Policy", href: ROUTES.COOKIES },
@@ -220,6 +197,7 @@ export const PRIVACY_PAGE_DATA = {
 };
 
 export const TERMS_PAGE_DATA = {
+  lastUpdated: "DECEMBER 2026",
   hero: {
     word: "terms",
     description:
@@ -230,82 +208,71 @@ export const TERMS_PAGE_DATA = {
       "Crest, photography & editorial IP rights",
     ],
   },
-  intro: {
-    eyebrow: "01 / CLUB GOVERNANCE & TERMS OF USE",
-    title: "One Standard Across Pitch, Touchline, and Digital.",
-    description:
-      "By accessing the UnitedFC website, registering for open trials, scheduling exhibition fixtures, or attending club matchdays, you agree to the sporting, safety, and intellectual-property rules below.",
-    meta: [
-      { label: "ENTITY", value: "ENOMOTIA" },
-      { label: "JURISDICTION", value: "CHENNAI, IN" },
-      { label: "LEAGUE CODE", value: "DIVUP RULES" },
-      { label: "INQUIRIES", value: "HELLO@UNITEDFC.CLUB" },
-    ],
-  },
   sections: [
     {
       number: "01",
-      title: "Open Trials & Sporting Selection",
-      body: "Submission of a trial application registers interest for upcoming ten-match evaluation windows only and does not guarantee first-team contract selection. All trialists confirm physical fitness to participate in full-contact 11-a-side football.",
+      title: "ACCEPTANCE OF CLUB TERMS",
+      paragraphs: [
+        "By accessing the UnitedFC website, submitting trial or volunteer forms, arranging exhibition matches, or attending home fixtures hosted by United Thamizhagam FC (ENOMOTIA), you agree to comply with these Terms of Service.",
+        "If you disagree with any part of these standards, please refrain from submitting operational registrations or utilizing proprietary club materials.",
+      ],
     },
     {
       number: "02",
-      title: "Ground Conduct & Zero-Discrimination Rule",
-      body: "Supporters, visiting squads, volunteers, and players at Chennai Grassroots Complex must uphold strict respect toward match officials, opponents, and spectators. Verbal abuse, pitch encroachment, or discrimination results in immediate removal.",
+      title: "OPEN TRIAL ELIGIBILITY & SELECTION",
+      paragraphs: [
+        "Submitting an open trial registration enters your profile for assessment scheduling across upcoming ten-match DIVUP cycles and never guarantees selection into the final 22-player first-team roster.",
+        "UnitedFC operates strictly on merit-only sporting criteria with zero paid trial entry fees or roster buy-ins.",
+      ],
     },
     {
       number: "03",
-      title: "Friendly Fixtures & Weather Rescheduling",
-      body: "Confirmed exhibition or DIVUP qualifying fixtures may be rescheduled for pitch safety, severe weather, or floodlight maintenance. Opposition captains receive minimum 24-hour notice whenever conditions shift.",
+      title: "PHYSICAL FITNESS & GEAR STANDARDS",
+      paragraphs: [
+        "All trialists, registered squad players, and visiting opposition athletes confirm they are medically fit for full-contact 11-a-side football before entering the pitch.",
+        "Proper molded cleats suited to turf conditions and regulation shin guards are mandatory for every training block, assessment match, and official fixture.",
+      ],
     },
     {
       number: "04",
-      title: "Club Intellectual Property & Crest Usage",
-      body: "All United Thamizhagam FC marks, UnitedFC typography, ENOMOTIA identifiers, Project 2047 heritage materials, and original photography remain proprietary club property. Non-commercial editorial sharing with attribution is welcomed; unauthorized merchandise or sponsorship impersonation is prohibited.",
+      title: "GROUND CONDUCT & ZERO TOLERANCE",
+      paragraphs: [
+        "Supporters, visiting teams, volunteers, and players at Chennai Grassroots Complex must maintain unconditional respect toward match referees, touchline staff, and opponents.",
+        "Verbal abuse, discriminatory language, violent conduct, or unauthorized pitch encroachment results in immediate removal from club grounds and permanent matchday bans.",
+      ],
     },
     {
       number: "05",
-      title: "Information Accuracy & Liability Limits",
-      body: "While match logs, squad KPIs, and DIVUP standings are reviewed by club analysts after every fixture, live schedules and roster statuses remain subject to tactical updates without prior notice.",
+      title: "FIXTURES & WEATHER RESCHEDULING",
+      paragraphs: [
+        "Published match kickoff times, DIVUP standings previews, and open trial dates remain subject to adjustment due to monsoon weather, turf drainage safety, or competition board rulings.",
+        "Visiting captains and shortlisted trialists receive direct club desk notice whenever ground conditions require rescheduling.",
+      ],
     },
     {
       number: "06",
-      title: "Governing Law & Formal Notices",
-      body: "These terms are governed by the applicable laws of India with venue in Chennai, Tamil Nadu. Formal club communications should be addressed to hello@unitedfc.club.",
+      title: "VOLUNTEER BRIEFINGS & OPERATIONS",
+      paragraphs: [
+        "Matchday volunteers agree to follow technical-zone safety boundaries, media guidelines, and pre-match crew briefings issued 48 hours prior to kickoff.",
+        "Volunteering provides genuine sports-operations involvement and club community access without establishing salaried employment unless governed by a separate signed agreement.",
+      ],
     },
     {
       number: "07",
-      title: "Volunteers, Media Releases & Participation",
-      body: "Matchday volunteers operating along the touchline must follow technical-zone accreditation briefings issued by Club Operations. Volunteer service builds club heritage and sports-ops experience without implying salaried employment unless contracted separately.",
+      title: "INTELLECTUAL PROPERTY & CREST",
+      paragraphs: [
+        "All United Thamizhagam FC emblems, the UnitedFC and ENOMOTIA wordmarks, Project 2047 heritage materials, photography, and editorial copy belong exclusively to the club.",
+        "Non-commercial supporter sharing with proper attribution is welcomed, whereas unauthorized merchandise printing, counterfeit ticketing, or false partnership claims are strictly prohibited.",
+      ],
     },
-  ],
-  tableTitle: "Governance & Matchday Standards Summary",
-  tableHeaders: ["Domain", "Applicable Rule", "Authority", "Review Cycle"],
-  tableRows: [
-    [
-      "Open Trials",
-      "Zero paid entry; 11-a-side merit fitness required",
-      "Technical Staff",
-      "Per 10 Matches",
-    ],
-    [
-      "Ground Safety",
-      "Shinguards, studs compliance & zero tolerance conduct",
-      "Match Commissioner",
-      "Every Fixture",
-    ],
-    [
-      "Media & Crest",
-      "No unauthorized merchandise or brand impersonation",
-      "ENOMOTIA",
-      "Continuous",
-    ],
-    [
-      "DIVUP Standings",
-      "Logged match metrics subject to official verification",
-      "DIVUP Competition Desk",
-      "Post-Match",
-    ],
+    {
+      number: "08",
+      title: "GOVERNING LAW & FORMAL NOTICES",
+      paragraphs: [
+        "UnitedFC publishes match logs and squad statistics in good faith following post-match verification, without warranty regarding real-time third-party delays.",
+        "These terms are governed by the laws of India with jurisdiction in Chennai, Tamil Nadu, and formal notices may be sent to hello@unitedfc.club.",
+      ],
+    },
   ],
   relatedLinks: [
     { label: "Privacy Policy", href: ROUTES.PRIVACY },

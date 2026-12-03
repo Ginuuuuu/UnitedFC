@@ -50,6 +50,7 @@ export function ClubVoicesSection() {
                 src={current.image}
                 alt={`${current.name} — ${current.role}`}
                 fill
+                unoptimized
                 sizes="(max-width: 640px) 220px, 270px"
                 className="object-contain object-center"
               />
