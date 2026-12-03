@@ -5,6 +5,9 @@ export const ROUTES = {
   SQUAD: "/squad",
   DIVUP: "/divup",
   CONTACT: "/contact",
+  COOKIES: "/cookies",
+  PRIVACY: "/privacy",
+  TERMS: "/terms",
 };
 
 export const BRAND_COLORS = {

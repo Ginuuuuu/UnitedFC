@@ -15,14 +15,16 @@ const LEFT_LINKS = [
   { label: "Squad", href: ROUTES.SQUAD },
   { label: "DIVUP", href: ROUTES.DIVUP },
   { label: "Contact Us", href: ROUTES.CONTACT },
+  { label: "Road to CFA", href: `${ROUTES.DIVUP}#road-to-cfa` },
 ];
 
 const RIGHT_LINKS = [
   { label: "Volunteers", href: `${ROUTES.CONTACT}#volunteers` },
   { label: "Open Trials", href: `${ROUTES.SQUAD}#trials` },
   { label: "DIVUP Points", href: `${ROUTES.DIVUP}#points` },
-  { label: "Road to CFA", href: `${ROUTES.DIVUP}#road-to-cfa` },
-  { label: "Offline Page", href: "/offline" },
+  { label: "Cookies Policy", href: ROUTES.COOKIES },
+  { label: "Privacy Policy", href: ROUTES.PRIVACY },
+  { label: "Terms of Service", href: ROUTES.TERMS },
   { label: "404", href: "/404" },
 ];
 
@@ -144,9 +146,13 @@ export function Footer() {
 
             <div className="mt-3 space-y-1 font-body text-[11px] text-text/80">
               <p>
-                By submitting, you agree to{" "}
-                <Link href={ROUTES.CONTACT} className="text-accent hover:underline">
-                  Club Updates
+                By submitting, you agree to our{" "}
+                <Link href={ROUTES.TERMS} className="text-accent hover:underline">
+                  Terms
+                </Link>{" "}
+                &amp;{" "}
+                <Link href={ROUTES.PRIVACY} className="text-accent hover:underline">
+                  Privacy Policy
                 </Link>
                 .
               </p>

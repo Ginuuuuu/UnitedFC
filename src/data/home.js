@@ -6,8 +6,9 @@ export const HERO_DATA = {
   subtitle: "Built on passion. Driven by ambition.",
   ctaLabel: "Explore Our Story",
   ctaHref: ROUTES.STORY,
-  image: "/images/hero-stadium.jpg",
-  imageAlt: "Packed football stadium illuminated under night floodlights",
+  image: "/images/journey-stadium.jpg",
+  imageAlt: "Supporters filling the stadium tiers on match night",
+  revealImage: "/images/hero-stadium.jpg",
 };
 
 export const ABOUT_DATA = {
@@ -99,3 +100,62 @@ export const NEWS_DATA = {
     },
   ],
 };
+
+export const CLUB_VOICES = [
+  {
+    name: "Mithun",
+    role: "Club Captain & Defense",
+    mark: "unitedfc",
+    image: "/images/squad/player-2.jpg",
+    segments: [
+      { text: "The real ", highlight: true },
+      { text: "strength of UnitedFC ", highlight: false },
+      { text: "is the dressing room. It's like ", highlight: true },
+      { text: "having 22 ", highlight: false },
+      { text: "brothers on ", highlight: true },
+      { text: "match night.", highlight: false },
+    ],
+  },
+  {
+    name: "Surya Prakash",
+    role: "Deep Holding Midfielder",
+    mark: "divup",
+    image: "/images/squad/player-3.jpg",
+    segments: [
+      { text: "Every fixture ", highlight: true },
+      { text: "under the floodlights ", highlight: false },
+      { text: "tests ten months of ", highlight: true },
+      { text: "tactical discipline ", highlight: false },
+      { text: "until the ", highlight: true },
+      { text: "final whistle.", highlight: false },
+    ],
+  },
+  {
+    name: "Dinesh Pandiyan",
+    role: "First Team Goalkeeper",
+    mark: "enomotia",
+    image: "/images/squad/player-1.jpg",
+    segments: [
+      { text: "Clean sheets ", highlight: true },
+      { text: "begin long before ", highlight: false },
+      { text: "kickoff — inside ", highlight: true },
+      { text: "Chennai sessions ", highlight: false },
+      { text: "built on ", highlight: true },
+      { text: "zero shortcuts.", highlight: false },
+    ],
+  },
+  {
+    name: "Arjun Tamizh",
+    role: "Sporting Strategy",
+    mark: "project2047",
+    image: "/images/squad/player-12.jpg",
+    segments: [
+      { text: "One badge ", highlight: true },
+      { text: "forged from grassroots ", highlight: false },
+      { text: "ambition, proving ", highlight: true },
+      { text: "talent meets ", highlight: false },
+      { text: "structure on ", highlight: true },
+      { text: "every pitch.", highlight: false },
+    ],
+  },
+];

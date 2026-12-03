@@ -134,10 +134,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <SponsorMarqueeSection
-        eyebrow="CLUB ECOSYSTEM & APPAREL PARTNERS"
-        className="border-t border-divider"
-      />
+      <SponsorMarqueeSection />
     </main>
   );
 }

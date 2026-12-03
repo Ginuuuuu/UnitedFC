@@ -1,4 +1,5 @@
 import { Bebas_Neue, DM_Sans, League_Spartan, Parisienne } from "next/font/google";
+import { CookieConsent } from "@/components/layout/CookieConsent";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { siteConfig } from "@/config/site";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <div className="flex-1 pt-[var(--navbar-height)]">{children}</div>
         <Footer />
+        <CookieConsent />
       </body>
     </html>
   );

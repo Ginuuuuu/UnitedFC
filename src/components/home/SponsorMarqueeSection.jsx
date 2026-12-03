@@ -77,20 +77,17 @@ function SponsorLogoMark({ name }) {
   );
 }
 
-function SponsorTrack({ items, reverse = false }) {
+function SponsorTrack({ items }) {
   const repeated = [...items, ...items];
 
   return (
     <div className={styles.marqueeTrackWrap}>
-      <div className={reverse ? styles.marqueeTrackReverse : styles.marqueeTrack}>
+      <div className={styles.marqueeTrack}>
         {repeated.map((sponsor, index) => (
           <div key={`${sponsor.name}-${index}`} className={styles.sponsorItem}>
             <SponsorLogoMark name={sponsor.name} />
             <span className="font-heading text-lg font-extrabold tracking-tight text-heading sm:text-xl md:text-2xl">
               {sponsor.name}
-            </span>
-            <span className="font-body text-[10px] font-semibold uppercase tracking-[0.14em] text-text sm:text-xs">
-              {sponsor.tag}
             </span>
           </div>
         ))}
@@ -99,21 +96,17 @@ function SponsorTrack({ items, reverse = false }) {
   );
 }
 
-export function SponsorMarqueeSection({ eyebrow = "", className = "" }) {
+export function SponsorMarqueeSection({ className = "" }) {
+  const allSponsors = [...FOOTBALL_SPONSORS.rowOne, ...FOOTBALL_SPONSORS.rowTwo];
+
   return (
     <section
       aria-label={FOOTBALL_SPONSORS.title}
-      className={`w-full bg-background py-6 sm:py-8 ${className}`.trim()}
+      className={`w-full bg-background py-14 sm:py-20 ${className}`.trim()}
     >
       <div className="mx-auto w-[92%] md:w-[75%]">
-        {eyebrow ? (
-          <p className="mb-3 text-center font-body text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
-            {eyebrow}
-          </p>
-        ) : null}
-        <div className="space-y-4 overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] sm:space-y-5">
-          <SponsorTrack items={FOOTBALL_SPONSORS.rowOne} />
-          <SponsorTrack items={FOOTBALL_SPONSORS.rowTwo} reverse />
+        <div className="overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <SponsorTrack items={allSponsors} />
         </div>
       </div>
     </section>
