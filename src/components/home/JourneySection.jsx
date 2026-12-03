@@ -28,7 +28,7 @@ export function JourneySection() {
           <div className="mt-7">
             <Link
               href={JOURNEY_DATA.ctaHref}
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-body text-sm font-semibold text-heading transition-colors hover:bg-primary-hover focus:outline-none"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-body text-sm font-semibold text-heading transition-opacity hover:opacity-90 focus:outline-none"
             >
               <span>{JOURNEY_DATA.ctaLabel}</span>
               <ArrowRight size={15} className="text-accent" aria-hidden="true" />

@@ -6,10 +6,11 @@ services:
     container_name: unitedfc-app
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "3032:3032"
     environment:
       NODE_ENV: production
-      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      PORT: 3032
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3032}
       REDIS_URL: redis://redis:6379
       POSTGRES_HOST: postgres
       POSTGRES_PORT: 5432
@@ -23,7 +24,7 @@ services:
       postgres:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3032/api/health || exit 1"]
       interval: 15s
       timeout: 5s
       retries: 5

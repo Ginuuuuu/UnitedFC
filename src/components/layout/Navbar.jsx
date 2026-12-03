@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { FlipText } from "@/components/ui/FlipText";
 import { mainNavigation } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { ROUTES } from "@/constants";
@@ -17,27 +18,6 @@ function isRouteActive(pathname, href) {
   }
 
   return pathname === href || pathname.startsWith(`${href}/`);
-}
-
-function KineticNavLinkText({ label }) {
-  const letters = label.split("");
-
-  return (
-    <>
-      <span className={styles.letterWord} aria-hidden="true">
-        {letters.map((char, index) => (
-          <span
-            key={`${char}-${index}`}
-            className={styles.kineticChar}
-            style={{ transitionDelay: `${index * 16}ms` }}
-          >
-            {char === " " ? "\u00A0" : char}
-          </span>
-        ))}
-      </span>
-      <span className="sr-only">{label}</span>
-    </>
-  );
 }
 
 export function Navbar({ items = mainNavigation }) {
@@ -96,16 +76,20 @@ export function Navbar({ items = mainNavigation }) {
 
   return (
     <header className={styles.navbarWrapper} ref={navRef}>
-      <motion.nav className={styles.island} aria-label="Main navigation" {...navAnimation}>
+      <motion.nav
+        className={styles.island}
+        data-site-nav-inner=""
+        aria-label="Main navigation"
+        {...navAnimation}
+      >
         <Link
           href={ROUTES.HOME}
           onClick={closeMobileMenu}
+          data-site-nav-logo=""
           className={styles.brandLogo}
           aria-label={`${siteConfig.name} Home`}
         >
-          <span className={styles.brandName}>
-            <KineticNavLinkText label={siteConfig.name} />
-          </span>
+          <span className={styles.brandName}>{siteConfig.name}</span>
         </Link>
 
         <div className={styles.rightGroup}>
@@ -118,9 +102,9 @@ export function Navbar({ items = mainNavigation }) {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`${styles.navLink} ${active ? styles.navLinkActive : ""}`.trim()}
+                    className={`group ${styles.navLink} ${active ? styles.navLinkActive : ""}`.trim()}
                   >
-                    <KineticNavLinkText label={item.label} />
+                    <FlipText text={item.label} />
                   </Link>
                 </li>
               );
@@ -158,9 +142,9 @@ export function Navbar({ items = mainNavigation }) {
                     href={item.href}
                     onClick={closeMobileMenu}
                     aria-current={active ? "page" : undefined}
-                    className={`${styles.mobileNavLink} ${active ? styles.mobileNavLinkActive : ""}`.trim()}
+                    className={`group ${styles.mobileNavLink} ${active ? styles.mobileNavLinkActive : ""}`.trim()}
                   >
-                    <KineticNavLinkText label={item.label} />
+                    <FlipText text={item.label} />
                   </Link>
                 );
               })}

@@ -1,18 +1,11 @@
-import { PageScaffoldPair } from "@/components/layout/PageScaffoldPair";
+import { DivupFramework } from "@/components/divup/DivupFramework";
 
 export const metadata = {
   title: "DIVUP",
-  description: "DIVUP overview, statistics, past game and next game information.",
+  description:
+    "DIVUP — United Thamizhagam FC official internal competition framework, divisions, points thresholds, regulations, and 10-match season log.",
 };
 
 export default function DivupPage() {
-  return (
-    <PageScaffoldPair
-      eyebrow="Competition & Matchday"
-      title="DIVUP"
-      subtitle="DIVUP page placeholder. Planned sections for future phases: DIVUP explainer, statistics, past game information, and next game information."
-      secondHeading="Matchday & Statistics Overview"
-      secondDescription="DIVUP explainer, live statistics, past results, and upcoming fixture details will appear here."
-    />
-  );
+  return <DivupFramework />;
 }

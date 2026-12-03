@@ -11,13 +11,14 @@ export const HERO_DATA = {
 };
 
 export const ABOUT_DATA = {
-  eyebrow: "About the Club",
-  titleLines: ["A Legacy", "That Lives On."],
-  description: "UnitedFC is more than a club — it's a community, a culture and a family.",
-  ctaLabel: "Learn More",
-  ctaHref: ROUTES.FOUNDING_TEAM,
-  image: "/images/about-team.jpg",
-  imageAlt: "UnitedFC players gathered together in a team huddle on the pitch",
+  eyebrow: "Club News • Dec 2026",
+  title: "UnitedFC Prepares for Inaugural DIVUP5 Season",
+  description:
+    "United Thamizhagam FC steps onto the pitch for a ten-match competitive campaign — building squad chemistry, tactical discipline, and matchday culture from day one.",
+  ctaLabel: "Follow the Campaign",
+  ctaHref: ROUTES.DIVUP,
+  image: "/images/news-pitch.jpg",
+  imageAlt: "UnitedFC match football on the pitch ahead of the DIVUP5 kickoff",
 };
 
 export const CLUB_STATS = [
@@ -25,6 +26,13 @@ export const CLUB_STATS = [
   { value: "12", label: "Trophies" },
   { value: "1", label: "Club Family" },
 ];
+
+export const QUOTE_DATA = {
+  eyebrow: "Touchline Truth",
+  quote:
+    "Every established club treats an upcoming team like a warm-up fixture — right up until minute eighty, when they are time-wasting at the corner flag.",
+  attribution: "UnitedFC • Still Taking Notes",
+};
 
 export const JOURNEY_DATA = {
   eyebrow: "Our Journey",

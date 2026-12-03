@@ -6,19 +6,17 @@ import styles from "./HomeSections.module.css";
 
 export function AboutSection() {
   return (
-    <section className="bg-transparent">
+    <section className="flex min-h-[100svh] items-center bg-surface">
       <div
-        className={`${styles.container} ${styles.sectionSpace} grid grid-cols-1 items-center gap-10 lg:grid-cols-12`}
+        className={`${styles.container} ${styles.sectionSpace} grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12`}
       >
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-6">
           <p className="font-body text-xs font-bold uppercase tracking-[0.18em] text-accent">
             {ABOUT_DATA.eyebrow}
           </p>
 
           <h2 className={`mt-4 font-heading font-bold text-heading ${styles.sectionTitle}`}>
-            {ABOUT_DATA.titleLines[0]}
-            <br />
-            {ABOUT_DATA.titleLines[1]}
+            {ABOUT_DATA.title}
           </h2>
 
           <p className={`mt-4 font-body text-text ${styles.bodyText}`}>{ABOUT_DATA.description}</p>
@@ -34,7 +32,7 @@ export function AboutSection() {
           </div>
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-6">
           <div className={`${styles.angledFrame} aspect-video w-full`}>
             <Image src={ABOUT_DATA.image} alt={ABOUT_DATA.imageAlt} fill className="object-cover" />
           </div>

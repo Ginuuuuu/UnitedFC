@@ -8,15 +8,15 @@ export const ROUTES = {
 };
 
 export const BRAND_COLORS = {
-  background: "#0D0D0F",
-  navbar: "#151518",
+  background: "#0B0B0C",
+  section: "#151518",
+  navbar: "#0B0B0C",
   cardSurface: "#1E1E22",
   primary: "#5A0008",
-  primaryHover: "#78000B",
   accent: "#C79A72",
-  heading: "#F5F2EF",
+  heading: "#FFFFFF",
   text: "#A6A1A3",
-  divider: "#383438",
+  divider: "#1E1E22",
 };
 
 export const FONT_VARIABLES = {

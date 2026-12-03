@@ -104,7 +104,7 @@ Key environment variables:
 | Variable               | Description                       | Example                                                 |
 | ---------------------- | --------------------------------- | ------------------------------------------------------- |
 | `NODE_ENV`             | Runtime environment               | `development`                                           |
-| `NEXT_PUBLIC_SITE_URL` | Public site base URL              | `http://localhost:3000`                                 |
+| `NEXT_PUBLIC_SITE_URL` | Public site base URL              | `http://localhost:3032`                                 |
 | `REDIS_URL`            | Redis connection URI              | `redis://localhost:6379` (Docker: `redis://redis:6379`) |
 | `POSTGRES_HOST`        | PostgreSQL host                   | `localhost` (Docker: `postgres`)                        |
 | `POSTGRES_PORT`        | PostgreSQL port                   | `5432`                                                  |
@@ -135,7 +135,7 @@ npm run format:check  # Check Prettier formatting
 
 `compose.yaml` defines three services connected on the internal `unitedfc-network` bridge network:
 
-1. `app` — Production Next.js standalone server (port `3000`)
+1. `app` — Production Next.js standalone server (port `3032`)
 2. `redis` — Redis 7 Alpine with persistence (`redis_data` volume and `docker/redis/redis.conf`)
 3. `postgres` — PostgreSQL 17 Alpine with persistence (`postgres_data` volume)
 

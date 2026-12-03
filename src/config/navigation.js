@@ -32,3 +32,47 @@ export const mainNavigation = [
     description: "Get in touch with UnitedFC",
   },
 ];
+
+export const footerColumns = [
+  {
+    heading: "Club",
+    links: [
+      { label: "Home", href: ROUTES.HOME },
+      { label: "Story & Journey", href: ROUTES.STORY },
+      { label: "Founding Team", href: ROUTES.FOUNDING_TEAM },
+      { label: "Squad", href: ROUTES.SQUAD },
+    ],
+  },
+  {
+    heading: "DIVUP",
+    links: [
+      { label: "DIVUP Explainer", href: ROUTES.DIVUP },
+      { label: "Statistics", href: ROUTES.DIVUP },
+      { label: "Past Games", href: ROUTES.DIVUP },
+      { label: "Next Game", href: ROUTES.DIVUP },
+    ],
+  },
+  {
+    heading: "Heritage",
+    links: [
+      { label: "Our Roots", href: ROUTES.STORY },
+      { label: "Club Timeline", href: ROUTES.STORY },
+      { label: "Leadership", href: ROUTES.FOUNDING_TEAM },
+    ],
+  },
+  {
+    heading: "Community",
+    links: [
+      { label: "First Team", href: ROUTES.SQUAD },
+      { label: "Latest News", href: ROUTES.HOME },
+      { label: "Club Identity", href: ROUTES.HOME },
+    ],
+  },
+  {
+    heading: "Connect",
+    links: [
+      { label: "Contact Us", href: ROUTES.CONTACT },
+      { label: "Club Inquiries", href: ROUTES.CONTACT },
+    ],
+  },
+];

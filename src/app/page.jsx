@@ -3,6 +3,7 @@ import {
   HeroSection,
   JourneySection,
   NewsSection,
+  QuoteBannerSection,
   StatsSection,
 } from "@/components/home";
 import { SectionTransitionPair } from "@/components/layout/SectionTransition";
@@ -16,6 +17,7 @@ export default function HomePage() {
   return (
     <main className="bg-background">
       <SectionTransitionPair firstSection={<HeroSection />} secondSection={<AboutSection />} />
+      <QuoteBannerSection />
       <StatsSection />
       <JourneySection />
       <NewsSection />

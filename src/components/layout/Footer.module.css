@@ -1,0 +1,50 @@
+.footer {
+  width: 100%;
+  background-color: var(--color-navbar);
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-bottom: 2.25rem;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--section-padding-x);
+}
+
+.columnsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .columnsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .columnsGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.wordmarkWrap {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  width: 100%;
+  overflow: hidden;
+}
+
+.wordmark {
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  font-size: min(17vw, calc(var(--container-max) * 0.215));
+  line-height: 0.84;
+  letter-spacing: -0.04em;
+  color: var(--color-divider);
+  user-select: none;
+  white-space: nowrap;
+}

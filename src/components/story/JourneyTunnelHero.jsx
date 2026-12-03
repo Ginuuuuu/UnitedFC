@@ -152,67 +152,66 @@ export function JourneyTunnelHero() {
     restDelta: 0.0001,
   });
 
-  const tunnelProgress = useTransform(smoothProgress, [0, 0.72], [0.12, 1]);
-  const blackOverlayOpacity = useTransform(smoothProgress, [0.58, 0.92], [0, 1]);
+  const tunnelProgress = useTransform(smoothProgress, [0, 0.78], [0.12, 1]);
+  const sectionFadeOut = useTransform(smoothProgress, [0.7, 0.98], [1, 0]);
+  const titleScale = useTransform(smoothProgress, [0, 0.72], [0.88, 1.15]);
+  const titleY = useTransform(smoothProgress, [0.68, 0.98], [0, -48]);
+  const promptOpacity = useTransform(smoothProgress, [0, 0.16], [1, 0]);
 
   const pointer = useCameraParallax(!reduceMotion);
-
-  const titleScale = useTransform(smoothProgress, [0, 0.45, 0.9], [0.88, 1, 1.24]);
-  const promptOpacity = useTransform(smoothProgress, [0, 0.14], [1, 0]);
 
   return (
     <section ref={trackRef} className={styles.scrollTrack} aria-label="How and where we came from">
       <div className={styles.stickyStage}>
-        <div
-          className={styles.spacePlane}
-          style={{
-            perspective: stage.isMobile ? "900px" : "1200px",
-          }}
-        >
-          {TUNNEL_FOOTBALLS.map((ball) => (
-            <TunnelFootball
-              key={ball.index}
-              ball={ball}
-              progress={tunnelProgress}
-              pointer={pointer}
-              total={TUNNEL_FOOTBALLS.length}
-              stage={stage}
-              reduceMotion={Boolean(reduceMotion)}
-            />
-          ))}
-        </div>
-
         <motion.div
-          style={reduceMotion ? undefined : { scale: titleScale }}
-          className={styles.centerCopy}
+          className={styles.contentFadeLayer}
+          style={reduceMotion ? undefined : { opacity: sectionFadeOut }}
         >
-          <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.28em] text-accent">
-            Our Roots &amp; Origins
-          </p>
-          <h1
-            className={`font-heading font-extrabold uppercase tracking-tight text-heading ${styles.heroTitle}`}
+          <div
+            className={styles.spacePlane}
+            style={{
+              perspective: stage.isMobile ? "900px" : "1200px",
+            }}
           >
-            How &amp; Where
-            <br />
-            We Came From.
-          </h1>
-          <p className={`mt-5 max-w-md font-body text-text ${styles.subtitle}`}>
-            Scroll through the years, pitches, and spirit that shaped UnitedFC from day one.
-          </p>
-        </motion.div>
+            {TUNNEL_FOOTBALLS.map((ball) => (
+              <TunnelFootball
+                key={ball.index}
+                ball={ball}
+                progress={tunnelProgress}
+                pointer={pointer}
+                total={TUNNEL_FOOTBALLS.length}
+                stage={stage}
+                reduceMotion={Boolean(reduceMotion)}
+              />
+            ))}
+          </div>
 
-        <motion.div style={{ opacity: promptOpacity }} className={styles.scrollPrompt}>
-          <span className="font-body text-xs font-semibold uppercase tracking-[0.26em] text-accent">
-            Scroll to Explore
-          </span>
-          <ChevronDown size={16} className="text-accent" aria-hidden="true" />
-        </motion.div>
+          <motion.div
+            style={reduceMotion ? undefined : { scale: titleScale, y: titleY }}
+            className={styles.centerCopy}
+          >
+            <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.28em] text-accent">
+              Our Roots &amp; Origins
+            </p>
+            <h1
+              className={`font-heading font-extrabold uppercase tracking-tight text-heading ${styles.heroTitle}`}
+            >
+              How &amp; Where
+              <br />
+              We Came From.
+            </h1>
+            <p className={`mt-5 max-w-md font-body text-text ${styles.subtitle}`}>
+              Scroll through the years, pitches, and spirit that shaped UnitedFC from day one.
+            </p>
+          </motion.div>
 
-        <motion.div
-          className={styles.blackOverlay}
-          style={reduceMotion ? { opacity: 0 } : { opacity: blackOverlayOpacity }}
-          aria-hidden="true"
-        />
+          <motion.div style={{ opacity: promptOpacity }} className={styles.scrollPrompt}>
+            <span className="font-body text-xs font-semibold uppercase tracking-[0.26em] text-accent">
+              Scroll to Explore
+            </span>
+            <ChevronDown size={16} className="text-accent" aria-hidden="true" />
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );
