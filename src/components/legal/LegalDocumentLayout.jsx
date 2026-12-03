@@ -98,24 +98,70 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
             </div>
           </div>
 
-          <div className="divide-y divide-divider border-y border-divider lg:col-span-7 lg:col-start-6">
-            {data.sections.map((section, index) => (
-              <RevealBlock key={section.number} delay={index * 0.04}>
-                <article className="grid grid-cols-[3.25rem_1fr] items-baseline gap-4 py-8">
-                  <span className="font-sports text-3xl tracking-wider text-accent">
-                    {section.number}
-                  </span>
-                  <div>
-                    <h3 className="font-heading text-xl font-bold text-heading sm:text-2xl">
-                      {section.title}
-                    </h3>
-                    <p className="mt-2.5 font-body text-sm leading-relaxed text-text sm:text-base">
-                      {section.body}
-                    </p>
-                  </div>
-                </article>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <div className="divide-y divide-divider border-y border-divider">
+              {data.sections.map((section, index) => (
+                <RevealBlock key={section.number} delay={index * 0.04}>
+                  <article className="grid grid-cols-[3.25rem_1fr] items-baseline gap-4 py-8">
+                    <span className="font-sports text-3xl tracking-wider text-accent">
+                      {section.number}
+                    </span>
+                    <div>
+                      <h3 className="font-heading text-xl font-bold text-heading sm:text-2xl">
+                        {section.title}
+                      </h3>
+                      <p className="mt-2.5 font-body text-sm leading-relaxed text-text sm:text-base">
+                        {section.body}
+                      </p>
+                    </div>
+                  </article>
+                </RevealBlock>
+              ))}
+            </div>
+
+            {data.tableRows ? (
+              <RevealBlock delay={0.12} className="mt-16">
+                <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                  {data.tableTitle}
+                </p>
+                <div className="mt-5 overflow-x-auto border-y border-divider">
+                  <table className="w-full min-w-[540px] border-collapse text-left">
+                    <thead>
+                      <tr className="border-b border-divider">
+                        {data.tableHeaders.map((header) => (
+                          <th
+                            key={header}
+                            className="py-3.5 pr-6 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-accent"
+                          >
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-divider font-body text-xs sm:text-sm">
+                      {data.tableRows.map((row) => (
+                        <tr key={row[0]}>
+                          {row.map((cell, colIndex) => (
+                            <td
+                              key={`${row[0]}-${colIndex}`}
+                              className={`py-4 pr-6 ${
+                                colIndex === 0
+                                  ? "font-semibold text-heading"
+                                  : colIndex === row.length - 1
+                                    ? "font-semibold text-accent"
+                                    : "text-text"
+                              }`}
+                            >
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </RevealBlock>
-            ))}
+            ) : null}
           </div>
         </div>
       </section>

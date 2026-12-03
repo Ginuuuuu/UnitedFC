@@ -3,7 +3,6 @@ import {
   ClubVoicesSection,
   HeroSection,
   JourneySection,
-  NewsSection,
   QuoteBannerSection,
   SponsorMarqueeSection,
   StatsSection,
@@ -22,7 +21,6 @@ export default function HomePage() {
       <QuoteBannerSection />
       <StatsSection />
       <JourneySection />
-      <NewsSection />
       <ClubVoicesSection />
       <SponsorMarqueeSection />
     </main>

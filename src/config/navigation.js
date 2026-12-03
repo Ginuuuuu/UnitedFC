@@ -22,6 +22,11 @@ export const mainNavigation = [
     description: "DIVUP explainer, statistics, past game and next game information",
   },
   {
+    label: "News",
+    href: ROUTES.NEWS,
+    description: "Official UnitedFC match logs, squad updates, and club announcements",
+  },
+  {
     label: "Contact Us",
     href: ROUTES.CONTACT,
     description: "Get in touch with UnitedFC",

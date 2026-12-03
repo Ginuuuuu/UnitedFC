@@ -1,16 +1,50 @@
 "use client";
 
-import { ArrowRight, Check } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { CONTACT_DATA } from "@/data/clubPages";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function ContactForm() {
+  const prefersReducedMotion = useReducedMotion();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [track, setTrack] = useState(CONTACT_DATA.tracks[0]);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    if (!dropdownOpen) {
+      return undefined;
+    }
+
+    const handleClickOutside = (event) => {
+      if (
+        dropdownRef.current &&
+        event.target instanceof Node &&
+        !dropdownRef.current.contains(event.target)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [dropdownOpen]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -79,25 +113,73 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-6">
-        <div>
+        {/* Custom Dedicated UI-Flowing Track Selector */}
+        <div ref={dropdownRef} className="relative">
           <label
-            htmlFor="contact-track"
+            id="contact-track-label"
             className="block font-body text-[11px] font-bold uppercase tracking-[0.18em] text-accent"
           >
             Inquiry Track
           </label>
-          <select
+          <button
+            type="button"
             id="contact-track"
-            value={track}
-            onChange={(event) => setTrack(event.target.value)}
-            className="mt-1.5 w-full border-b border-divider bg-transparent px-0 py-3 font-body text-sm text-heading transition-colors focus:border-accent focus:outline-none"
+            aria-labelledby="contact-track-label contact-track-value"
+            aria-haspopup="listbox"
+            aria-expanded={dropdownOpen}
+            onClick={() => setDropdownOpen((prev) => !prev)}
+            className={`mt-1.5 flex w-full cursor-pointer items-center justify-between border-b py-3 text-left font-body text-sm text-heading transition-colors focus:outline-none ${
+              dropdownOpen ? "border-accent" : "border-divider hover:border-text/60"
+            }`}
           >
-            {CONTACT_DATA.tracks.map((option) => (
-              <option key={option} value={option} className="bg-background text-heading">
-                {option}
-              </option>
-            ))}
-          </select>
+            <span id="contact-track-value">{track}</span>
+            <ChevronDown
+              size={16}
+              aria-hidden="true"
+              className={`shrink-0 text-accent transition-transform duration-200 ${
+                dropdownOpen ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          <AnimatePresence>
+            {dropdownOpen ? (
+              <motion.ul
+                role="listbox"
+                aria-labelledby="contact-track-label"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute left-0 right-0 top-full z-30 mt-1 divide-y divide-divider bg-background py-1 shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+              >
+                {CONTACT_DATA.tracks.map((option) => {
+                  const selected = option === track;
+                  return (
+                    <li key={option} role="option" aria-selected={selected}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTrack(option);
+                          setDropdownOpen(false);
+                        }}
+                        className={`flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left font-body text-sm transition-colors focus:outline-none ${
+                          selected
+                            ? "bg-surface font-semibold text-accent"
+                            : "text-heading/90 hover:bg-surface/70 hover:text-heading"
+                        }`}
+                      >
+                        <span>{option}</span>
+                        {selected ? (
+                          <Check size={14} className="shrink-0 text-accent" aria-hidden="true" />
+                        ) : null}
+                      </button>
+                    </li>
+                  );
+                })}
+              </motion.ul>
+            ) : null}
+          </AnimatePresence>
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">

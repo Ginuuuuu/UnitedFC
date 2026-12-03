@@ -44,22 +44,14 @@ export function ClubVoicesSection() {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center justify-center gap-10 md:flex-row md:gap-16"
           >
-            {/* Left: Softly vignetted studio portrait blending directly into #0B0B0C */}
-            <div
-              className="relative aspect-[4/5] w-[220px] shrink-0 overflow-hidden sm:w-[260px]"
-              style={{
-                WebkitMaskImage:
-                  "radial-gradient(ellipse 68% 72% at 50% 44%, #000 32%, rgba(0,0,0,0.55) 66%, transparent 96%)",
-                maskImage:
-                  "radial-gradient(ellipse 68% 72% at 50% 44%, #000 32%, rgba(0,0,0,0.55) 66%, transparent 96%)",
-              }}
-            >
+            {/* Left: Transparent studio PNG portrait blending seamlessly into #0B0B0C */}
+            <div className="relative aspect-[3/4] w-[220px] shrink-0 sm:w-[270px]">
               <Image
                 src={current.image}
                 alt={`${current.name} — ${current.role}`}
                 fill
-                sizes="(max-width: 640px) 220px, 260px"
-                className="object-cover object-top"
+                sizes="(max-width: 640px) 220px, 270px"
+                className="object-contain object-center"
               />
             </div>
 

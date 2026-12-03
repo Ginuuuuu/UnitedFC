@@ -4,6 +4,7 @@ export const ROUTES = {
   FOUNDING_TEAM: "/founding-team",
   SQUAD: "/squad",
   DIVUP: "/divup",
+  NEWS: "/news",
   CONTACT: "/contact",
   COOKIES: "/cookies",
   PRIVACY: "/privacy",

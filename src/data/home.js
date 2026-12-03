@@ -75,38 +75,12 @@ export const JOURNEY_DATA = {
   imageAlt: "Football stadium and packed stands at match night",
 };
 
-export const NEWS_DATA = {
-  heading: "Latest News",
-  ctaLabel: "View All News",
-  ctaHref: ROUTES.DIVUP,
-  items: [
-    {
-      date: "Dec 1, 2025",
-      title: "UnitedFC Announces New Academy Program",
-      image: "/images/news-academy.jpg",
-      alt: "Football boots and match ball on turf before training",
-    },
-    {
-      date: "Nov 28, 2025",
-      title: "A New Chapter for UnitedFC",
-      image: "/images/news-chapter.jpg",
-      alt: "Championship trophy and match ball on the pitch",
-    },
-    {
-      date: "Nov 20, 2025",
-      title: "Our Fans, Our Strength",
-      image: "/images/news-pitch.jpg",
-      alt: "Match ball ready on the pitch under dramatic stadium sky",
-    },
-  ],
-};
-
 export const CLUB_VOICES = [
   {
     name: "Mithun",
     role: "Club Captain & Defense",
     mark: "unitedfc",
-    image: "/images/squad/player-2.jpg",
+    image: "/images/voices/voice-1.png",
     segments: [
       { text: "The real ", highlight: true },
       { text: "strength of UnitedFC ", highlight: false },
@@ -120,7 +94,7 @@ export const CLUB_VOICES = [
     name: "Surya Prakash",
     role: "Deep Holding Midfielder",
     mark: "divup",
-    image: "/images/squad/player-3.jpg",
+    image: "/images/voices/voice-2.png",
     segments: [
       { text: "Every fixture ", highlight: true },
       { text: "under the floodlights ", highlight: false },
@@ -134,7 +108,7 @@ export const CLUB_VOICES = [
     name: "Dinesh Pandiyan",
     role: "First Team Goalkeeper",
     mark: "enomotia",
-    image: "/images/squad/player-1.jpg",
+    image: "/images/voices/voice-3.png",
     segments: [
       { text: "Clean sheets ", highlight: true },
       { text: "begin long before ", highlight: false },
@@ -148,7 +122,7 @@ export const CLUB_VOICES = [
     name: "Arjun Tamizh",
     role: "Sporting Strategy",
     mark: "project2047",
-    image: "/images/squad/player-12.jpg",
+    image: "/images/voices/voice-4.png",
     segments: [
       { text: "One badge ", highlight: true },
       { text: "forged from grassroots ", highlight: false },

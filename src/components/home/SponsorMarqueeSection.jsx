@@ -35,7 +35,7 @@ function SponsorLogoMark({ name }) {
         role="img"
         aria-hidden="true"
         viewBox="0 0 24 24"
-        className="h-5 w-5 shrink-0 text-accent sm:h-6 sm:w-6"
+        className="h-7 w-7 shrink-0 text-accent sm:h-8 sm:w-8"
         fill="currentColor"
       >
         <path d={simpleIcon.path} />
@@ -49,7 +49,7 @@ function SponsorLogoMark({ name }) {
         role="img"
         aria-hidden="true"
         viewBox="0 0 24 24"
-        className="h-5 w-5 shrink-0 text-accent sm:h-6 sm:w-6"
+        className="h-7 w-7 shrink-0 text-accent sm:h-8 sm:w-8"
         fill="currentColor"
       >
         <path
@@ -65,7 +65,7 @@ function SponsorLogoMark({ name }) {
       role="img"
       aria-hidden="true"
       viewBox="0 0 24 24"
-      className="h-5 w-5 shrink-0 text-accent sm:h-6 sm:w-6"
+      className="h-7 w-7 shrink-0 text-accent sm:h-8 sm:w-8"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.9"
@@ -86,7 +86,7 @@ function SponsorTrack({ items }) {
         {repeated.map((sponsor, index) => (
           <div key={`${sponsor.name}-${index}`} className={styles.sponsorItem}>
             <SponsorLogoMark name={sponsor.name} />
-            <span className="font-heading text-lg font-extrabold tracking-tight text-heading sm:text-xl md:text-2xl">
+            <span className="font-heading text-2xl font-extrabold tracking-tight text-heading sm:text-3xl md:text-4xl">
               {sponsor.name}
             </span>
           </div>
@@ -102,9 +102,9 @@ export function SponsorMarqueeSection({ className = "" }) {
   return (
     <section
       aria-label={FOOTBALL_SPONSORS.title}
-      className={`w-full bg-background py-14 sm:py-20 ${className}`.trim()}
+      className={`w-full bg-background pt-6 pb-20 sm:pt-8 sm:pb-28 ${className}`.trim()}
     >
-      <div className="mx-auto w-[92%] md:w-[75%]">
+      <div className="mx-auto w-[92%] md:w-[60%]">
         <div className="overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           <SponsorTrack items={allSponsors} />
         </div>

@@ -85,6 +85,39 @@ export const COOKIES_PAGE_DATA = {
       title: "Retention Schedule",
       body: "Session tokens expire immediately when your browser closes. Consent choices persist locally for up to 12 months unless cleared via browser settings or updated manually through our Cookie Preferences controller below.",
     },
+    {
+      number: "06",
+      title: "Browser & Device Controls",
+      body: "Modern browsers allow blocking or clearing site storage at any time via privacy settings. Blocking strictly necessary storage only clears saved consent choices and preference filters without affecting access to match logs or fixtures.",
+    },
+  ],
+  tableTitle: "Registered Storage & Cookie Ledger",
+  tableHeaders: ["Storage Key", "Category", "Purpose", "Duration"],
+  tableRows: [
+    [
+      "unitedfc_cookie_consent",
+      "Strictly Necessary",
+      "Stores your accepted/rejected cookie categories locally",
+      "12 Months",
+    ],
+    [
+      "unitedfc_unit_filter",
+      "Club Preferences",
+      "Maintains positional unit selection in the Squad directory",
+      "Session",
+    ],
+    [
+      "unitedfc_divup_tab",
+      "Club Preferences",
+      "Preserves active sporting & governance tab on DIVUP routes",
+      "Session",
+    ],
+    [
+      "_ufc_telemetry",
+      "Match Analytics",
+      "Aggregated anonymous page performance and fixture reads",
+      "30 Days",
+    ],
   ],
   relatedLinks: [
     { label: "Privacy Policy", href: ROUTES.PRIVACY },
@@ -146,6 +179,39 @@ export const PRIVACY_PAGE_DATA = {
       title: "Your Access, Correction & Erasure Rights",
       body: "You may request a copy of personal records held by UnitedFC, request corrections to squad or contact records, or ask for full deletion at any time by contacting hello@unitedfc.club.",
     },
+    {
+      number: "07",
+      title: "Policy Updates & Incident Escalation",
+      body: "Material changes to how ENOMOTIA handles club, player, or supporter data are published directly on this page with an updated revision stamp. Urgent privacy concerns receive priority escalation to club leadership.",
+    },
+  ],
+  tableTitle: "Club Data Processing Matrix",
+  tableHeaders: ["Data Scope", "Collected Details", "Operational Basis", "Retention"],
+  tableRows: [
+    [
+      "Squad Trialists",
+      "Name, email, preferred position, trial dates",
+      "Sporting selection & scheduling",
+      "1 Season",
+    ],
+    [
+      "Matchday Volunteers",
+      "Name, email, ops crew track, availability",
+      "Matchday briefing & accreditation",
+      "Active Season",
+    ],
+    [
+      "First Team Profiles",
+      "Player name, number, position & DIVUP telemetry",
+      "Legitimate sporting record",
+      "Active Career / Archive",
+    ],
+    [
+      "Newsletter Subscribers",
+      "Email address submitted in footer",
+      "Explicit opt-in consent",
+      "Until Unsubscribe",
+    ],
   ],
   relatedLinks: [
     { label: "Cookies Policy", href: ROUTES.COOKIES },
@@ -207,6 +273,39 @@ export const TERMS_PAGE_DATA = {
       title: "Governing Law & Formal Notices",
       body: "These terms are governed by the applicable laws of India with venue in Chennai, Tamil Nadu. Formal club communications should be addressed to hello@unitedfc.club.",
     },
+    {
+      number: "07",
+      title: "Volunteers, Media Releases & Participation",
+      body: "Matchday volunteers operating along the touchline must follow technical-zone accreditation briefings issued by Club Operations. Volunteer service builds club heritage and sports-ops experience without implying salaried employment unless contracted separately.",
+    },
+  ],
+  tableTitle: "Governance & Matchday Standards Summary",
+  tableHeaders: ["Domain", "Applicable Rule", "Authority", "Review Cycle"],
+  tableRows: [
+    [
+      "Open Trials",
+      "Zero paid entry; 11-a-side merit fitness required",
+      "Technical Staff",
+      "Per 10 Matches",
+    ],
+    [
+      "Ground Safety",
+      "Shinguards, studs compliance & zero tolerance conduct",
+      "Match Commissioner",
+      "Every Fixture",
+    ],
+    [
+      "Media & Crest",
+      "No unauthorized merchandise or brand impersonation",
+      "ENOMOTIA",
+      "Continuous",
+    ],
+    [
+      "DIVUP Standings",
+      "Logged match metrics subject to official verification",
+      "DIVUP Competition Desk",
+      "Post-Match",
+    ],
   ],
   relatedLinks: [
     { label: "Privacy Policy", href: ROUTES.PRIVACY },

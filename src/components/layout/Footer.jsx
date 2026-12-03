@@ -14,18 +14,18 @@ const LEFT_LINKS = [
   { label: "Founding Team", href: ROUTES.FOUNDING_TEAM },
   { label: "Squad", href: ROUTES.SQUAD },
   { label: "DIVUP", href: ROUTES.DIVUP },
+  { label: "News", href: ROUTES.NEWS },
   { label: "Contact Us", href: ROUTES.CONTACT },
-  { label: "Road to CFA", href: `${ROUTES.DIVUP}#road-to-cfa` },
 ];
 
 const RIGHT_LINKS = [
   { label: "Volunteers", href: `${ROUTES.CONTACT}#volunteers` },
   { label: "Open Trials", href: `${ROUTES.SQUAD}#trials` },
   { label: "DIVUP Points", href: `${ROUTES.DIVUP}#points` },
+  { label: "Road to CFA", href: `${ROUTES.DIVUP}#road-to-cfa` },
   { label: "Cookies Policy", href: ROUTES.COOKIES },
   { label: "Privacy Policy", href: ROUTES.PRIVACY },
   { label: "Terms of Service", href: ROUTES.TERMS },
-  { label: "404", href: "/404" },
 ];
 
 const SOCIALS = [
