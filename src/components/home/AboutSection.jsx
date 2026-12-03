@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { ParallaxStripReveal } from "@/components/ui/parallax-strip-slider";
 import { ABOUT_DATA } from "@/data/home";
 import styles from "./HomeSections.module.css";
 
@@ -34,7 +34,7 @@ export function AboutSection() {
 
         <div className="lg:col-span-6">
           <div className={`${styles.angledFrame} aspect-video w-full`}>
-            <Image src={ABOUT_DATA.image} alt={ABOUT_DATA.imageAlt} fill className="object-cover" />
+            <ParallaxStripReveal src={ABOUT_DATA.image} alt={ABOUT_DATA.imageAlt} />
           </div>
         </div>
       </div>

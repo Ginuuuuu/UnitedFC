@@ -27,6 +27,36 @@ export const CLUB_STATS = [
   { value: "1", label: "Club Family" },
 ];
 
+export const CLUB_REEL_IMAGES = [
+  "/images/about-team.jpg",
+  "/images/news-pitch.jpg",
+  "/images/news-academy.jpg",
+  "/images/news-chapter.jpg",
+  "/images/journey-stadium.jpg",
+  "/images/hero-stadium.jpg",
+];
+
+export const FOOTBALL_SPONSORS = {
+  eyebrow: "Global Football Standards",
+  title: "Built Beside the Game's Biggest Partners",
+  rowOne: [
+    { name: "ADIDAS", tag: "Match Kits" },
+    { name: "NIKE", tag: "Performance" },
+    { name: "PUMA", tag: "Footwear" },
+    { name: "EMIRATES", tag: "Aviation Partner" },
+    { name: "QATAR AIRWAYS", tag: "Global Carrier" },
+    { name: "ETIHAD AIRWAYS", tag: "Stadium Partner" },
+  ],
+  rowTwo: [
+    { name: "STANDARD CHARTERED", tag: "Banking" },
+    { name: "SPOTIFY", tag: "Audio & Culture" },
+    { name: "RAKUTEN", tag: "Technology" },
+    { name: "UMBRO", tag: "Heritage Apparel" },
+    { name: "NEW BALANCE", tag: "Training Gear" },
+    { name: "JEEP", tag: "Mobility" },
+  ],
+};
+
 export const QUOTE_DATA = {
   eyebrow: "Touchline Truth",
   quote:

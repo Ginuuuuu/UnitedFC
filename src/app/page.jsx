@@ -4,6 +4,7 @@ import {
   JourneySection,
   NewsSection,
   QuoteBannerSection,
+  SponsorMarqueeSection,
   StatsSection,
 } from "@/components/home";
 import { SectionTransitionPair } from "@/components/layout/SectionTransition";
@@ -21,6 +22,7 @@ export default function HomePage() {
       <StatsSection />
       <JourneySection />
       <NewsSection />
+      <SponsorMarqueeSection />
     </main>
   );
 }

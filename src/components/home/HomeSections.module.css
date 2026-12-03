@@ -79,3 +79,57 @@
   position: relative;
   overflow: hidden;
 }
+
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marqueeTrackWrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marqueeTrack,
+.marqueeTrackReverse {
+  display: flex;
+  width: max-content;
+  gap: 3.5rem;
+  animation: marqueeScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.marqueeTrackReverse {
+  animation-direction: reverse;
+  animation-duration: 32s;
+}
+
+.marqueeTrackWrap:hover .marqueeTrack,
+.marqueeTrackWrap:hover .marqueeTrackReverse {
+  animation-play-state: paused;
+}
+
+.sponsorItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  opacity: 0.88;
+  transition: opacity 200ms ease;
+}
+
+.sponsorItem:hover {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack,
+  .marqueeTrackReverse {
+    animation: none;
+  }
+}
