@@ -1,9 +1,9 @@
 /* 6K Display View (5600px to 7399.98px, centered around 6016x3384) */
 @media screen and (min-width: 5600px) and (max-width: 7399.98px) {
   :root {
-    --container-max: 3200px;
-    --section-padding-x: 7rem;
-    --section-padding-y: 10.5rem;
+    --container-max: 4800px;
+    --section-padding-x: 4.5rem;
+    --section-padding-y: 7rem;
     --navbar-height: 116px;
     --hero-title-size: 10.5rem;
     --section-title-size: 5.75rem;

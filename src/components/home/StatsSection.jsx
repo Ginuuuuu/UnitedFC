@@ -10,7 +10,7 @@ export function StatsSection() {
       aria-label="Club gallery reel"
       className="flex min-h-[100svh] w-full items-center justify-center bg-background px-[var(--section-padding-x)] py-16"
     >
-      <div className="relative aspect-square w-[min(82vw,66svh)] overflow-hidden rounded-[2px]">
+      <div className="relative aspect-video w-[min(88vw,64rem)] max-h-[70svh] overflow-hidden rounded-[2px]">
         <ImagePlayer
           images={CLUB_REEL_IMAGES}
           interval={650}
@@ -21,7 +21,7 @@ export function StatsSection() {
               src={src}
               alt="UnitedFC matchday and training moment"
               fill
-              sizes="(max-width: 768px) 82vw, 66vh"
+              sizes="(max-width: 768px) 88vw, 1024px"
               className="object-cover"
             />
           )}

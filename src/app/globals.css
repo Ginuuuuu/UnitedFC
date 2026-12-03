@@ -12,9 +12,9 @@
   --color-text: #a6a1a3;
   --color-divider: #1e1e22;
 
-  --container-max: 1152px;
-  --section-padding-x: 1.5rem;
-  --section-padding-y: 4rem;
+  --container-max: 100%;
+  --section-padding-x: clamp(1rem, 2vw, 2rem);
+  --section-padding-y: 3rem;
   --navbar-height: 64px;
   --hero-title-size: 3.5rem;
   --section-title-size: 2.25rem;

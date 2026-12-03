@@ -2,11 +2,6 @@ import { ROUTES } from "@/constants";
 
 export const mainNavigation = [
   {
-    label: "Home",
-    href: ROUTES.HOME,
-    description: "UnitedFC home page",
-  },
-  {
     label: "Story & Journey",
     href: ROUTES.STORY,
     description: "The history and journey of UnitedFC",
@@ -66,6 +61,7 @@ export const footerColumns = [
       { label: "First Team", href: ROUTES.SQUAD },
       { label: "Latest News", href: ROUTES.HOME },
       { label: "Club Identity", href: ROUTES.HOME },
+      { label: "Volunteers", href: `${ROUTES.CONTACT}#volunteers` },
     ],
   },
   {
