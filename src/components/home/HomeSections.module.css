@@ -98,7 +98,7 @@
 .marqueeTrackReverse {
   display: flex;
   width: max-content;
-  gap: 3.5rem;
+  gap: 2.25rem;
   animation: marqueeScroll 28s linear infinite;
   will-change: transform;
 }
