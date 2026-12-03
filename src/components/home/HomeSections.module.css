@@ -24,6 +24,23 @@
   line-height: 0.94;
 }
 
+.secondSectionGraphite {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-top: clamp(7rem, 14vh, 11rem);
+  padding-bottom: var(--section-padding-y);
+  background: linear-gradient(
+    180deg,
+    rgba(30, 30, 34, 0) 0%,
+    rgba(30, 30, 34, 0.28) 70px,
+    rgba(30, 30, 34, 0.68) 145px,
+    rgba(30, 30, 34, 0.94) 215px,
+    #1e1e22 270px,
+    #1e1e22 100%
+  );
+}
+
 .sectionTitle {
   font-size: var(--section-title-size);
   line-height: 1.1;

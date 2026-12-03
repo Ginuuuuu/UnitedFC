@@ -6,9 +6,9 @@ import styles from "./HomeSections.module.css";
 
 export function AboutSection() {
   return (
-    <section className="flex min-h-[100svh] items-center bg-surface">
+    <section className={styles.secondSectionGraphite}>
       <div
-        className={`${styles.container} ${styles.sectionSpace} grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12`}
+        className={`${styles.container} grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12`}
       >
         <div className="lg:col-span-6">
           <p className="font-body text-xs font-bold uppercase tracking-[0.18em] text-accent">
