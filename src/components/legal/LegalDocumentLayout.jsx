@@ -15,22 +15,26 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
     let rafId = null;
 
     const updateActiveClause = () => {
-      const targetY = window.innerHeight * 0.36;
-      let closestIdx = 0;
-      let minDist = Infinity;
+      const triggerY = window.innerHeight * 0.42;
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
 
+      if (atBottom && clauseRefs.current.length > 0) {
+        setActiveIndex(clauseRefs.current.length - 1);
+        rafId = null;
+        return;
+      }
+
+      let activeIdx = 0;
       clauseRefs.current.forEach((node, idx) => {
         if (!node) return;
         const rect = node.getBoundingClientRect();
-        const anchor = rect.top + Math.min(rect.height * 0.35, 110);
-        const dist = Math.abs(anchor - targetY);
-        if (dist < minDist) {
-          minDist = dist;
-          closestIdx = idx;
+        if (rect.top <= triggerY) {
+          activeIdx = idx;
         }
       });
 
-      setActiveIndex(closestIdx);
+      setActiveIndex(activeIdx);
       rafId = null;
     };
 
@@ -56,7 +60,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
   const scrollToClause = (idx) => {
     const node = clauseRefs.current[idx];
     if (!node) return;
-    node.scrollIntoView({ behavior: "smooth", block: "center" });
+    node.scrollIntoView({ behavior: "smooth", block: "start" });
     setActiveIndex(idx);
   };
 
@@ -64,7 +68,8 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
     window.dispatchEvent(new Event(COOKIE_CONSENT_EVENT));
   };
 
-  const { lastUpdated, sections, relatedLinks } = data;
+  const { lastUpdated, sidebar, sections, relatedLinks } = data;
+  const lastTitleIdx = sidebar.titleLines.length - 1;
 
   return (
     <main className="bg-background">
@@ -77,74 +82,91 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
           />
         }
         secondSection={
-          <section className="w-full bg-section py-10 md:py-12">
+          <section className="w-full bg-section pt-20 pb-16 md:pt-28 md:pb-24">
             <div className="mx-auto grid w-full max-w-[var(--container-max)] grid-cols-1 items-start gap-12 px-[var(--section-padding-x)] lg:grid-cols-12 lg:gap-14">
-              {/* Left Sticky Full-Height Contents Rail */}
-              <aside className="lg:sticky lg:top-[var(--navbar-height)] lg:col-span-4 lg:flex lg:h-[calc(100svh-var(--navbar-height))] lg:flex-col lg:justify-between lg:py-6">
+              {/* Left Sticky Column matching editorial Workbench reference */}
+              <aside className="lg:sticky lg:top-[calc(var(--navbar-height)+1.5rem)] lg:col-span-5 lg:flex lg:min-h-[calc(100svh-var(--navbar-height)-3rem)] lg:flex-col lg:justify-between lg:py-4">
                 <div>
-                  <div className="flex items-center justify-between border-b border-divider pb-4 font-body text-xs font-bold uppercase tracking-[0.16em]">
-                    <span className="text-text/75">LAST UPDATED</span>
+                  <p className="font-accent text-3xl text-accent sm:text-4xl">
+                    {sidebar.cursiveEyebrow}
+                  </p>
+
+                  <h2 className="mt-4 font-heading text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-6xl">
+                    {sidebar.titleLines.map((line, idx) => (
+                      <span
+                        key={line}
+                        className={`block ${idx === lastTitleIdx ? "text-accent" : "text-heading"}`}
+                      >
+                        {line}
+                      </span>
+                    ))}
+                  </h2>
+
+                  <p className="mt-6 max-w-md font-body text-sm leading-relaxed text-text sm:text-base">
+                    {sidebar.subtitle}
+                  </p>
+
+                  {/* Scroll-synced dash numbered index */}
+                  <nav aria-label="Policy sections" className="mt-10 space-y-3">
+                    {sections.map((section, idx) => {
+                      const isActive = idx === activeIndex;
+                      return (
+                        <button
+                          key={section.number}
+                          type="button"
+                          onClick={() => scrollToClause(idx)}
+                          className={`flex w-full cursor-pointer items-center gap-3.5 text-left font-body text-xs uppercase tracking-[0.14em] transition-colors duration-300 focus:outline-none sm:text-sm ${
+                            isActive
+                              ? "font-bold text-heading"
+                              : "font-medium text-text/45 hover:text-text/80"
+                          }`}
+                        >
+                          <span
+                            className={`shrink-0 tabular-nums transition-colors duration-300 ${
+                              isActive ? "text-accent" : "text-text/45"
+                            }`}
+                          >
+                            {section.number}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className={`h-px shrink-0 transition-all duration-300 ${
+                              isActive ? "w-9 bg-accent" : "w-4 bg-text/30"
+                            }`}
+                          />
+                          <span className="truncate leading-snug">{section.title}</span>
+                        </button>
+                      );
+                    })}
+                  </nav>
+                </div>
+
+                <div className="mt-10 border-t border-divider pt-5">
+                  <div className="mb-4 flex items-center justify-between font-body text-[11px] font-bold uppercase tracking-[0.14em]">
+                    <span className="text-text/70">UPDATED</span>
                     <span className="text-heading">{lastUpdated}</span>
                   </div>
 
-                  <p className="mt-6 mb-4 font-body text-xs font-bold uppercase tracking-[0.18em] text-text/75">
-                    CONTENTS
-                  </p>
-                </div>
-
-                <nav
-                  aria-label="Policy sections"
-                  className="my-auto flex flex-col justify-center space-y-1 py-4"
-                >
-                  {sections.map((section, idx) => {
-                    const isActive = idx === activeIndex;
-                    return (
-                      <button
-                        key={section.number}
-                        type="button"
-                        onClick={() => scrollToClause(idx)}
-                        className={`flex w-full cursor-pointer items-baseline gap-4 px-4 py-3 text-left font-body text-xs uppercase tracking-[0.07em] transition-colors duration-200 focus:outline-none sm:text-[13px] ${
-                          isActive
-                            ? "bg-accent font-bold text-background"
-                            : "bg-transparent font-medium text-text hover:text-heading"
-                        }`}
-                      >
-                        <span
-                          className={`shrink-0 tabular-nums ${
-                            isActive ? "text-background/85" : "text-text/60"
-                          }`}
-                        >
-                          {section.number}
-                        </span>
-                        <span className="leading-snug">{section.title}</span>
-                      </button>
-                    );
-                  })}
-                </nav>
-
-                <div className="border-t border-divider pt-5">
                   {showCookieManager ? (
-                    <div className="mb-4 pb-4 border-b border-divider">
-                      <button
-                        type="button"
-                        onClick={openCookiePreferences}
-                        className="inline-flex cursor-pointer items-center gap-2 font-body text-xs font-bold uppercase tracking-[0.14em] text-accent transition-opacity hover:opacity-80 focus:outline-none sm:text-[13px]"
-                      >
-                        <span>Manage Cookie Preferences</span>
-                        <ArrowRight size={14} aria-hidden="true" />
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={openCookiePreferences}
+                      className="mb-4 inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-heading transition-opacity hover:opacity-90 focus:outline-none"
+                    >
+                      <span>Manage Cookie Preferences</span>
+                      <ArrowRight size={13} className="text-accent" aria-hidden="true" />
+                    </button>
                   ) : null}
 
-                  <div className="flex flex-col gap-2.5">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                     {relatedLinks.map((link) => (
                       <Link
                         key={link.href}
                         href={link.href}
-                        className="inline-flex items-center justify-between font-body text-xs font-semibold uppercase tracking-[0.12em] text-text transition-colors hover:text-accent sm:text-[13px]"
+                        className="inline-flex items-center gap-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-text transition-colors hover:text-accent"
                       >
                         <span>{link.label}</span>
-                        <ArrowRight size={14} className="text-accent" aria-hidden="true" />
+                        <ArrowRight size={12} className="text-accent" aria-hidden="true" />
                       </Link>
                     ))}
                   </div>
@@ -152,7 +174,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
               </aside>
 
               {/* Right Paragraph-Only Legal Clauses Column */}
-              <div className="lg:col-span-7 lg:col-start-6">
+              <div className="lg:col-span-6 lg:col-start-7 lg:pt-4">
                 <div className="divide-y divide-divider border-t border-divider">
                   {sections.map((section, idx) => (
                     <article
@@ -160,7 +182,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                       ref={(el) => {
                         clauseRefs.current[idx] = el;
                       }}
-                      className="py-10 first:pt-8 last:pb-16 sm:py-12"
+                      className="scroll-mt-[calc(var(--navbar-height)+1.5rem)] py-10 first:pt-6 last:pb-16 sm:py-12"
                     >
                       <h2 className="flex items-baseline gap-4 font-heading text-xl font-bold uppercase tracking-tight text-heading sm:text-2xl">
                         <span className="font-body text-base font-medium tabular-nums text-text/60 sm:text-lg">

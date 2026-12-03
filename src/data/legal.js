@@ -38,6 +38,12 @@ export const COOKIE_BANNER_DATA = {
 
 export const COOKIES_PAGE_DATA = {
   lastUpdated: "DECEMBER 2026",
+  sidebar: {
+    cursiveEyebrow: "/ Cookies Charter",
+    titleLines: ["Transparent", "club", "telemetry."],
+    subtitle:
+      "We run zero ad-network trackers. Browser storage exists strictly for navigation reliability, club filters, and optional matchday analytics.",
+  },
   hero: {
     word: "cookies",
     description:
@@ -114,6 +120,12 @@ export const COOKIES_PAGE_DATA = {
 
 export const PRIVACY_PAGE_DATA = {
   lastUpdated: "DECEMBER 2026",
+  sidebar: {
+    cursiveEyebrow: "/ Privacy Charter",
+    titleLines: ["Protecting", "player & club", "records."],
+    subtitle:
+      "We safeguard trialist details, matchday volunteers, and first-team telemetry — collecting strictly what keeps football operations moving.",
+  },
   hero: {
     word: "privacy",
     description:
@@ -198,6 +210,12 @@ export const PRIVACY_PAGE_DATA = {
 
 export const TERMS_PAGE_DATA = {
   lastUpdated: "DECEMBER 2026",
+  sidebar: {
+    cursiveEyebrow: "/ Club Governance",
+    titleLines: ["One rulebook", "from pitch to", "digital."],
+    subtitle:
+      "Clear expectations governing open merit trials, Chennai Grassroots Complex ground conduct, volunteer crews, and official UnitedFC assets.",
+  },
   hero: {
     word: "terms",
     description:

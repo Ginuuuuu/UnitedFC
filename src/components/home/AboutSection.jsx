@@ -20,9 +20,15 @@ export function AboutSection() {
   const current = ABOUT_SLIDES[activeIndex] ?? ABOUT_SLIDES[0];
 
   return (
-    <section className={`relative flex-col lg:flex-row ${styles.secondSectionGraphite}`}>
-      <div className={`${styles.container} relative z-10 w-full`}>
-        <div className="w-full lg:w-1/2 lg:pr-12">
+    <section
+      className="relative grid min-h-[100svh] w-full grid-cols-1 items-stretch bg-surface lg:grid-cols-2"
+      style={{
+        background:
+          "linear-gradient(180deg, rgba(30, 30, 34, 0) 0%, rgba(30, 30, 34, 0.92) 180px, #1e1e22 250px, #1e1e22 100%)",
+      }}
+    >
+      <div className="relative z-10 flex items-center px-[var(--section-padding-x)] pt-[clamp(6.5rem,13vh,10rem)] pb-[var(--section-padding-y)] lg:pr-12">
+        <div className="w-full max-w-[34rem] lg:ml-auto lg:mr-12">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.title}
@@ -55,9 +61,7 @@ export function AboutSection() {
         </div>
       </div>
 
-      <div
-        className={`${styles.editorialMedia} relative mt-10 aspect-[4/3] w-full lg:mt-0 lg:aspect-auto lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2`}
-      >
+      <div className="relative min-h-[55svh] w-full overflow-hidden lg:h-full lg:min-h-[100svh]">
         <ParallaxStripSlider
           slides={SLIDER_ITEMS}
           autoplay
