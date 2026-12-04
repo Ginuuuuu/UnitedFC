@@ -168,12 +168,11 @@ export const CLUB_PRODUCTS = {
   ],
 };
 
-const SQUAD_CASUAL_CUTOUTS = [
-  "/images/squad/casual-1.png",
-  "/images/squad/casual-2.png",
-  "/images/squad/casual-3.png",
-  "/images/squad/casual-4.png",
-  "/images/squad/casual-5.png",
+const SQUAD_THIGH_JERSEY_CUTOUTS = [
+  "/images/squad/thigh-p1.png",
+  "/images/squad/thigh-p2.png",
+  "/images/squad/thigh-p3.png",
+  "/images/squad/thigh-away.png",
 ];
 
 export const HOME_SQUAD_LINEUP = {
@@ -205,8 +204,11 @@ export const HOME_SQUAD_LINEUP = {
     { number: "22", name: "Naveen Bharathi", position: "Utility Fullback", unit: "DEFENDERS" },
   ].map((p, idx) => ({
     ...p,
-    image: SQUAD_CASUAL_CUTOUTS[idx % SQUAD_CASUAL_CUTOUTS.length],
-    mirror: idx % 3 === 1,
+    image:
+      p.unit === "GOALKEEPERS"
+        ? "/images/squad/thigh-gk.png"
+        : SQUAD_THIGH_JERSEY_CUTOUTS[idx % SQUAD_THIGH_JERSEY_CUTOUTS.length],
+    mirror: idx % 2 === 1,
   })),
 };
 

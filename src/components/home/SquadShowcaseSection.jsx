@@ -23,35 +23,35 @@ function SquadPlayerFigure({ player, isHovered, isFaded, onActivate, onDeactivat
       }}
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       style={{ zIndex: isHovered ? 60 : zBase }}
-      className="relative h-[160px] w-[70px] shrink-0 cursor-pointer focus:outline-none sm:h-[260px] sm:w-[116px] lg:h-[325px] lg:w-[144px] xl:h-[355px] xl:w-[158px]"
+      className="relative h-[155px] w-[72px] shrink-0 cursor-pointer focus:outline-none sm:h-[235px] sm:w-[112px] lg:h-[285px] lg:w-[136px] xl:h-[315px] xl:w-[150px]"
     >
-      {/* Pure Text Details Near Hovered Player (No Card Box) */}
-      {isHovered ? (
-        <div className="pointer-events-none absolute -top-12 left-1/2 z-50 w-max -translate-x-1/2 text-center [text-shadow:0_2px_12px_rgba(251,247,246,0.98),0_0_6px_rgba(251,247,246,0.95)]">
-          <p className="font-sports text-2xl leading-none tracking-wider text-primary sm:text-3xl">
-            #{player.number}
-          </p>
-          <p className="font-heading text-sm font-extrabold leading-tight text-heading sm:text-base">
-            {player.name}
-          </p>
-          <p className="font-body text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
-            {player.position}
-          </p>
-        </div>
-      ) : null}
-
-      <div className="relative h-full w-full [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]">
+      <div className="relative h-full w-full [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]">
         <Image
           src={player.image}
           alt={`${player.name} — #${player.number} ${player.position}`}
           fill
           unoptimized
-          sizes="140px"
+          sizes="160px"
           className={`object-contain object-bottom drop-shadow-[0_12px_20px_rgba(34,30,30,0.18)] ${
             player.mirror ? "-scale-x-100" : ""
           }`}
         />
       </div>
+
+      {/* Pure Text Details Right Below the Respective Player's Image */}
+      {isHovered ? (
+        <div className="pointer-events-none absolute top-full left-1/2 z-[70] mt-1.5 w-max -translate-x-1/2 text-center [text-shadow:0_2px_12px_rgba(251,247,246,0.98),0_0_6px_rgba(251,247,246,0.95)]">
+          <p className="font-sports text-xl leading-none tracking-wider text-primary sm:text-2xl">
+            #{player.number}
+          </p>
+          <p className="font-heading text-xs font-extrabold leading-tight text-heading sm:text-sm">
+            {player.name}
+          </p>
+          <p className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
+            {player.position}
+          </p>
+        </div>
+      ) : null}
     </motion.div>
   );
 }
@@ -66,22 +66,22 @@ export function SquadShowcaseSection() {
   return (
     <section
       aria-label="UnitedFC first team squad group"
-      className="relative z-20 flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-background px-[var(--section-padding-x)] pt-12 pb-6"
+      className="relative z-20 flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-background px-[var(--section-padding-x)] pt-10 pb-16"
     >
       {/* Top Middle Muted "squad" Heading Only */}
       <div className="mx-auto w-full text-center">
         <h2
-          className="font-heading font-extrabold lowercase leading-[0.86] tracking-tight text-text/75"
-          style={{ fontSize: "clamp(4.8rem, 11.5vw, 10rem)" }}
+          className="font-heading font-extrabold lowercase leading-[0.82] tracking-tight text-text/75"
+          style={{ fontSize: "clamp(6.2rem, 17vw, 15.5rem)" }}
         >
           {headline}
         </h2>
       </div>
 
       {/* 22 Separate Transparent PNG Players Arranged as One Cohesive Group Photo */}
-      <div className="relative mx-auto my-auto flex w-full max-w-[1460px] flex-col items-center justify-center pt-4">
+      <div className="relative mx-auto my-auto flex w-full max-w-[1460px] flex-col items-center justify-center pt-4 pb-10">
         {/* Back Row (11 players) */}
-        <div className="flex items-end justify-center -space-x-6 sm:-space-x-8 lg:-space-x-9 -mb-16 sm:-mb-24 lg:-mb-28">
+        <div className="flex items-end justify-center -space-x-6 sm:-space-x-8 lg:-space-x-9 -mb-14 sm:-mb-20 lg:-mb-24">
           {backRow.map((player, index) => (
             <SquadPlayerFigure
               key={player.number}
