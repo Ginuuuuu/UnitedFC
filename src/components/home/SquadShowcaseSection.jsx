@@ -23,16 +23,16 @@ function SquadPlayerFigure({ player, isHovered, isFaded, onActivate, onDeactivat
       }}
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       style={{ zIndex: isHovered ? 60 : zBase }}
-      className="relative h-[145px] w-[68px] shrink-0 cursor-pointer focus:outline-none sm:h-[215px] sm:w-[102px] lg:h-[255px] lg:w-[122px] xl:h-[305px] xl:w-[146px]"
+      className="relative h-[170px] w-[82px] shrink-0 cursor-pointer focus:outline-none sm:h-[255px] sm:w-[124px] lg:h-[305px] lg:w-[148px] xl:h-[355px] xl:w-[172px]"
     >
-      <div className="relative h-full w-full [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]">
+      <div className="relative h-full w-full">
         <Image
           src={player.image}
           alt={`${player.name} — #${player.number} ${player.position}`}
           fill
           unoptimized
-          sizes="160px"
-          className={`object-contain object-bottom drop-shadow-[0_12px_20px_rgba(34,30,30,0.18)] ${
+          sizes="180px"
+          className={`object-contain object-bottom ${
             player.mirror ? "-scale-x-100" : ""
           }`}
         />
@@ -79,7 +79,7 @@ export function SquadShowcaseSection() {
       </div>
 
       {/* 22 Separate Transparent PNG Players Arranged as One Cohesive Group Photo */}
-      <div className="relative mx-auto my-auto flex w-full max-w-[1460px] flex-col items-center justify-center pt-0 pb-14">
+      <div className="relative mx-auto my-auto flex w-full max-w-[1560px] flex-col items-center justify-center pt-0 pb-14">
         {/* Back Row (11 players) */}
         <div className="flex items-end justify-center -space-x-6 sm:-space-x-8 lg:-space-x-9 -mb-16 sm:-mb-24 lg:-mb-28">
           {backRow.map((player, index) => (
