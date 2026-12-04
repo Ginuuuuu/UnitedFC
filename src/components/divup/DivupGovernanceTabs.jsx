@@ -22,7 +22,7 @@ export function DivupGovernanceTabs() {
   return (
     <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
       <div className="lg:col-span-5">
-        <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-accent">
+        <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
           {current.data.eyebrow}
         </p>
         <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl">
@@ -47,7 +47,7 @@ export function DivupGovernanceTabs() {
                 aria-selected={isSelected}
                 onClick={() => setActiveKey(track.key)}
                 className={`flex w-full cursor-pointer items-center justify-between py-4 text-left font-heading text-sm font-bold uppercase tracking-[0.14em] transition-colors focus:outline-none ${
-                  isSelected ? "text-accent" : "text-text hover:text-heading"
+                  isSelected ? "text-primary" : "text-text hover:text-heading"
                 }`}
               >
                 <span>{track.tabLabel}</span>
@@ -63,7 +63,7 @@ export function DivupGovernanceTabs() {
           {current.data.items.map((item) => (
             <div key={item.number} className="py-6 first:pt-0">
               <div className="grid grid-cols-[3rem_1fr] items-baseline gap-4">
-                <span className="font-sports text-2xl tracking-wider text-accent">
+                <span className="font-sports text-2xl tracking-wider text-primary">
                   {item.number}
                 </span>
                 <div>

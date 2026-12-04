@@ -32,7 +32,7 @@ export default function OfflinePage() {
   return (
     <main className="flex min-h-[100svh] items-center bg-background pt-[var(--navbar-height)]">
       <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)] py-20">
-        <div className="inline-flex items-center gap-2 text-accent">
+        <div className="inline-flex items-center gap-2 text-primary">
           {isOnline ? (
             <Wifi size={16} aria-hidden="true" />
           ) : (
@@ -57,7 +57,7 @@ export default function OfflinePage() {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-heading transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
           >
             <RefreshCw size={15} className="text-accent" aria-hidden="true" />
             <span>Refresh Pitch</span>
@@ -65,7 +65,7 @@ export default function OfflinePage() {
 
           <Link
             href={ROUTES.HOME}
-            className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-accent transition-opacity hover:opacity-80 focus:outline-none"
+            className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-primary transition-opacity hover:opacity-80 focus:outline-none"
           >
             Home →
           </Link>

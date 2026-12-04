@@ -24,7 +24,7 @@ function SquadMemberCard({ player, tilted = false, className = "" }) {
       {/* Subtle bottom gradient for resting player name legibility */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-background/15 to-transparent transition-opacity duration-300 group-hover:opacity-60"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/20 to-transparent transition-opacity duration-300 group-hover:opacity-60"
       />
 
       {/* Halftone stippled dot overlay visible on hover */}
@@ -33,7 +33,7 @@ function SquadMemberCard({ player, tilted = false, className = "" }) {
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(11, 11, 12, 0.6) 1px, rgba(166, 161, 163, 0.08) 1px)",
+            "radial-gradient(rgba(34, 30, 30, 0.55) 1px, rgba(251, 247, 246, 0.08) 1px)",
           backgroundSize: "4px 4px",
         }}
       />
@@ -42,15 +42,15 @@ function SquadMemberCard({ player, tilted = false, className = "" }) {
       <div className="relative z-10 flex h-full flex-col justify-between p-4">
         {/* Top Row: //KPI left + Huge KPI Value & 2-line Caption right */}
         <div className="flex items-start justify-between gap-3">
-          <p className="font-body text-[11px] font-medium uppercase tracking-[0.14em] text-heading/80 opacity-0 transition-all duration-300 group-hover:opacity-100">
+          <p className="font-body text-[11px] font-medium uppercase tracking-[0.14em] text-on-primary/80 opacity-0 transition-all duration-300 group-hover:opacity-100">
             &#47;&#47;KPI
           </p>
 
           <div className="translate-y-1 text-right opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-            <p className="font-heading text-4xl font-bold leading-none tracking-tight text-heading sm:text-[2.6rem]">
+            <p className="font-heading text-4xl font-bold leading-none tracking-tight text-on-primary sm:text-[2.6rem]">
               {player.kpiValue}
             </p>
-            <p className="ml-auto mt-1.5 max-w-[9.5rem] font-body text-[11px] leading-[1.3] text-heading/85">
+            <p className="ml-auto mt-1.5 max-w-[9.5rem] font-body text-[11px] leading-[1.3] text-on-primary/85">
               {player.kpiLabel}
             </p>
           </div>
@@ -59,18 +59,18 @@ function SquadMemberCard({ player, tilted = false, className = "" }) {
         {/* Thin Vertical Hairline Rule on Right Edge */}
         <div
           aria-hidden="true"
-          className="my-3 ml-auto mr-1 w-px flex-1 bg-heading/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="my-3 ml-auto mr-1 w-px flex-1 bg-on-primary/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         />
 
         {/* Bottom Row: Player Name / Role / Links left + Bar Signal Icon right */}
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="truncate font-heading text-base font-bold leading-snug text-heading">
+            <h3 className="truncate font-heading text-base font-bold leading-snug text-on-primary">
               {player.name}
             </h3>
             <div className="max-h-0 overflow-hidden opacity-0 transition-all duration-300 ease-out group-hover:mt-0.5 group-hover:max-h-20 group-hover:opacity-100">
-              <p className="truncate font-body text-xs text-heading/80">{player.role}</p>
-              <div className="mt-2.5 flex items-center gap-3 text-heading/80">
+              <p className="truncate font-body text-xs text-on-primary/80">{player.role}</p>
+              <div className="mt-2.5 flex items-center gap-3 text-on-primary/80">
                 <Link
                   href="/contact"
                   aria-label={`Contact ${player.name}`}
@@ -116,7 +116,7 @@ function SquadMemberCard({ player, tilted = false, className = "" }) {
 
           <div
             aria-hidden="true"
-            className="shrink-0 text-heading/85 opacity-0 transition-all duration-300 group-hover:opacity-100"
+            className="shrink-0 text-on-primary/85 opacity-0 transition-all duration-300 group-hover:opacity-100"
           >
             <BarChart3 className="h-4 w-4" strokeWidth={2} />
           </div>
@@ -192,7 +192,7 @@ export function SquadEditorialSection() {
           <div className="lg:col-span-6">
             <h3 className="font-heading text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
               <span className="block text-heading">{featured.closingPrimary}</span>
-              <span className="block text-accent">{featured.closingHighlight}</span>
+              <span className="block text-primary">{featured.closingHighlight}</span>
             </h3>
           </div>
 
@@ -208,10 +208,10 @@ export function SquadEditorialSection() {
               href="#roster"
               className="group mt-6 inline-flex items-center gap-3 font-body text-xs font-semibold text-heading focus:outline-none sm:text-sm"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-[4px] bg-primary text-heading transition-opacity group-hover:opacity-90">
+              <span className="flex h-9 w-9 items-center justify-center rounded-[4px] bg-primary text-on-primary transition-opacity group-hover:opacity-90">
                 <ArrowRight size={16} aria-hidden="true" />
               </span>
-              <span className="transition-colors group-hover:text-accent">
+              <span className="transition-colors group-hover:text-primary">
                 {featured.discoverLabel}
               </span>
             </a>

@@ -89,12 +89,12 @@ export function CookieConsent() {
   return (
     <aside
       aria-label="Cookie preferences notice"
-      className="fixed bottom-4 right-4 z-[260] w-[calc(100vw-2rem)] max-w-[400px] rounded-lg bg-section p-5 shadow-[0_24px_60px_rgba(0,0,0,0.75)] sm:bottom-6 sm:right-6 sm:p-6"
+      className="fixed bottom-4 right-4 z-[260] w-[calc(100vw-2rem)] max-w-[400px] rounded-lg bg-section p-5 shadow-[0_24px_60px_rgba(34,30,30,0.18)] sm:bottom-6 sm:right-6 sm:p-6"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Cookie size={14} className="shrink-0 text-accent" aria-hidden="true" />
-          <p className="font-body text-[10px] font-bold uppercase tracking-[0.2em] text-accent">
+          <Cookie size={14} className="shrink-0 text-primary" aria-hidden="true" />
+          <p className="font-body text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
             {COOKIE_BANNER_DATA.eyebrow}
           </p>
         </div>
@@ -133,7 +133,7 @@ export function CookieConsent() {
                 </div>
 
                 {category.locked ? (
-                  <span className="shrink-0 font-body text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
+                  <span className="shrink-0 font-body text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
                     Required
                   </span>
                 ) : (
@@ -153,8 +153,8 @@ export function CookieConsent() {
                     }`}
                   >
                     <span
-                      className={`inline-block h-3.5 w-3.5 rounded-full bg-heading transition-transform ${
-                        active ? "translate-x-[18px]" : "translate-x-1"
+                      className={`inline-block h-3.5 w-3.5 rounded-full transition-transform ${
+                        active ? "translate-x-[18px] bg-on-primary" : "translate-x-1 bg-heading"
                       }`}
                     />
                   </button>
@@ -167,7 +167,7 @@ export function CookieConsent() {
             <Link
               href={ROUTES.COOKIES}
               onClick={() => setVisible(false)}
-              className="font-body text-[11px] font-semibold text-accent transition-opacity hover:opacity-80"
+              className="font-body text-[11px] font-semibold text-primary transition-opacity hover:opacity-80"
             >
               {COOKIE_BANNER_DATA.policyLabel} &rarr;
             </Link>
@@ -181,7 +181,7 @@ export function CookieConsent() {
           onClick={() =>
             persistChoice(expanded ? preferences : { preferences: true, analytics: true })
           }
-          className="flex-1 cursor-pointer rounded-md bg-primary px-3.5 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-heading transition-opacity hover:opacity-90 focus:outline-none"
+          className="flex-1 cursor-pointer rounded-md bg-primary px-3.5 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
         >
           {expanded ? COOKIE_BANNER_DATA.saveLabel : COOKIE_BANNER_DATA.acceptLabel}
         </button>
@@ -189,7 +189,7 @@ export function CookieConsent() {
         <button
           type="button"
           onClick={() => persistChoice({ preferences: false, analytics: false })}
-          className="flex-1 cursor-pointer rounded-md bg-surface px-3.5 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-heading transition-colors hover:text-accent focus:outline-none"
+          className="flex-1 cursor-pointer rounded-md bg-surface px-3.5 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-heading transition-colors hover:text-primary focus:outline-none"
         >
           {COOKIE_BANNER_DATA.rejectLabel}
         </button>
@@ -198,7 +198,7 @@ export function CookieConsent() {
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
           aria-expanded={expanded}
-          className="inline-flex cursor-pointer items-center gap-1 px-2.5 py-2 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-accent transition-opacity hover:opacity-80 focus:outline-none"
+          className="inline-flex cursor-pointer items-center gap-1 px-2.5 py-2 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-primary transition-opacity hover:opacity-80 focus:outline-none"
         >
           <span>{expanded ? COOKIE_BANNER_DATA.lessLabel : COOKIE_BANNER_DATA.moreLabel}</span>
           {expanded ? (

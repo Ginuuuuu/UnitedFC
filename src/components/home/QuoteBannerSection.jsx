@@ -10,7 +10,7 @@ export function QuoteBannerSection() {
             {QUOTE_DATA.eyebrow}
           </p>
 
-          <blockquote className="mt-6 font-heading text-2xl font-extrabold leading-[1.15] tracking-tight text-heading sm:text-4xl lg:text-[2.75rem]">
+          <blockquote className="mt-6 font-heading text-2xl font-extrabold leading-[1.15] tracking-tight text-on-primary sm:text-4xl lg:text-[2.75rem]">
             &ldquo;{QUOTE_DATA.quote}&rdquo;
           </blockquote>
 

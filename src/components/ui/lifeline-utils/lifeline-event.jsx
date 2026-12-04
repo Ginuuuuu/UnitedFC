@@ -38,7 +38,7 @@ export function LifelineEventText({ event, className }) {
             href={segment.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline decoration-divider underline-offset-2 transition-colors duration-300 group-hover:text-heading group-hover:decoration-accent"
+            className="underline decoration-divider underline-offset-2 transition-colors duration-300 group-hover:text-heading group-hover:decoration-primary"
           >
             {segment.value}
           </a>

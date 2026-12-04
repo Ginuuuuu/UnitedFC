@@ -11,7 +11,7 @@ export function JourneySection() {
         className={`${styles.container} ${styles.sectionSpace} grid grid-cols-1 items-center gap-10 lg:grid-cols-12`}
       >
         <div className="lg:col-span-5">
-          <p className="font-body text-xs font-bold uppercase tracking-[0.18em] text-accent">
+          <p className="font-body text-xs font-bold uppercase tracking-[0.18em] text-primary">
             {JOURNEY_DATA.eyebrow}
           </p>
 
@@ -28,7 +28,7 @@ export function JourneySection() {
           <div className="mt-7">
             <Link
               href={JOURNEY_DATA.ctaHref}
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-body text-sm font-semibold text-heading transition-opacity hover:opacity-90 focus:outline-none"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-body text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
             >
               <span>{JOURNEY_DATA.ctaLabel}</span>
               <ArrowRight size={15} className="text-accent" aria-hidden="true" />

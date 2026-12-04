@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { FlipText } from "@/components/ui/FlipText";
-import { ROUTES } from "@/constants";
+import { ENOMOTIA_URL, ROUTES } from "@/constants";
 import styles from "./Footer.module.css";
 
 const LEFT_LINKS = [
@@ -48,7 +48,7 @@ function HalftoneRadialBurst() {
     <svg
       aria-hidden="true"
       viewBox="0 0 68 68"
-      className="h-14 w-14 shrink-0 text-accent sm:h-16 sm:w-16"
+      className="h-14 w-14 shrink-0 text-primary sm:h-16 sm:w-16"
       fill="currentColor"
     >
       {HALFTONE_RINGS.map((ring) =>
@@ -108,14 +108,14 @@ export function Footer() {
                 </h2>
                 <p className="mt-3 max-w-xs font-body text-xs leading-relaxed text-text sm:text-sm">
                   Get the latest match logs &amp; club dispatches directly in your inbox.{" "}
-                  <span className="text-accent">*</span>
+                  <span className="text-primary">*</span>
                 </p>
               </div>
               <HalftoneRadialBurst />
             </div>
 
             {subscribed ? (
-              <p className="mt-6 font-body text-sm font-semibold text-accent">
+              <p className="mt-6 font-body text-sm font-semibold text-primary">
                 Locked in. Matchday updates are heading your way.
               </p>
             ) : (
@@ -129,14 +129,14 @@ export function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter Your Email"
-                  className="w-full border-b border-surface bg-transparent py-3 font-body text-sm text-heading placeholder:text-text/70 focus:border-accent focus:outline-none"
+                  className="w-full border-b border-surface bg-transparent py-3 font-body text-sm text-heading placeholder:text-text/70 focus:border-primary focus:outline-none"
                 />
                 {emailError ? (
-                  <p className="mt-2 font-body text-xs text-accent">{emailError}</p>
+                  <p className="mt-2 font-body text-xs text-primary">{emailError}</p>
                 ) : null}
                 <button
                   type="submit"
-                  className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 font-body text-xs font-bold uppercase tracking-[0.16em] text-heading transition-opacity hover:opacity-90 focus:outline-none"
+                  className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 font-body text-xs font-bold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
                 >
                   <span>Join Our Newsletter</span>
                   <ArrowRight size={14} className="text-accent" aria-hidden="true" />
@@ -147,17 +147,17 @@ export function Footer() {
             <div className="mt-3 space-y-1 font-body text-[11px] text-text/80">
               <p>
                 By submitting, you agree to our{" "}
-                <Link href={ROUTES.TERMS} className="text-accent hover:underline">
+                <Link href={ROUTES.TERMS} className="text-primary hover:underline">
                   Terms
                 </Link>{" "}
                 &amp;{" "}
-                <Link href={ROUTES.PRIVACY} className="text-accent hover:underline">
+                <Link href={ROUTES.PRIVACY} className="text-primary hover:underline">
                   Privacy Policy
                 </Link>
                 .
               </p>
               <p>
-                <span className="text-accent">*</span> No spam, just real football updates.
+                <span className="text-primary">*</span> No spam, just real football updates.
               </p>
             </div>
           </div>
@@ -205,7 +205,7 @@ export function Footer() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`group inline-flex font-heading text-xs font-bold uppercase tracking-[0.1em] text-accent focus:outline-none sm:text-sm ${styles.footerLinkUnderline}`}
+                      className={`group inline-flex font-heading text-xs font-bold uppercase tracking-[0.1em] text-primary focus:outline-none sm:text-sm ${styles.footerLinkUnderline}`}
                     >
                       <FlipText text={social.label} accentOnHover={false} />
                     </a>
@@ -213,7 +213,7 @@ export function Footer() {
                     <Link
                       key={social.label}
                       href={social.href}
-                      className={`group inline-flex font-heading text-xs font-bold uppercase tracking-[0.1em] text-accent focus:outline-none sm:text-sm ${styles.footerLinkUnderline}`}
+                      className={`group inline-flex font-heading text-xs font-bold uppercase tracking-[0.1em] text-primary focus:outline-none sm:text-sm ${styles.footerLinkUnderline}`}
                     >
                       <FlipText text={social.label} accentOnHover={false} />
                     </Link>
@@ -243,7 +243,7 @@ export function Footer() {
               </div>
 
               <p className="mt-5 font-heading text-4xl font-extrabold leading-none tracking-[-0.04em] sm:text-5xl">
-                <span className="text-accent">United</span>
+                <span className="text-primary">United</span>
                 <span className="text-text">\</span>
                 <span className="text-heading">FC</span>
               </p>
@@ -266,7 +266,16 @@ export function Footer() {
             </div>
 
             <p className="mt-8 font-body text-[11px] font-medium text-text/80">
-              &copy; {new Date().getFullYear()} ENOMOTIA &mdash; All rights reserved.
+              &copy; {new Date().getFullYear()}{" "}
+              <a
+                href={ENOMOTIA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary underline decoration-primary/45 underline-offset-4 transition-opacity hover:opacity-80 focus:outline-none"
+              >
+                ENOMOTIA
+              </a>{" "}
+              &mdash; All rights reserved.
             </p>
           </div>
 
@@ -291,7 +300,7 @@ export function Footer() {
                 <p className="mt-3">
                   <a
                     href="mailto:hello@unitedfc.club"
-                    className="font-body text-xs font-semibold text-accent transition-opacity hover:opacity-80 focus:outline-none sm:text-sm"
+                    className="font-body text-xs font-semibold text-primary transition-opacity hover:opacity-80 focus:outline-none sm:text-sm"
                   >
                     hello@unitedfc.club
                   </a>
@@ -313,7 +322,7 @@ export function Footer() {
                 type="button"
                 onClick={scrollToTop}
                 aria-label="Back to Top"
-                className="inline-flex cursor-pointer items-center justify-center p-2 text-accent transition-transform duration-200 hover:-translate-y-1 focus:outline-none"
+                className="inline-flex cursor-pointer items-center justify-center p-2 text-primary transition-transform duration-200 hover:-translate-y-1 focus:outline-none"
               >
                 <ArrowUp size={26} strokeWidth={1.75} aria-hidden="true" />
               </button>

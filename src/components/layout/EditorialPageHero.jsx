@@ -29,7 +29,7 @@ export function EditorialPageHero({ word, description, bullets = [] }) {
             <ul className="space-y-1.5 font-body text-xs font-medium text-text sm:text-sm">
               {bullets.map((bullet) => (
                 <li key={bullet} className="flex items-center gap-2.5">
-                  <span className="font-bold text-accent" aria-hidden="true">
+                  <span className="font-bold text-primary" aria-hidden="true">
                     +
                   </span>
                   <span>{bullet}</span>

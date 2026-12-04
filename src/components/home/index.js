@@ -1,7 +1,11 @@
 export { AboutSection } from "./AboutSection";
+export { ClubEcosystemCanvas, ClubEcosystemMobileFlow } from "./ClubEcosystemSection";
 export { ClubVoicesSection } from "./ClubVoicesSection";
 export { HeroSection } from "./HeroSection";
 export { JourneySection } from "./JourneySection";
+export { NewsApertureSection } from "./NewsApertureSection";
+export { ProductsSection } from "./ProductsSection";
 export { QuoteBannerSection } from "./QuoteBannerSection";
 export { SponsorMarqueeSection } from "./SponsorMarqueeSection";
+export { SquadShowcaseSection } from "./SquadShowcaseSection";
 export { StatsSection } from "./StatsSection";

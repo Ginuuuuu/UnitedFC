@@ -92,13 +92,13 @@ function LifelineVerticalEvent({ event }) {
             {" "}
             {image.video ? (
               <Film
-                className="ml-0.5 inline-block h-3 w-3 -translate-y-px text-accent/70 transition-colors duration-300"
+                className="ml-0.5 inline-block h-3 w-3 -translate-y-px text-primary/75 transition-colors duration-300"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
             ) : (
               <ImageIcon
-                className="ml-0.5 inline-block h-3 w-3 -translate-y-px text-accent/70 transition-colors duration-300"
+                className="ml-0.5 inline-block h-3 w-3 -translate-y-px text-primary/75 transition-colors duration-300"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -153,7 +153,7 @@ const LifelineVerticalEntry = forwardRef(function LifelineVerticalEntry(
         }}
       >
         <div className={`${GRID_CLASS} items-center`}>
-          <p className="text-right text-[11px] font-medium leading-4 tabular-nums text-accent/75 transition-colors duration-300">
+          <p className="text-right text-[11px] font-medium leading-4 tabular-nums text-primary/80 transition-colors duration-300">
             {age}
           </p>
 
@@ -333,11 +333,11 @@ export function LifelineVertical({ markers, birthYear, title = "Lifeline", mode 
       style={showIntro ? introStyle : undefined}
     >
       <div className={cn(`${GRID_CLASS} mb-6 items-end`, showIntro && "lifeline-labels-intro")}>
-        <p className="text-right text-[11px] font-medium uppercase leading-4 tracking-[0.08em] text-accent/75 transition-colors duration-300">
+        <p className="text-right text-[11px] font-medium uppercase leading-4 tracking-[0.08em] text-primary/80 transition-colors duration-300">
           Age
         </p>
         <div aria-hidden="true" />
-        <p className="text-[11px] font-medium uppercase leading-5 tracking-[0.08em] text-accent/75 transition-colors duration-300">
+        <p className="text-[11px] font-medium uppercase leading-5 tracking-[0.08em] text-primary/80 transition-colors duration-300">
           Years
         </p>
       </div>

@@ -6,16 +6,16 @@ const DURATION_S = 7.5;
 const MAX_DPR = 1.5;
 
 const PALETTES = {
-  // UnitedFC gold (#C79A72) / white (#FFFFFF) / maroon (#5A0008)
+  // UnitedFC maroon (#66142A) / champagne (#CCAE9B) / charcoal (#221E1E)
   fireworks: [
-    [0.78, 0.6, 0.45],
-    [1.0, 1.0, 1.0],
-    [0.35, 0.0, 0.03],
+    [0.4, 0.08, 0.16],
+    [0.8, 0.68, 0.61],
+    [0.13, 0.12, 0.12],
   ],
   "fireworks-argentina": [
-    [0.78, 0.6, 0.45],
-    [1.0, 1.0, 1.0],
-    [0.35, 0.0, 0.03],
+    [0.4, 0.08, 0.16],
+    [0.8, 0.68, 0.61],
+    [0.13, 0.12, 0.12],
   ],
 };
 

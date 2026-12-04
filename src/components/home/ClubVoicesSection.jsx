@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { ENOMOTIA_URL } from "@/constants";
 import { CLUB_VOICES } from "@/data/home";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -44,8 +45,8 @@ export function ClubVoicesSection() {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center justify-center gap-10 md:flex-row md:gap-16"
           >
-            {/* Left: Transparent studio PNG portrait blending seamlessly into #0B0B0C */}
-            <div className="relative aspect-[3/4] w-[220px] shrink-0 sm:w-[270px]">
+            {/* Left: Transparent studio PNG portrait blending cleanly into warm ivory background */}
+            <div className="relative aspect-[3/4] w-[220px] shrink-0 sm:w-[270px] [mask-image:radial-gradient(ellipse_86%_90%_at_50%_42%,black_64%,transparent_100%)]">
               <Image
                 src={current.image}
                 alt={`${current.name} — ${current.role}`}
@@ -68,9 +69,22 @@ export function ClubVoicesSection() {
 
               <p className="mt-8 font-body text-sm font-medium text-heading/90">{current.name}</p>
               <p className="mt-3 font-body text-[11px] font-medium text-text">{current.role}</p>
-              <p className="mt-0.5 font-heading text-2xl font-extrabold lowercase tracking-tight text-heading">
-                {current.mark}
-              </p>
+              {current.mark.toLowerCase() === "enomotia" ? (
+                <p className="mt-0.5">
+                  <a
+                    href={ENOMOTIA_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-heading text-2xl font-extrabold lowercase tracking-tight text-primary transition-opacity hover:opacity-80 focus:outline-none"
+                  >
+                    {current.mark}
+                  </a>
+                </p>
+              ) : (
+                <p className="mt-0.5 font-heading text-2xl font-extrabold lowercase tracking-tight text-heading">
+                  {current.mark}
+                </p>
+              )}
             </div>
           </motion.div>
         </AnimatePresence>
@@ -92,7 +106,7 @@ export function ClubVoicesSection() {
                 aria-label={`Show quote from ${voice.name}`}
                 onClick={() => setActiveIndex(index)}
                 className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 focus:outline-none ${
-                  isActive ? "w-5 bg-heading" : "w-1.5 bg-text/45 hover:bg-text"
+                  isActive ? "w-5 bg-primary" : "w-1.5 bg-text/35 hover:bg-primary/70"
                 }`}
               />
             );

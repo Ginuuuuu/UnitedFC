@@ -51,32 +51,116 @@ export const CLUB_STATS = [
 ];
 
 export const CLUB_REEL_IMAGES = [
+  "/images/reel/action-01.jpg",
+  "/images/reel/action-02.jpg",
+  "/images/reel/action-03.jpg",
+  "/images/reel/action-04.jpg",
+  "/images/reel/action-05.jpg",
+  "/images/reel/action-06.jpg",
+  "/images/reel/action-07.jpg",
+  "/images/reel/action-08.jpg",
+  "/images/reel/action-09.jpg",
+  "/images/reel/action-10.jpg",
+  "/images/reel/action-11.jpg",
+  "/images/reel/action-12.jpg",
+  "/images/reel/action-13.jpg",
+  "/images/reel/action-14.jpg",
+  "/images/reel/action-15.jpg",
+  "/images/reel/action-16.jpg",
+  "/images/reel/action-17.jpg",
+  "/images/reel/action-18.jpg",
+  "/images/reel/action-19.jpg",
+  "/images/reel/action-20.jpg",
+  "/images/reel/action-21.jpg",
+  "/images/reel/action-22.jpg",
+  "/images/reel/action-23.jpg",
+  "/images/reel/action-24.jpg",
+  "/images/reel/action-25.jpg",
+  "/images/reel/action-26.jpg",
+  "/images/reel/action-27.jpg",
+  "/images/reel/action-28.jpg",
+  "/images/reel/action-29.jpg",
+  "/images/reel/action-30.jpg",
   "/images/about-team.jpg",
   "/images/news-pitch.jpg",
   "/images/news-academy.jpg",
   "/images/news-chapter.jpg",
   "/images/journey-stadium.jpg",
-  "/images/hero-stadium.jpg",
 ];
+
+export const CLUB_PRODUCTS = {
+  eyebrow: "OFFICIAL KIT & MERCH",
+  title: "Wear the Crest on Matchday.",
+  subtitle: "Engineered in deep maroon and champagne sand for players and supporters.",
+  items: [
+    {
+      id: "player-edition",
+      badge: "PLAYER EDITION • 2026",
+      name: "UnitedFC Official Home Match Jersey",
+      price: "₹2,499",
+      description:
+        "Lightweight breathable match-knit cut worn by the first team across ten-match DIVUP5 nights.",
+      specs: "Laser-cut ventilation • Heat-applied crest • Slim match fit",
+      image: "/images/merch/player-jersey.png",
+      imageAlt: "UnitedFC Official Player Edition Home Match Jersey in deep maroon",
+      ctaHref: ROUTES.CONTACT,
+      ctaLabel: "Order Player Edition",
+    },
+    {
+      id: "fan-edition",
+      badge: "FAN EDITION • 2026",
+      name: "UnitedFC Fan Edition Supporter Jersey",
+      price: "₹1,299",
+      description:
+        "Everyday stadium comfort in warm ivory and champagne trim built for Saturday terrace chants.",
+      specs: "Combed supporter weave • Embroidered crest • Relaxed terrace fit",
+      image: "/images/merch/fan-jersey.png",
+      imageAlt: "UnitedFC Fan Edition Supporter Jersey in warm ivory and maroon trim",
+      ctaHref: ROUTES.CONTACT,
+      ctaLabel: "Order Fan Edition",
+    },
+  ],
+};
+
+export const HOME_SQUAD_LINEUP = {
+  eyebrow: "2026 MATCHDAY LINEUP",
+  headline: "THE SQUAD",
+  ctaLabel: "Explore Full Squad →",
+  ctaHref: ROUTES.SQUAD,
+  players: [
+    {
+      number: "01",
+      name: "Dinesh Pandiyan",
+      position: "Sweeper Keeper",
+      image: "/images/squad/cutout-p1.png",
+    },
+    {
+      number: "04",
+      name: "Mithun Chakravarthy",
+      position: "Center Back (C)",
+      image: "/images/squad/cutout-p2.png",
+    },
+    {
+      number: "06",
+      name: "Surya Prakash",
+      position: "Deep Holding 6",
+      image: "/images/squad/cutout-p3.png",
+    },
+  ],
+};
 
 export const FOOTBALL_SPONSORS = {
   eyebrow: "Global Football Standards",
   title: "Built Beside the Game's Biggest Partners",
   rowOne: [
-    { name: "ADIDAS", tag: "Match Kits" },
+    { name: "ENOMOTIA", tag: "Founding Club Partner" },
     { name: "NIKE", tag: "Performance" },
-    { name: "PUMA", tag: "Footwear" },
-    { name: "EMIRATES", tag: "Aviation Partner" },
-    { name: "QATAR AIRWAYS", tag: "Global Carrier" },
-    { name: "ETIHAD AIRWAYS", tag: "Stadium Partner" },
+    { name: "ADIDAS", tag: "Match Kits" },
   ],
   rowTwo: [
-    { name: "STANDARD CHARTERED", tag: "Banking" },
-    { name: "SPOTIFY", tag: "Audio & Culture" },
-    { name: "RAKUTEN", tag: "Technology" },
-    { name: "UMBRO", tag: "Heritage Apparel" },
-    { name: "NEW BALANCE", tag: "Training Gear" },
-    { name: "JEEP", tag: "Mobility" },
+    { name: "ROLEX", tag: "Official Timekeeper" },
+    { name: "REDTAPE", tag: "Team Footwear & Travel" },
+    { name: "EMIRATES", tag: "Global Aviation Partner" },
   ],
 };
 
@@ -155,3 +239,73 @@ export const CLUB_VOICES = [
     ],
   },
 ];
+
+export const CLUB_ECOSYSTEM_DATA = {
+  zoomBannerWord: "UNITED FC",
+  crestSrc: "/images/united-crest.png",
+  crestAlt: "United Thamizhagam FC Official Crest",
+  signature: "United Forever",
+  partnerNode: {
+    eyebrow: "OFFICIAL PARTNER",
+    name: "ENOMOTIA",
+    description:
+      "Title strategic partner powering club governance, squad analytics & Project 2047.",
+  },
+  divupNode: {
+    eyebrow: "04 / COMPETITIVE PATHWAY",
+    title: "DIVUP 10-Match Block",
+    description:
+      "Five merit divisions pushing ten high-tempo fixtures toward official league play.",
+    image: "/images/news-chapter.jpg",
+    imageAlt: "Championship silverware and official football on matchday turf",
+  },
+  attackStrategy: {
+    eyebrow: "01 / ATTACK STRATEGY",
+    title: "Vertical Wing Overloads",
+    description:
+      "Half-space third-man sprints, fast 3-pass switches, and front-three high pressing.",
+    image: "/images/news-academy.jpg",
+    imageAlt: "Match football and player boots on turf",
+  },
+  tempoPressing: {
+    eyebrow: "02 / MATCHDAY TEMPO",
+    title: "5-Second Recovery Press",
+    description:
+      "Immediate counter-pressing traps upon turnover, locking opposition inside wide lanes.",
+    image: "/images/news-pitch.jpg",
+    imageAlt: "Match football poised cleanly on natural green pitch",
+  },
+  defenseStrategy: {
+    eyebrow: "03 / DEFENSE STRATEGY",
+    title: "Compact Block & Trap",
+    description:
+      "30m vertical compactness, touchline pressing traps, and decisive near-post structure.",
+    image: "/images/about-team.jpg",
+    imageAlt: "UnitedFC squad grouped together before kickoff",
+  },
+  bestPlayer: {
+    eyebrow: "05 / BEST PLAYER OF THE WEEK",
+    name: "Karthik",
+    meta: "Forward • #09 • 9.2 MVP",
+    stats: "2 Goals • 1 Assist • 11.4 km",
+    description: "Two clinical finishes inside the six-yard box sealed three points.",
+    image: "/images/squad/player-1.jpg",
+    imageAlt: "Karthik — Best Player of the Week",
+  },
+  keeperCommand: {
+    eyebrow: "06 / GOALKEEPING & SET PIECES",
+    title: "Box Command & Sweeping",
+    description:
+      "Sweeper-keeper distribution splitting midfields alongside rehearsed attacking corners.",
+    image: "/images/squad/player-4.jpg",
+    imageAlt: "UnitedFC goalkeeper distributing play cleanly",
+  },
+  fanClub: {
+    eyebrow: "07 / FAN CLUB",
+    title: "Chennai Twelfth Man",
+    description:
+      "Matchday brass drums, hand-painted tifos, away convoys, and open community pitch nights.",
+    image: "/images/journey-stadium.jpg",
+    imageAlt: "Supporters filling the stadium stands on match night",
+  },
+};

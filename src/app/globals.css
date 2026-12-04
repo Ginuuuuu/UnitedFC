@@ -1,16 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --color-background: #0b0b0c;
-  --color-navbar: #151518;
-  --color-section: #151518;
-  --color-surface: #1e1e22;
-  --color-primary: #5a0008;
-  --color-primary-hover: #5a0008;
-  --color-accent: #c79a72;
-  --color-heading: #ffffff;
-  --color-text: #a6a1a3;
-  --color-divider: #1e1e22;
+  --primary: #66142a;
+  --secondary: #221e1e;
+  --accent: #ccae9b;
+  --background: #fbf7f6;
+
+  --color-background: var(--background);
+  --color-navbar: var(--background);
+  --color-section: #f3ebe7;
+  --color-surface: #e8dad2;
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary);
+  --color-on-primary: var(--background);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-heading: var(--secondary);
+  --color-text: rgba(34, 30, 30, 0.74);
+  --color-divider: #e4d5cd;
 
   --container-max: 100%;
   --section-padding-x: clamp(1rem, 2vw, 2rem);
@@ -38,6 +45,8 @@
   --color-surface: var(--color-surface);
   --color-primary: var(--color-primary);
   --color-primary-hover: var(--color-primary-hover);
+  --color-on-primary: var(--color-on-primary);
+  --color-secondary: var(--color-secondary);
   --color-accent: var(--color-accent);
   --color-heading: var(--color-heading);
   --color-text: var(--color-text);

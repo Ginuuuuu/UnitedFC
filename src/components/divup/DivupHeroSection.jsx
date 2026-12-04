@@ -23,13 +23,13 @@ export function DivupHeroSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 22% 45%, rgba(90, 0, 8, 0.28) 0%, rgba(11, 11, 12, 0) 58%)",
+            "radial-gradient(circle at 22% 45%, rgba(102, 20, 42, 0.14) 0%, rgba(251, 247, 246, 0) 58%)",
         }}
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)] py-[var(--section-padding-y)]">
         <FirstSectionFadeUp className="max-w-3xl">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             <span>{DIVUP_HERO.clubLabel}</span>
             <span aria-hidden="true" className="text-divider">
               •
@@ -42,7 +42,7 @@ export function DivupHeroSection() {
           </h1>
 
           <div className="mt-3 inline-block bg-primary px-4 py-1.5">
-            <span className="font-body text-xs font-bold uppercase tracking-[0.22em] text-heading sm:text-sm">
+            <span className="font-body text-xs font-bold uppercase tracking-[0.22em] text-on-primary sm:text-sm">
               {DIVUP_HERO.tagline}
             </span>
           </div>
@@ -58,7 +58,7 @@ export function DivupHeroSection() {
           <div className="mt-8 flex flex-wrap items-center gap-6">
             <a
               href="#concept"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-body text-xs font-semibold uppercase tracking-[0.16em] text-heading transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
             >
               <span>Read Regulations</span>
               <ArrowDown size={15} className="text-accent" aria-hidden="true" />

@@ -31,7 +31,7 @@ export default function NewsPage() {
             <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
               <RevealBlock className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
                 <div className="lg:col-span-6">
-                  <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-accent">
+                  <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
                     {featured.eyebrow}
                   </p>
                   <h2 className="mt-4 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -44,7 +44,7 @@ export default function NewsPage() {
                   <div className="mt-8">
                     <Link
                       href={featured.ctaHref}
-                      className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-body text-xs font-semibold uppercase tracking-[0.16em] text-heading transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+                      className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
                     >
                       <span>{featured.ctaLabel}</span>
                       <ArrowRight size={15} className="text-accent" aria-hidden="true" />
@@ -72,7 +72,7 @@ export default function NewsPage() {
               >
                 {featured.metrics.map((metric) => (
                   <div key={metric.label}>
-                    <p className="font-sports text-4xl tracking-wide text-accent sm:text-5xl">
+                    <p className="font-sports text-4xl tracking-wide text-primary sm:text-5xl">
                       {metric.value}
                     </p>
                     <p className="mt-2 font-body text-xs font-semibold uppercase tracking-[0.14em] text-heading">

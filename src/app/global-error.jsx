@@ -9,8 +9,8 @@ export default function GlobalError({ error, reset }) {
           minHeight: "100vh",
           display: "flex",
           alignItems: "center",
-          backgroundColor: "#0B0B0C",
-          color: "#FFFFFF",
+          backgroundColor: "#FBF7F6",
+          color: "#221E1E",
           fontFamily: "system-ui, -apple-system, sans-serif",
           padding: "2rem",
         }}
@@ -22,7 +22,7 @@ export default function GlobalError({ error, reset }) {
               fontWeight: 700,
               letterSpacing: "0.22em",
               textTransform: "uppercase",
-              color: "#C79A72",
+              color: "#66142A",
             }}
           >
             CRITICAL STOPPAGE • FULL-TIME RESET
@@ -41,7 +41,7 @@ export default function GlobalError({ error, reset }) {
           <p
             style={{
               marginTop: "1.25rem",
-              color: "#A6A1A3",
+              color: "rgba(34, 30, 30, 0.76)",
               lineHeight: 1.6,
               fontSize: "1.05rem",
             }}
@@ -50,7 +50,13 @@ export default function GlobalError({ error, reset }) {
             back online.
           </p>
           {error?.digest ? (
-            <p style={{ marginTop: "0.75rem", color: "#A6A1A3", fontSize: "0.8rem" }}>
+            <p
+              style={{
+                marginTop: "0.75rem",
+                color: "rgba(34, 30, 30, 0.76)",
+                fontSize: "0.8rem",
+              }}
+            >
               Digest: {error.digest}
             </p>
           ) : null}
@@ -62,8 +68,8 @@ export default function GlobalError({ error, reset }) {
               padding: "0.9rem 1.8rem",
               borderRadius: "9999px",
               border: "none",
-              backgroundColor: "#5A0008",
-              color: "#FFFFFF",
+              backgroundColor: "#66142A",
+              color: "#FBF7F6",
               fontWeight: 700,
               fontSize: "0.85rem",
               letterSpacing: "0.14em",

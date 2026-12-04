@@ -73,11 +73,11 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="border-t border-accent pt-8">
-        <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-heading">
+      <div className="border-t border-primary pt-8">
+        <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary">
           <Check size={18} aria-hidden="true" />
         </div>
-        <p className="mt-5 font-body text-xs font-bold uppercase tracking-[0.2em] text-accent">
+        <p className="mt-5 font-body text-xs font-bold uppercase tracking-[0.2em] text-primary">
           DISPATCH LOGGED
         </p>
         <h3 className="mt-2 font-heading text-2xl font-bold text-heading sm:text-3xl">
@@ -93,7 +93,7 @@ export function ContactForm() {
             setSubmitted(false);
             setMessage("");
           }}
-          className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-6 py-3 font-body text-xs font-semibold uppercase tracking-[0.16em] text-heading transition-opacity hover:opacity-90 focus:outline-none"
+          className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-6 py-3 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
         >
           Send Another Note
         </button>
@@ -117,7 +117,7 @@ export function ContactForm() {
         <div ref={dropdownRef} className="relative">
           <label
             id="contact-track-label"
-            className="block font-body text-[11px] font-bold uppercase tracking-[0.18em] text-accent"
+            className="block font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
           >
             Inquiry Track
           </label>
@@ -129,14 +129,14 @@ export function ContactForm() {
             aria-expanded={dropdownOpen}
             onClick={() => setDropdownOpen((prev) => !prev)}
             className={`mt-1.5 flex w-full cursor-pointer items-center justify-between border-b py-3 text-left font-body text-sm text-heading transition-colors focus:outline-none ${
-              dropdownOpen ? "border-accent" : "border-divider hover:border-text/60"
+              dropdownOpen ? "border-primary" : "border-divider hover:border-text/60"
             }`}
           >
             <span id="contact-track-value">{track}</span>
             <ChevronDown
               size={16}
               aria-hidden="true"
-              className={`shrink-0 text-accent transition-transform duration-200 ${
+              className={`shrink-0 text-primary transition-transform duration-200 ${
                 dropdownOpen ? "rotate-180" : ""
               }`}
             />
@@ -151,7 +151,7 @@ export function ContactForm() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute left-0 right-0 top-full z-30 mt-1 divide-y divide-divider bg-background py-1 shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+                className="absolute left-0 right-0 top-full z-30 mt-1 divide-y divide-divider bg-background py-1 shadow-[0_20px_50px_rgba(34,30,30,0.16)]"
               >
                 {CONTACT_DATA.tracks.map((option) => {
                   const selected = option === track;
@@ -165,13 +165,13 @@ export function ContactForm() {
                         }}
                         className={`flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left font-body text-sm transition-colors focus:outline-none ${
                           selected
-                            ? "bg-surface font-semibold text-accent"
+                            ? "bg-surface font-semibold text-primary"
                             : "text-heading/90 hover:bg-surface/70 hover:text-heading"
                         }`}
                       >
                         <span>{option}</span>
                         {selected ? (
-                          <Check size={14} className="shrink-0 text-accent" aria-hidden="true" />
+                          <Check size={14} className="shrink-0 text-primary" aria-hidden="true" />
                         ) : null}
                       </button>
                     </li>
@@ -186,7 +186,7 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="contact-name"
-              className="block font-body text-[11px] font-bold uppercase tracking-[0.18em] text-accent"
+              className="block font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
             >
               Your Name
             </label>
@@ -196,14 +196,14 @@ export function ContactForm() {
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder="Full Name"
-              className="mt-1.5 w-full border-b border-divider bg-transparent px-0 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:border-accent focus:outline-none"
+              className="mt-1.5 w-full border-b border-divider bg-transparent px-0 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:border-primary focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="contact-email"
-              className="block font-body text-[11px] font-bold uppercase tracking-[0.18em] text-accent"
+              className="block font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
             >
               Email Address
             </label>
@@ -213,7 +213,7 @@ export function ContactForm() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="you@domain.com"
-              className="mt-1.5 w-full border-b border-divider bg-transparent px-0 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:border-accent focus:outline-none"
+              className="mt-1.5 w-full border-b border-divider bg-transparent px-0 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:border-primary focus:outline-none"
             />
           </div>
         </div>
@@ -221,7 +221,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-message"
-            className="block font-body text-[11px] font-bold uppercase tracking-[0.18em] text-accent"
+            className="block font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
           >
             Details
           </label>
@@ -231,12 +231,12 @@ export function ContactForm() {
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             placeholder="Tell us your position, volunteer track, fixture dates, or partnership brief..."
-            className="mt-1.5 w-full resize-none border-b border-divider bg-transparent px-0 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:border-accent focus:outline-none"
+            className="mt-1.5 w-full resize-none border-b border-divider bg-transparent px-0 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:border-primary focus:outline-none"
           />
         </div>
 
         {error ? (
-          <p role="alert" className="font-body text-xs font-semibold text-accent">
+          <p role="alert" className="font-body text-xs font-semibold text-primary">
             {error}
           </p>
         ) : null}
@@ -244,7 +244,7 @@ export function ContactForm() {
         <div className="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
           <button
             type="submit"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-heading transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
           >
             <span>Submit to Club Desk</span>
             <ArrowRight size={15} className="text-accent" aria-hidden="true" />

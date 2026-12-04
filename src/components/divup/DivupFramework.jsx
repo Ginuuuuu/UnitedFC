@@ -42,7 +42,7 @@ function DivupConceptSection() {
           <div className="divide-y divide-divider lg:col-span-6 lg:col-start-7">
             {DIVUP_CONCEPT.items.map((item) => (
               <div key={item.number} className="grid grid-cols-[3rem_1fr] gap-4 py-7 first:pt-0">
-                <span className="font-sports text-3xl tracking-wider text-accent">
+                <span className="font-sports text-3xl tracking-wider text-primary">
                   {item.number}
                 </span>
                 <div>
@@ -82,7 +82,7 @@ function DivupStructureSection() {
                 <div className="flex items-center gap-3">
                   <span
                     className={`font-heading text-2xl font-extrabold tracking-tight sm:text-3xl ${
-                      tier.isStart ? "text-accent" : "text-heading"
+                      tier.isStart ? "text-primary" : "text-heading"
                     }`}
                   >
                     {tier.name}
@@ -92,20 +92,20 @@ function DivupStructureSection() {
                 <p className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-text">
                   {tier.meta}
                   {tier.isStart ? (
-                    <span className="ml-3 text-accent">• Active Entry Division</span>
+                    <span className="ml-3 text-primary">• Active Entry Division</span>
                   ) : null}
                 </p>
 
                 <p className="font-body text-sm font-semibold text-heading sm:text-right sm:text-base">
-                  {tier.threshold} <span className="mx-1.5 text-accent">•</span>{" "}
-                  <span className="text-accent">{tier.outcome}</span>
+                  {tier.threshold} <span className="mx-1.5 text-primary">•</span>{" "}
+                  <span className="text-primary">{tier.outcome}</span>
                 </p>
               </div>
             ))}
           </div>
 
           <div className="mt-10 border-t border-divider pt-6">
-            <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-accent">
+            <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-primary">
               {DIVUP_STRUCTURE.progressionLabel}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-2 font-heading text-sm font-bold text-heading sm:text-base">
@@ -113,13 +113,13 @@ function DivupStructureSection() {
                 <span key={step} className="inline-flex items-center gap-2.5">
                   <span
                     className={
-                      index === DIVUP_STRUCTURE.progressionPath.length - 1 ? "text-accent" : ""
+                      index === DIVUP_STRUCTURE.progressionPath.length - 1 ? "text-primary" : ""
                     }
                   >
                     {step}
                   </span>
                   {index < DIVUP_STRUCTURE.progressionPath.length - 1 ? (
-                    <ArrowRight size={14} className="text-accent" aria-hidden="true" />
+                    <ArrowRight size={14} className="text-primary" aria-hidden="true" />
                   ) : null}
                 </span>
               ))}
@@ -144,7 +144,7 @@ function DivupPointsSection() {
             />
 
             <div className="mt-10 border-t border-divider pt-6">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-accent">
+              <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-primary">
                 {DIVUP_POINTS.matchPoints.label}
               </p>
               <p className="mt-2 font-heading text-xl font-bold text-heading">
@@ -164,7 +164,7 @@ function DivupPointsSection() {
                     {DIVUP_POINTS.tableHeaders.map((header) => (
                       <th
                         key={header}
-                        className="pb-4 pr-4 font-body text-xs font-bold uppercase tracking-[0.18em] text-accent"
+                        className="pb-4 pr-4 font-body text-xs font-bold uppercase tracking-[0.18em] text-primary"
                       >
                         {header}
                       </th>
@@ -177,7 +177,7 @@ function DivupPointsSection() {
                       <td className="py-5 pr-4 font-heading text-lg font-bold text-heading">
                         {row.division}
                       </td>
-                      <td className="py-5 pr-4 font-body text-sm font-semibold tabular-nums text-accent">
+                      <td className="py-5 pr-4 font-body text-sm font-semibold tabular-nums text-primary">
                         {row.promotion}
                       </td>
                       <td className="py-5 pr-4 font-body text-sm tabular-nums text-heading">
@@ -231,7 +231,7 @@ function DivupRecordsSection() {
           <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-6 border-y border-divider py-8 sm:grid-cols-3 lg:grid-cols-6">
             {DIVUP_SEASON_RECORDS.scorecardStats.map((stat) => (
               <div key={stat.label}>
-                <p className="font-body text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
+                <p className="font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
                   {stat.label}
                 </p>
                 <p className="mt-2 font-sports text-3xl tracking-wide text-heading">{stat.value}</p>
@@ -246,7 +246,7 @@ function DivupRecordsSection() {
                   {DIVUP_SEASON_RECORDS.tableHeaders.map((header) => (
                     <th
                       key={header}
-                      className="pb-4 pr-6 font-body text-xs font-bold uppercase tracking-[0.18em] text-accent"
+                      className="pb-4 pr-6 font-body text-xs font-bold uppercase tracking-[0.18em] text-primary"
                     >
                       {header}
                     </th>
@@ -256,7 +256,7 @@ function DivupRecordsSection() {
               <tbody className="divide-y divide-divider">
                 {DIVUP_SEASON_RECORDS.fixtures.map((fixture) => (
                   <tr key={fixture.md}>
-                    <td className="py-4 pr-6 font-sports text-xl tracking-wider text-accent">
+                    <td className="py-4 pr-6 font-sports text-xl tracking-wider text-primary">
                       {fixture.md}
                     </td>
                     <td className="py-4 pr-6 font-body text-sm font-medium text-text">
@@ -294,19 +294,19 @@ function DivupRoadToCfaSection() {
           <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-accent">
             {DIVUP_ROAD_TO_CFA.eyebrow}
           </p>
-          <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
+          <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-on-primary sm:text-5xl">
             {DIVUP_ROAD_TO_CFA.title}
           </h2>
-          <p className="mt-4 max-w-2xl font-body text-base text-heading/85 sm:text-lg">
+          <p className="mt-4 max-w-2xl font-body text-base text-on-primary/85 sm:text-lg">
             {DIVUP_ROAD_TO_CFA.subtitle}
           </p>
 
-          <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-3 border-y border-heading/20 py-6">
+          <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-3 border-y border-on-primary/20 py-6">
             {DIVUP_ROAD_TO_CFA.ladder.map((step, index) => (
               <span key={step.name} className="inline-flex items-center gap-4">
                 <span
                   className={`font-heading text-xl font-extrabold tracking-tight sm:text-2xl ${
-                    step.active ? "text-accent" : "text-heading/80"
+                    step.active ? "text-accent" : "text-on-primary/80"
                   }`}
                 >
                   {step.name}
@@ -328,8 +328,8 @@ function DivupRoadToCfaSection() {
                   {item.number}
                 </span>
                 <div>
-                  <h3 className="font-heading text-xl font-bold text-heading">{item.title}</h3>
-                  <p className="mt-2 font-body text-sm leading-relaxed text-heading/85 sm:text-base">
+                  <h3 className="font-heading text-xl font-bold text-on-primary">{item.title}</h3>
+                  <p className="mt-2 font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
                     {item.description}
                   </p>
                 </div>
@@ -376,7 +376,7 @@ function DivupStatusSummarySection() {
                 key={row.label}
                 className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-[13rem_1fr] sm:items-baseline sm:gap-6"
               >
-                <dt className="font-body text-xs font-bold uppercase tracking-[0.16em] text-accent">
+                <dt className="font-body text-xs font-bold uppercase tracking-[0.16em] text-primary">
                   {row.label}
                 </dt>
                 <dd className="font-body text-sm font-medium text-heading sm:text-base">

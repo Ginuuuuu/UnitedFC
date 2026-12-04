@@ -171,8 +171,8 @@ export default function ParallaxStripSlider({
   showProgressBar = true,
   showCounter = true,
   showControls = true,
-  accentColor = "#ffffff",
-  backgroundColor = "#0b0b0c",
+  accentColor = "#66142a",
+  backgroundColor = "#fbf7f6",
   onSlideChange,
 }) {
   const [current, setCurrent] = useState(0);

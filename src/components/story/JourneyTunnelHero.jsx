@@ -190,7 +190,7 @@ export function JourneyTunnelHero() {
             style={reduceMotion ? undefined : { scale: titleScale, y: titleY }}
             className={styles.centerCopy}
           >
-            <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.28em] text-accent">
+            <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.28em] text-primary">
               Our Roots &amp; Origins
             </p>
             <h1
@@ -206,10 +206,10 @@ export function JourneyTunnelHero() {
           </motion.div>
 
           <motion.div style={{ opacity: promptOpacity }} className={styles.scrollPrompt}>
-            <span className="font-body text-xs font-semibold uppercase tracking-[0.26em] text-accent">
+            <span className="font-body text-xs font-semibold uppercase tracking-[0.26em] text-primary">
               Scroll to Explore
             </span>
-            <ChevronDown size={16} className="text-accent" aria-hidden="true" />
+            <ChevronDown size={16} className="text-primary" aria-hidden="true" />
           </motion.div>
         </motion.div>
       </div>

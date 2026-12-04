@@ -7,10 +7,10 @@ export function LifelineStickyLabels() {
   return (
     <div className="relative" style={{ width: LIFELINE_LABEL_COLUMN_WIDTH }} aria-hidden="true">
       <div className="flex flex-col items-start text-left">
-        <p className="mb-5 h-4 text-[11px] font-medium uppercase leading-4 tracking-[0.08em] text-accent/75 transition-colors duration-300">
+        <p className="mb-5 h-4 text-[11px] font-medium uppercase leading-4 tracking-[0.08em] text-primary/80 transition-colors duration-300">
           Age
         </p>
-        <p className="mb-6 h-5 text-[11px] font-medium uppercase leading-5 tracking-[0.08em] text-accent/75 transition-colors duration-300">
+        <p className="mb-6 h-5 text-[11px] font-medium uppercase leading-5 tracking-[0.08em] text-primary/80 transition-colors duration-300">
           Years
         </p>
       </div>

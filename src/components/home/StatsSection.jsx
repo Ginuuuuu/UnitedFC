@@ -1,10 +1,17 @@
 "use client";
 
-import Image from "next/image";
+import { useEffect } from "react";
 import { ImagePlayer } from "@/components/ui/image-player";
 import { CLUB_REEL_IMAGES } from "@/data/home";
 
 export function StatsSection() {
+  useEffect(() => {
+    CLUB_REEL_IMAGES.forEach((src) => {
+      const img = new window.Image();
+      img.src = src;
+    });
+  }, []);
+
   return (
     <section
       aria-label="Club gallery reel"
@@ -13,16 +20,16 @@ export function StatsSection() {
       <div className="relative aspect-video w-[min(88vw,64rem)] max-h-[70svh] overflow-hidden rounded-[2px]">
         <ImagePlayer
           images={CLUB_REEL_IMAGES}
-          interval={650}
-          alt="UnitedFC club moments reel"
-          renderImage={(src, index) => (
-            <Image
-              key={`${src}-${index}`}
+          interval={500}
+          alt="UnitedFC matchday field action moment"
+          renderImage={(src) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
               src={src}
-              alt="UnitedFC matchday and training moment"
-              fill
-              sizes="(max-width: 768px) 88vw, 1024px"
-              className="object-cover"
+              alt="UnitedFC matchday field action moment"
+              loading="eager"
+              decoding="sync"
+              className="h-full w-full object-cover"
             />
           )}
         />

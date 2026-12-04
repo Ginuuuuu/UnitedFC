@@ -22,7 +22,7 @@ export function FlipText({ text, accentOnHover = true }) {
           ))}
         </span>
 
-        <span className={`absolute inset-0 flex ${accentOnHover ? "text-accent" : ""}`.trim()}>
+        <span className={`absolute inset-0 flex ${accentOnHover ? "text-primary" : ""}`.trim()}>
           {letters.map((letter, index) => (
             <span
               key={`flip-${index}`}

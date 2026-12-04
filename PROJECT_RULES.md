@@ -10,18 +10,15 @@ This document is the permanent development guideline for all future development 
 
 The colours below are the **only** permitted brand colours in the project:
 
-| Element            | Colour         | Hex       | CSS Variable         |
-| ------------------ | -------------- | --------- | -------------------- |
-| Main background    | Obsidian Black | `#0B0B0C` | `--color-background` |
-| Section background | Dark Charcoal  | `#151518` | `--color-section`    |
-| Cards / Surface    | Deep Slate     | `#1E1E22` | `--color-surface`    |
-| Primary text       | Pure White     | `#FFFFFF` | `--color-heading`    |
-| Secondary text     | Muted Ash      | `#A6A1A3` | `--color-text`       |
-| Brand buttons      | Deep Maroon    | `#5A0008` | `--color-primary`    |
-| Premium accents    | Warm Gold      | `#C79A72` | `--color-accent`     |
+| Element          | Colour         | Hex       | CSS Variable   |
+| ---------------- | -------------- | --------- | -------------- |
+| Main background  | Warm Ivory     | `#FBF7F6` | `--background` |
+| Secondary / Text | Charcoal Ink   | `#221E1E` | `--secondary`  |
+| Brand buttons    | Deep Maroon    | `#66142A` | `--primary`    |
+| Warm highlights  | Champagne Sand | `#CCAE9B` | `--accent`     |
 
-- Always reference colours through centralized CSS variables or their mapped Tailwind theme tokens (`bg-background`, `bg-navbar` / `bg-section`, `bg-surface`, `bg-primary`, `text-accent`, `text-heading`, `text-text`, `bg-divider`, `divide-divider`).
-- The top navigation bar (`Navbar`) uses only black (`#0B0B0C`) fading cleanly to transparent (never maroon).
+- Always reference colours through centralized CSS variables or their mapped Tailwind theme tokens (`bg-background`, `bg-navbar` / `bg-section`, `bg-surface`, `bg-primary`, `bg-secondary`, `text-on-primary`, `text-accent`, `text-heading`, `text-text`, `bg-divider`, `divide-divider`).
+- The top navigation bar (`Navbar`) uses only warm ivory (`#FBF7F6`) fading cleanly to transparent (never maroon).
 - **Strictly do not use boxed cards or element outlines anywhere on the website.**
 - Never introduce additional brand colours, arbitrary Tailwind colour values, or inline hex values in components.
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { EditorialPageHero } from "@/components/layout/EditorialPageHero";
 import { SectionTransitionPair } from "@/components/layout/SectionTransition";
+import { EnomotiaText } from "@/components/ui/EnomotiaText";
 import { COOKIE_CONSENT_EVENT } from "@/data/legal";
 
 export function LegalDocumentLayout({ data, showCookieManager = false }) {
@@ -83,19 +84,19 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
         }
         secondSection={
           <section className="w-full bg-section pt-20 pb-16 md:pt-28 md:pb-24">
-            <div className="mx-auto grid w-full max-w-[var(--container-max)] grid-cols-1 items-start gap-12 px-[var(--section-padding-x)] lg:grid-cols-12 lg:gap-14">
+            <div className="mx-auto grid w-full max-w-[var(--container-max)] grid-cols-1 items-start gap-10 px-[var(--section-padding-x)] lg:grid-cols-12 lg:gap-10">
               {/* Left Sticky Column matching editorial Workbench reference */}
-              <aside className="lg:sticky lg:top-[calc(var(--navbar-height)+1.5rem)] lg:col-span-5 lg:flex lg:min-h-[calc(100svh-var(--navbar-height)-3rem)] lg:flex-col lg:justify-between lg:py-4">
+              <aside className="lg:sticky lg:top-[calc(var(--navbar-height)+1.5rem)] lg:col-span-4 lg:flex lg:min-h-[calc(100svh-var(--navbar-height)-3rem)] lg:flex-col lg:justify-between lg:py-4">
                 <div>
-                  <p className="font-accent text-3xl text-accent sm:text-4xl">
+                  <p className="font-accent text-3xl text-primary sm:text-4xl">
                     {sidebar.cursiveEyebrow}
                   </p>
 
-                  <h2 className="mt-4 font-heading text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-6xl">
+                  <h2 className="mt-4 font-heading text-4xl font-extrabold leading-[0.98] tracking-tight sm:text-5xl xl:text-[3.25rem]">
                     {sidebar.titleLines.map((line, idx) => (
                       <span
                         key={line}
-                        className={`block ${idx === lastTitleIdx ? "text-accent" : "text-heading"}`}
+                        className={`block ${idx === lastTitleIdx ? "text-primary" : "text-heading"}`}
                       >
                         {line}
                       </span>
@@ -123,7 +124,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                         >
                           <span
                             className={`shrink-0 tabular-nums transition-colors duration-300 ${
-                              isActive ? "text-accent" : "text-text/45"
+                              isActive ? "text-primary" : "text-text/45"
                             }`}
                           >
                             {section.number}
@@ -131,7 +132,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                           <span
                             aria-hidden="true"
                             className={`h-px shrink-0 transition-all duration-300 ${
-                              isActive ? "w-9 bg-accent" : "w-4 bg-text/30"
+                              isActive ? "w-9 bg-primary" : "w-4 bg-text/30"
                             }`}
                           />
                           <span className="truncate leading-snug">{section.title}</span>
@@ -151,7 +152,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                     <button
                       type="button"
                       onClick={openCookiePreferences}
-                      className="mb-4 inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-heading transition-opacity hover:opacity-90 focus:outline-none"
+                      className="mb-4 inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
                     >
                       <span>Manage Cookie Preferences</span>
                       <ArrowRight size={13} className="text-accent" aria-hidden="true" />
@@ -163,10 +164,10 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                       <Link
                         key={link.href}
                         href={link.href}
-                        className="inline-flex items-center gap-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-text transition-colors hover:text-accent"
+                        className="inline-flex items-center gap-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-text transition-colors hover:text-primary"
                       >
                         <span>{link.label}</span>
-                        <ArrowRight size={12} className="text-accent" aria-hidden="true" />
+                        <ArrowRight size={12} className="text-primary" aria-hidden="true" />
                       </Link>
                     ))}
                   </div>
@@ -174,7 +175,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
               </aside>
 
               {/* Right Paragraph-Only Legal Clauses Column */}
-              <div className="lg:col-span-6 lg:col-start-7 lg:pt-4">
+              <div className="lg:col-span-8 lg:pt-4">
                 <div className="divide-y divide-divider border-t border-divider">
                   {sections.map((section, idx) => (
                     <article
@@ -197,7 +198,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                             key={pIdx}
                             className="font-body text-sm leading-[1.75] text-text sm:text-[15px]"
                           >
-                            {paragraph}
+                            <EnomotiaText text={paragraph} />
                           </p>
                         ))}
                       </div>

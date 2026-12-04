@@ -1,3 +1,5 @@
+export const ENOMOTIA_URL = "https://enomotiatech.com";
+
 export const ROUTES = {
   HOME: "/",
   STORY: "/story",
@@ -12,15 +14,17 @@ export const ROUTES = {
 };
 
 export const BRAND_COLORS = {
-  background: "#0B0B0C",
-  section: "#151518",
-  navbar: "#0B0B0C",
-  cardSurface: "#1E1E22",
-  primary: "#5A0008",
-  accent: "#C79A72",
-  heading: "#FFFFFF",
-  text: "#A6A1A3",
-  divider: "#1E1E22",
+  background: "#FBF7F6",
+  section: "#F3EBE7",
+  navbar: "#FBF7F6",
+  cardSurface: "#E8DAD2",
+  primary: "#66142A",
+  secondary: "#221E1E",
+  accent: "#CCAE9B",
+  onPrimary: "#FBF7F6",
+  heading: "#221E1E",
+  text: "rgba(34, 30, 30, 0.74)",
+  divider: "#E4D5CD",
 };
 
 export const FONT_VARIABLES = {

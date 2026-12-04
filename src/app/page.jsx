@@ -3,11 +3,13 @@ import {
   ClubVoicesSection,
   HeroSection,
   JourneySection,
+  NewsApertureSection,
+  ProductsSection,
   QuoteBannerSection,
   SponsorMarqueeSection,
+  SquadShowcaseSection,
   StatsSection,
 } from "@/components/home";
-import { SectionTransitionPair } from "@/components/layout/SectionTransition";
 
 export const metadata = {
   title: "Home",
@@ -17,9 +19,13 @@ export const metadata = {
 export default function HomePage() {
   return (
     <main className="bg-background">
-      <SectionTransitionPair firstSection={<HeroSection />} secondSection={<AboutSection />} />
+      <HeroSection />
+      <NewsApertureSection />
+      <ProductsSection />
       <QuoteBannerSection />
       <StatsSection />
+      <SquadShowcaseSection />
+      <AboutSection />
       <JourneySection />
       <ClubVoicesSection />
       <SponsorMarqueeSection />

@@ -38,7 +38,7 @@ export default function ContactPage() {
               {/* Left Column: Corporate Header + Tabular Desk Directory */}
               <div className="lg:col-span-5">
                 <RevealBlock>
-                  <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-accent">
+                  <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
                     {desks.eyebrow}
                   </p>
                   <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-4xl lg:text-5xl">
@@ -51,7 +51,7 @@ export default function ContactPage() {
                         key={item.code}
                         className="grid grid-cols-1 gap-1.5 py-5 sm:grid-cols-[6rem_1fr] sm:items-baseline sm:gap-4"
                       >
-                        <span className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+                        <span className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
                           {item.code}
                         </span>
 
@@ -85,7 +85,7 @@ export default function ContactPage() {
       <section id={volunteers.id} className="scroll-mt-24 bg-background py-20 md:py-24">
         <div className="mx-auto grid w-full max-w-[var(--container-max)] grid-cols-1 items-start gap-12 px-[var(--section-padding-x)] lg:grid-cols-12 lg:gap-16">
           <RevealBlock className="lg:col-span-5">
-            <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-accent">
+            <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
               {volunteers.eyebrow}
             </p>
             <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -105,7 +105,7 @@ export default function ContactPage() {
 
             <a
               href="#contact-channels"
-              className="mt-8 inline-flex items-center gap-2 font-body text-xs font-semibold uppercase tracking-[0.18em] text-accent transition-opacity hover:opacity-80"
+              className="mt-8 inline-flex items-center gap-2 font-body text-xs font-semibold uppercase tracking-[0.18em] text-primary transition-opacity hover:opacity-80"
             >
               <span>Assign via Club Desk</span>
               <ArrowUpRight size={15} aria-hidden="true" />
@@ -116,7 +116,7 @@ export default function ContactPage() {
             {volunteers.roles.map((role, index) => (
               <RevealBlock key={role.number} delay={index * 0.04}>
                 <div className="grid grid-cols-[3.25rem_1fr] items-baseline gap-4 py-7">
-                  <span className="font-sports text-3xl tracking-wider text-accent">
+                  <span className="font-sports text-3xl tracking-wider text-primary">
                     {role.number}
                   </span>
                   <div>

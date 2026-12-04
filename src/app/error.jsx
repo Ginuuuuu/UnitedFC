@@ -8,7 +8,7 @@ export default function ErrorPage({ error, reset }) {
   return (
     <main className="flex min-h-[100svh] items-center bg-background pt-[var(--navbar-height)]">
       <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)] py-20">
-        <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-accent">
+        <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
           SYSTEM STOPPAGE • MATCH PAUSED
         </p>
 
@@ -31,7 +31,7 @@ export default function ErrorPage({ error, reset }) {
           <button
             type="button"
             onClick={() => reset()}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-heading transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
           >
             <RotateCcw size={15} className="text-accent" aria-hidden="true" />
             <span>Retry Play</span>
@@ -39,7 +39,7 @@ export default function ErrorPage({ error, reset }) {
 
           <Link
             href={ROUTES.HOME}
-            className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-accent transition-opacity hover:opacity-80 focus:outline-none"
+            className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-primary transition-opacity hover:opacity-80 focus:outline-none"
           >
             Return Home →
           </Link>
