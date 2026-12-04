@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef } from "react";
 import {
   ClubEcosystemCanvas,
   ClubEcosystemMobileFlow,
 } from "@/components/home/ClubEcosystemSection";
+import InkReveal from "@/components/ui/ink-reveal";
 import ShutterText from "@/components/ui/shutter-text";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -26,9 +28,11 @@ export function HeroSection() {
 
   const shutterOpacity = useTransform(smoothProgress, [0.08, 0.3], [1, 0]);
   const shutterY = useTransform(smoothProgress, [0.08, 0.3], [0, -48]);
+  const inkPointerEvents = useTransform(smoothProgress, (v) => (v > 0.22 ? "none" : "auto"));
 
   const ecosystemOpacity = useTransform(smoothProgress, [0.24, 0.48], [0, 1]);
   const ecosystemY = useTransform(smoothProgress, [0.24, 0.48], [36, 0]);
+  const ecosystemPointerEvents = useTransform(smoothProgress, (v) => (v > 0.22 ? "auto" : "none"));
 
   return (
     <section
@@ -48,10 +52,36 @@ export function HeroSection() {
           <ClubEcosystemCanvas />
         ) : (
           <>
-            {/* Initial Screen: ONLY "unitedFC" ShutterText */}
+            {/* Initial Screen Reveal Layer: Club Crest Backdrop + InkReveal Mask */}
+            <motion.div
+              style={{
+                opacity: shutterOpacity,
+                pointerEvents: inkPointerEvents,
+              }}
+              className="absolute inset-0 z-10 overflow-hidden"
+            >
+              <Image
+                src="/images/hero-crest-reveal.jpg"
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+                className="pointer-events-none select-none object-cover object-center"
+              />
+              <div className="absolute inset-0">
+                <InkReveal
+                  maskColor={[251, 247, 246]}
+                  brushSize={135}
+                  lifetime={1700}
+                  stampStep={10}
+                />
+              </div>
+            </motion.div>
+
+            {/* Initial Screen: ONLY "UNITEDFC" ShutterText (always crisp & unchanged on hover) */}
             <motion.div
               style={{ opacity: shutterOpacity, y: shutterY }}
-              className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-[var(--section-padding-x)] pt-[var(--navbar-height)]"
+              className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-[var(--section-padding-x)] pt-[var(--navbar-height)]"
             >
               <ShutterText
                 text="UNITEDFC"
@@ -63,8 +93,12 @@ export function HeroSection() {
 
             {/* Scroll Reveal inside Hero: Club Ecosystem Diagram */}
             <motion.div
-              style={{ opacity: ecosystemOpacity, y: ecosystemY }}
-              className="relative z-10 h-full w-full"
+              style={{
+                opacity: ecosystemOpacity,
+                y: ecosystemY,
+                pointerEvents: ecosystemPointerEvents,
+              }}
+              className="relative z-20 h-full w-full"
             >
               <ClubEcosystemCanvas />
             </motion.div>
