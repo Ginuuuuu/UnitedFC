@@ -329,15 +329,12 @@ export function DishOrbitCarousel({
     });
     tlRef.current = tl;
 
-    tl.to(a.orbit, { rotation: 38 * d, duration: 0.52, ease: "power2.in" }, 0)
-      .to(a.orbit, { autoAlpha: 0, duration: 0.24, ease: "power1.out" }, 0.26)
-      .set(a.orbit, { autoAlpha: 0, rotation: 0 }, 0.52)
-      .fromTo(
-        b.orbit,
-        { autoAlpha: 1, rotation: -38 * d },
-        { rotation: 0, duration: 0.9, ease: "power3.out" },
-        0.28,
-      );
+    tl.to(a.orbit, { rotation: 76 * d, duration: 0.56, ease: "power2.in" }, 0)
+      .to(a.orbit, { autoAlpha: 0, duration: 0.28, ease: "power1.out" }, 0.28)
+      .set(a.orbit, { autoAlpha: 0, rotation: 0 }, 0.56)
+      .set(b.orbit, { autoAlpha: 0, rotation: -80 * d }, 0.24)
+      .to(b.orbit, { rotation: 0, duration: 0.96, ease: "power3.out" }, 0.24)
+      .to(b.orbit, { autoAlpha: 1, duration: 0.34, ease: "power2.out" }, 0.28);
 
     tl.to(a.t1, { clipPath: HIDE_1, duration: 0.42, ease: "power2.in" }, 0)
       .to(a.t2, { clipPath: HIDE_2, duration: 0.42, ease: "power2.in" }, 0.06)

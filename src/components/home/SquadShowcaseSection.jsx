@@ -6,7 +6,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { HOME_SQUAD_LINEUP } from "@/data/home";
 
-function SquadPlayerFigure({ player, isHovered, isFaded, onActivate, onDeactivate, zBase }) {
+function SquadPlayerFigure({ player, row, isHovered, isFaded, onActivate, onDeactivate, zBase }) {
+  const isBackRow = row === "back";
+
   return (
     <motion.div
       onMouseEnter={onActivate}
@@ -17,30 +19,43 @@ function SquadPlayerFigure({ player, isHovered, isFaded, onActivate, onDeactivat
       tabIndex={0}
       aria-label={`${player.name} — #${player.number} ${player.position}`}
       animate={{
-        scale: isHovered ? 1.2 : isFaded ? 0.96 : 1,
-        y: isHovered ? -14 : 0,
-        opacity: isFaded ? 0.42 : 1,
+        scale: isHovered ? 1.12 : isFaded ? 0.96 : 1,
+        y: isHovered ? (isBackRow ? -8 : -6) : 0,
+        opacity: isFaded ? 0.45 : 1,
       }}
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-      style={{ zIndex: isHovered ? 60 : zBase }}
-      className="relative h-[170px] w-[82px] shrink-0 cursor-pointer focus:outline-none sm:h-[255px] sm:w-[124px] lg:h-[305px] lg:w-[148px] xl:h-[355px] xl:w-[172px]"
+      style={{
+        zIndex: isHovered ? 60 : zBase,
+        transformOrigin: isBackRow ? "bottom center" : "top center",
+      }}
+      className="relative aspect-[560/860] w-[82px] shrink-0 cursor-pointer focus:outline-none sm:w-[120px] lg:w-[142px] xl:w-[168px]"
     >
-      <div className="relative h-full w-full">
+      <div
+        className="relative h-full w-full"
+        style={{
+          maskImage:
+            "linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.48) 12%, rgba(0, 0, 0, 0.9) 22%, black 32%)",
+          WebkitMaskImage:
+            "linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.48) 12%, rgba(0, 0, 0, 0.9) 22%, black 32%)",
+        }}
+      >
         <Image
           src={player.image}
           alt={`${player.name} — #${player.number} ${player.position}`}
           fill
           unoptimized
           sizes="180px"
-          className={`object-contain object-bottom ${
-            player.mirror ? "-scale-x-100" : ""
-          }`}
+          className={`object-contain object-bottom ${player.mirror ? "-scale-x-100" : ""}`}
         />
       </div>
 
-      {/* Pure Text Details Right Below the Respective Player's Image */}
+      {/* Pure Text Details Placed Outside Other Players' Faces (Above Back Row, Below Front Row) */}
       {isHovered ? (
-        <div className="pointer-events-none absolute top-full left-1/2 z-[70] mt-1.5 w-max -translate-x-1/2 text-center [text-shadow:0_2px_12px_rgba(251,247,246,0.98),0_0_6px_rgba(251,247,246,0.95)]">
+        <div
+          className={`pointer-events-none absolute left-1/2 z-[70] w-max -translate-x-1/2 text-center [text-shadow:0_2px_12px_rgba(251,247,246,0.98),0_0_6px_rgba(251,247,246,0.95)] ${
+            isBackRow ? "bottom-full mb-2" : "top-full mt-2"
+          }`}
+        >
           <p className="font-sports text-xl leading-none tracking-wider text-primary sm:text-2xl">
             #{player.number}
           </p>
@@ -79,13 +94,14 @@ export function SquadShowcaseSection() {
       </div>
 
       {/* 22 Separate Transparent PNG Players Arranged as One Cohesive Group Photo */}
-      <div className="relative mx-auto my-auto flex w-full max-w-[1560px] flex-col items-center justify-center pt-0 pb-14">
+      <div className="relative mx-auto my-auto flex w-full max-w-[1560px] flex-col items-center justify-center pt-12 pb-16 sm:pt-14 sm:pb-20">
         {/* Back Row (11 players) */}
-        <div className="flex items-end justify-center -space-x-6 sm:-space-x-8 lg:-space-x-9 -mb-16 sm:-mb-24 lg:-mb-28">
+        <div className="mb-1 flex items-end justify-center -space-x-5 sm:mb-2 sm:-space-x-6 lg:-space-x-7">
           {backRow.map((player, index) => (
             <SquadPlayerFigure
               key={player.number}
               player={player}
+              row="back"
               isHovered={hoveredNumber === player.number}
               isFaded={hoveredNumber !== null && hoveredNumber !== player.number}
               onActivate={() => setHoveredNumber(player.number)}
@@ -96,11 +112,12 @@ export function SquadShowcaseSection() {
         </div>
 
         {/* Front Row (11 players) */}
-        <div className="flex items-end justify-center -space-x-6 sm:-space-x-8 lg:-space-x-9">
+        <div className="flex items-end justify-center -space-x-5 sm:-space-x-6 lg:-space-x-7">
           {frontRow.map((player, index) => (
             <SquadPlayerFigure
               key={player.number}
               player={player}
+              row="front"
               isHovered={hoveredNumber === player.number}
               isFaded={hoveredNumber !== null && hoveredNumber !== player.number}
               onActivate={() => setHoveredNumber(player.number)}
