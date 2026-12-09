@@ -2,102 +2,211 @@ import { ROUTES } from "@/constants";
 
 export const FOUNDING_TEAM_DATA = {
   hero: {
-    eyebrow: "PROJECT 2047 • LEADERSHIP & ARCHITECTS",
-    title: "FOUNDING TEAM. ZERO GATEKEEPING.",
+    eyebrow: "PROJECT 2047 • SEVEN FOUNDING SEATS",
+    title: "SEVEN FOUNDERS. BUILT IN THE OPEN.",
     subtitle:
-      "Built like a disciplined tech venture, played with full Tamil grassroots grit — no fake corporate fluff, no NPC energy, just receipts on and off the pitch.",
+      "Supporting a clean partial rollout — four founding seats confirmed (anchored operationally with ENOMOTIA) and three seats marked To Be Announced.",
   },
   thesis: {
-    eyebrow: "01 / OPERATING THESIS",
-    title: "Why we started from scratch instead of chasing shortcuts.",
+    eyebrow: "01 / THE FOUNDING CHARTER",
+    title: "Seven Founding Seats. Partial Rollout Live.",
     description:
-      "Most upcoming clubs talk big on social feeds and ghost by Matchday 4. United Thamizhagam FC runs like a tight front office: transparent match records, merit-based minutes, structured ten-match DIVUP cycles, and zero politics over team selection.",
+      "Rather than waiting behind closed doors until every seat is finalized, United Thamizhagam FC publishes its seven-seat founding architecture now — showcasing four confirmed leaders anchored with ENOMOTIA alongside three upcoming seats clearly marked To Be Announced.",
+    anchorNote: {
+      label: "STRATEGIC BACKING",
+      text: "Anchored operationally with the CEO of ENOMOTIA — embedding transparent governance, shared match telemetry, and long-term club discipline from day one.",
+    },
     metrics: [
+      { value: "07", label: "Total Founding Seats" },
+      { value: "04", label: "Confirmed Founders Live" },
+      { value: "03", label: "Seats To Be Announced" },
       { value: "2047", label: "Long-Horizon Club Roadmap" },
-      { value: "05", label: "Internal DIVUP Tiers Before CFA" },
-      { value: "100%", label: "Merit-First Squad Selection" },
-      { value: "00", label: "Free Rides or Ego Passes" },
     ],
   },
   leaders: {
-    eyebrow: "02 / BOARD & OPERATIONS",
-    title: "The People Keeping the Lights On.",
+    eyebrow: "02 / THE SEVEN FOUNDERS",
+    title: "Four Confirmed. Three To Be Announced.",
     subtitle:
-      "Founders, sporting brains, operations leads, and content builders putting real work behind every ninety minutes.",
+      "Select any seat to inspect confirmed mandates or view upcoming founding roles currently queued for announcement.",
+    categories: ["ALL", "CONFIRMED", "TO BE ANNOUNCED"],
     members: [
       {
         index: "01",
-        name: "Aravindhan Selvam",
-        role: "Club President & Vision Lead",
-        focus: "Governance, CFA Roadmap & Institutional Partnerships",
-        bio: "Architect behind Project 2047. Focused on turning local clay-pitch hustle into a financially clean, league-ready football institution — low-key obsessed with long-term structure.",
+        name: "Raghavan Murugesan",
+        role: "Co-Founder & CEO of ENOMOTIA",
+        category: "CONFIRMED",
+        wing: "GOVERNANCE",
+        badge: "CEO of ENOMOTIA",
+        isTba: false,
+        focus: "Institutional Backing, Systems & Strategic Governance",
+        bio: "Leads ENOMOTIA as CEO while guiding United Thamizhagam FC's structural backbone — supporting club systems, shared Matches data architecture, and long-horizon Project 2047 sustainability.",
+        mandates: [
+          "Strategic operational alignment between ENOMOTIA and club front office",
+          "Unified Matches & DIVUP data integrity architecture",
+          "Entity readiness and deferred-support club runway planning",
+        ],
       },
       {
         index: "02",
-        name: "Karthik Subramanian",
-        role: "Head of Football Operations",
-        focus: "Match Logistics, Opposition Shortlists & DIVUP Compliance",
-        bio: "Runs fixture verification, pitch bookings, referee standards, and post-match scorecards. If a friendly isn't logged before kickoff, it doesn't count — simple as.",
+        name: "Aravindhan Selvam",
+        role: "Co-Founder & Club President",
+        category: "CONFIRMED",
+        wing: "GOVERNANCE",
+        badge: "Confirmed",
+        isTba: false,
+        focus: "Project 2047 Vision, Fan-Owned Charter & League Roadmap",
+        bio: "Steers the Day 01 mission to answer 'no football culture' with a genuine 100% fan-owned club — focused on clean governance, league readiness, and zero shortcuts.",
+        mandates: [
+          "100% fan-owned club constitution and CFA league pathway",
+          "Provisional policy alignment across membership and voting routines",
+          "Club representation and external institutional partnerships",
+        ],
       },
       {
         index: "03",
-        name: "Pranav Narayanan",
-        role: "Sporting & Recruitment Director",
-        focus: "Squad Architecture, Scouting & Tactical Identity",
-        bio: "Oversees player trials and positional profiling. Zero hype bias — tracks stamina, pressing triggers, and work rate when legs get heavy after minute seventy.",
+        name: "Karthik Subramanian",
+        role: "Co-Founder & Head of Football Operations",
+        category: "CONFIRMED",
+        wing: "FOOTBALL OPS",
+        badge: "Confirmed",
+        isTba: false,
+        focus: "Match Logistics, Opposition Shortlists & Post-Trials Scheduling",
+        bio: "Coordinates 150/150 trial completion, upcoming match scheduling, referee panels, and official scorecards so every fixture enters one verified club ledger.",
+        mandates: [
+          "11-a-side friendly scheduling ahead of DIVUP5 Matchday 01",
+          "Officiating standards and matchday operations compliance",
+          "Ground coordination across Chennai grassroots venues",
+        ],
       },
       {
         index: "04",
-        name: "Vigneshwaran Raj",
-        role: "Academy & Youth Pathway Director",
-        focus: "U-15 / U-18 Development & Street-to-Pitch Scouting",
-        bio: "Bridges local neighbourhood ballers into 11-a-side tactical shape without coaching away their flair. Certified anti-boringly-safe-backpass advocate.",
+        name: "Pranav Narayanan",
+        role: "Co-Founder & Sporting Director",
+        category: "CONFIRMED",
+        wing: "FOOTBALL OPS",
+        badge: "Confirmed",
+        isTba: false,
+        focus: "Trial Evaluation, Coaching Coordination & Squad Standards",
+        bio: "Oversees scouting and squad trials strictly on merit — evaluating conditioning, positional discipline, and attitude without politics or favoritism.",
+        mandates: [
+          "Post-trials squad selection and coaching staff integration",
+          "Open merit-trial pipeline for upcoming recruitment windows",
+          "Match readiness standards before competitive kickoff",
+        ],
       },
       {
         index: "05",
-        name: "Divya Darshini",
-        role: "Brand, Media & Matchday Chief",
-        focus: "Creative Direction, Supporter Culture & Digital Presence",
-        bio: "Leads visual storytelling, matchday reels, and transparent supporter updates. Makes grassroots Tamil football look as sharp as top-flight cinema.",
+        name: "To Be Announced",
+        role: "Founding Member • Seat 05",
+        category: "TO BE ANNOUNCED",
+        wing: "CULTURE & MEDIA",
+        badge: "To Be Announced",
+        isTba: true,
+        focus: "Storytelling, Brand Direction & Supporter Dispatches",
+        bio: "Profile queued for rollout. This founding seat covers visual identity, supporter communications, and matchday documentary storytelling — name and full profile will publish directly here once confirmed.",
+        mandates: [
+          "Seat reserved in 7-founder governance structure",
+          "Full profile & mandate will populate automatically on announcement",
+        ],
       },
       {
         index: "06",
-        name: "Santhosh Kumar",
-        role: "Community & Volunteers Lead",
-        focus: "Matchday Crew, Supporter Polls & Grassroots Outreach",
-        bio: "Coordinates volunteers on touchlines, hydration stations, kit logistics, and supporter voting nights — proof that real clubs are powered by their people.",
+        name: "To Be Announced",
+        role: "Founding Member • Seat 06",
+        category: "TO BE ANNOUNCED",
+        wing: "COMMUNITY & VOLUNTEERS",
+        badge: "To Be Announced",
+        isTba: true,
+        focus: "Supporter Voting, Volunteer Operations & Fan-Owned Engagement",
+        bio: "Profile queued for rollout. This founding seat coordinates matchday volunteer crews, public community polling, and supporter-first club routines.",
+        mandates: [
+          "Seat reserved in 7-founder governance structure",
+          "Full profile & mandate will populate automatically on announcement",
+        ],
+      },
+      {
+        index: "07",
+        name: "To Be Announced",
+        role: "Founding Member • Seat 07",
+        category: "TO BE ANNOUNCED",
+        wing: "FINANCE & TRANSPARENCY",
+        badge: "To Be Announced",
+        isTba: true,
+        focus: "Treasury Controls, Entity Banking & Transparency Reporting",
+        bio: "Profile queued for rollout. This founding seat anchors registered entity compliance, banking/payment-gateway readiness, and the club's Annual Transparency Report.",
+        mandates: [
+          "Seat reserved in 7-founder governance structure",
+          "Full profile & mandate will populate automatically on announcement",
+        ],
+      },
+    ],
+  },
+  pillars: {
+    eyebrow: "03 / FRONT-OFFICE ARCHITECTURE",
+    title: "Seven Seats. Partial Rollout Support.",
+    subtitle:
+      "The club ships transparency before perfection — four confirmed seats operate today while three announced seats plug in seamlessly once named.",
+    items: [
+      {
+        code: "WING 01",
+        title: "Governance & Institutional Backing",
+        seats: "Confirmed • Incl. CEO of ENOMOTIA",
+        summary:
+          "Strategic systems alignment, transparent reporting architecture, and long-range Project 2047 planning.",
+      },
+      {
+        code: "WING 02",
+        title: "Football Ops & Trials Selection",
+        seats: "Confirmed • Match & Squad Ops",
+        summary:
+          "Post-trials squad formation, DIVUP scheduling logistics, and merit-first player pathways.",
+      },
+      {
+        code: "WING 03",
+        title: "Community, Media & Treasury",
+        seats: "03 Seats Queued (To Be Announced)",
+        summary:
+          "Dedicated seats reserved for supporter voting operations, brand storytelling, and annual financial transparency.",
       },
     ],
   },
   principles: {
-    eyebrow: "03 / FRONT-OFFICE STANDARDS",
-    title: "Non-Negotiables Inside the Crest.",
+    eyebrow: "04 / NON-NEGOTIABLE STANDARDS",
+    title: "Standards Inside the Crest.",
     items: [
       {
         code: "STD-01",
-        title: "Receipts Over Talks",
+        title: "Ship Truth, Not Placeholders",
         detail:
-          "Every promise backs into a public match log, verified scoreline, or completed training block.",
+          "Where profiles or records are still being finalized, the site states it honestly instead of inventing titles or scores.",
       },
       {
         code: "STD-02",
-        title: "Main Character Accountability",
+        title: "Merit Over Connections",
         detail:
-          "Show up early, respect the kit, run for the teammate beside you — ego gets subbed off at halftime.",
+          "Every seat on the pitch and inside the club stays accountable to effort, transparency, and supporter trust.",
       },
       {
         code: "STD-03",
-        title: "Corporate Clarity, Street Soul",
+        title: "100% Fan-Owned Accountability",
         detail:
-          "Structured calendars, crisp reporting, and sponsor readiness paired with unfiltered touchline passion.",
+          "Governance routines, community polls, and financial summaries are built so members always see how the club operates.",
       },
       {
         code: "STD-04",
         title: "No Gatekeeping Allowed",
         detail:
-          "Any player, volunteer, or coach who brings discipline and hunger gets a fair shot in the building.",
+          "Any player, volunteer, or supporter who brings discipline and hunger gets a fair place in building Tamil football culture.",
       },
     ],
+  },
+  closing: {
+    eyebrow: "05 / JOIN THE MOVEMENT",
+    title: "Four Founders Live. Three Seats Incoming.",
+    description:
+      "Explore our four provisional membership tiers, read how 100% supporter ownership works, or reach the right club desk directly.",
+    primaryCta: { label: "Explore Join the Club", href: ROUTES.JOIN },
+    secondaryCta: { label: "Read 100% Fan-Owned", href: ROUTES.FAN_OWNED },
   },
 };
 
@@ -113,7 +222,7 @@ export const SQUAD_DATA = {
     note: "We're a locked-in football bunch who take matchday seriously. Just not our ego.",
     closingPrimary: "Every player committed from",
     closingHighlight: "first whistle to final minute.",
-    discoverTitle: "Discover team UnitedFC",
+    discoverTitle: "Discover United Thamizhagam FC",
     discoverBody:
       "Meet the players, discipline, and matchday culture keeping our football sharp and our nights loud.",
     discoverLabel: "Explore Full Directory",
@@ -324,7 +433,7 @@ export const SQUAD_DATA = {
   },
   system: {
     eyebrow: "01 / TACTICAL IDENTITY",
-    title: "How UnitedFC Sets Up On Matchday.",
+    title: "How United Thamizhagam FC Sets Up On Matchday.",
     description:
       "Built around a fluid 4-3-3 vertical press that squeezes midfield pockets and attacks half-spaces directly. Training sessions lock tactical triggers twice a week alongside matchday conditioning.",
     specs: [
@@ -530,51 +639,145 @@ export const SQUAD_DATA = {
 
 export const CONTACT_DATA = {
   hero: {
-    eyebrow: "CLUB HQ • CONNECT WITH UNITEDFC",
-    title: "SLIDE IN. LET'S BUILD SOMETHING REAL.",
+    eyebrow: "CLUB HQ • ROLE-BASED DESKS",
+    title: "FOUR CLEAR DESKS. ZERO RUNAROUND.",
     subtitle:
-      "Trials, volunteers, opposition fixtures, or brand partnerships — fast corporate turnaround with zero runaround.",
+      "Every category below routes by functional role — Sponsorship, Membership, Players, or Volunteers — so named club officers can step into each role seamlessly without rebuilding the site.",
   },
   desks: {
-    eyebrow: "01 / DIRECT CHANNELS",
-    title: "Reach the Exact Desk You Need.",
+    eyebrow: "01 / ROLE-BASED ROUTING",
+    title: "Four Categories. Clear Explanations Before You Write.",
     items: [
       {
-        code: "DESK-01",
-        title: "General Club & Corporate Inquiries",
-        detail: "hello@unitedfc.club",
-        meta: "Response SLA: Within 24 business hours",
+        code: "CAT-01",
+        title: "Sponsorship",
+        routeValue: "Sponsorship",
+        email: "sponsorship@unitedfc.club",
+        explanation:
+          "For brands, local businesses, and partners interested in backing matchday operations, kits, grassroots pitches, or community events. Share your partnership idea and our commercial desk will follow up with club-aligned opportunities.",
+        meta: "Role-based routing • Commercial & Partner Desk",
       },
       {
-        code: "DESK-02",
-        title: "Friendly Match & Opposition Bookings",
-        detail: "fixtures@unitedfc.club",
-        meta: "11-a-side DIVUP qualifying match scheduling",
+        code: "CAT-02",
+        title: "Membership",
+        routeValue: "Membership",
+        email: "membership@unitedfc.club",
+        explanation:
+          "For supporters asking about Fan, Super Fan, Member, or Super Member tiers, voting rights, or election eligibility. While entity banking and online payments are still being finalized, this desk handles supporter registration intent.",
+        meta: "Role-based routing • Supporter & Voting Desk",
       },
       {
-        code: "DESK-03",
-        title: "Volunteers & Matchday Crew",
-        detail: "volunteers@unitedfc.club",
-        meta: "Touchline operations, media reels & fan zone",
+        code: "CAT-03",
+        title: "Players",
+        routeValue: "Players",
+        email: "players@unitedfc.club",
+        explanation:
+          "For footballers looking to attend open trials or share playing history. Our inaugural 150/150 trial intake has just closed, so writing here puts you on notice for upcoming open trial windows and scouting dates.",
+        meta: "Role-based routing • Sporting & Trials Desk",
       },
       {
-        code: "DESK-04",
-        title: "Training Base & Matchday HQ",
-        detail: "Chennai Grassroots Complex, Tamil Nadu",
-        meta: "Weekend training & matchday operations",
+        code: "CAT-04",
+        title: "Volunteers",
+        routeValue: "Volunteers",
+        email: "volunteers@unitedfc.club",
+        explanation:
+          "For supporters ready to run touchline logistics, shoot reels/photography, log live match stats, or host fans on matchday. No gatekeeping — tell us what skill you want to bring and when you are available.",
+        meta: "Role-based routing • Matchday Crew Desk",
       },
     ],
   },
-  tracks: [
-    "Matchday Volunteers",
-    "Open Squad Trials",
-    "Friendly Fixture Request",
-    "Brand & Partnership",
-    "General Club Inquiry",
-  ],
+  tracks: ["Sponsorship", "Membership", "Players", "Volunteers"],
+  membership: {
+    id: "membership",
+    eyebrow: "JOIN THE CLUB • PROVISIONAL DRAFT POLICY",
+    title: "Four Provisional Tiers. Built for Supporter Governance.",
+    subtitle:
+      "Flagged clearly as the club's provisional draft policy — not endorsed or signed off by ENOMOTIA as final. Select a tier to preview rights and register interest; real payment charging remains switched off until club entity and payment gateway onboarding are complete.",
+    dependencyNotice: {
+      label: "DEFERRED PAYMENT DEPENDENCY",
+      text: "The club is setting up its registered legal entity, bank account, hosting, and merchant payment gateway directly. No real charges are taken online yet — choosing a tier logs your sign-up intent without a half-built checkout.",
+    },
+    plans: [
+      {
+        level: "fan",
+        name: "Fan",
+        shortName: "Fan",
+        tierLabel: "Tier 01 • Entry",
+        badge: "Free",
+        priceDisplay: "Free",
+        intervalDisplay: "forever • public polls only",
+        rightsSummary: "No vote",
+        summary:
+          "Open entry tier for anyone following United Thamizhagam FC — stay informed and take part in public community suggestions.",
+        billingNote: "No payment required • No private ballot vote",
+      },
+      {
+        level: "super-fan",
+        name: "Super Fan",
+        shortName: "Super Fan",
+        tierLabel: "Tier 02 • Voting Supporter",
+        badge: "Votes",
+        popular: true,
+        priceDisplay: "₹300",
+        intervalDisplay: "/ year",
+        rightsSummary: "Votes",
+        summary:
+          "Entry voting tier giving everyday supporters a verified ballot in club governance votes and supporter decisions.",
+        billingNote: "₹300 billed annually • Provisional draft tier",
+      },
+      {
+        level: "member",
+        name: "Member",
+        shortName: "Member",
+        tierLabel: "Tier 03 • Bi-Annual Voting Member",
+        badge: "Repeat Cycle for Election",
+        priceDisplay: "₹15,000 × 2",
+        intervalDisplay: "/ year (two payments)",
+        rightsSummary: "Votes; election after repeat cycle",
+        summary:
+          "Full governance voting plus eligibility to stand for club election only after completing a repeat payment in a later cycle.",
+        billingNote: "₹15,000 twice per year • Election on repeat cycle",
+      },
+      {
+        level: "super-member",
+        name: "Super Member",
+        shortName: "Super Member",
+        tierLabel: "Tier 04 • Immediate Standing",
+        badge: "Immediate Election Eligibility",
+        priceDisplay: "₹50,000",
+        intervalDisplay: "/ year",
+        rightsSummary: "Votes; immediate election right",
+        summary:
+          "Top governance tier granting immediate eligibility to stand for club elections alongside full secret-ballot voting rights.",
+        billingNote: "₹50,000 billed annually • Immediate election standing",
+      },
+    ],
+    features: [
+      {
+        name: "Public Community Routine Polls (Crest / Name / Kit Ideas)",
+        includedIn: ["fan", "super-fan", "member", "super-member"],
+      },
+      {
+        name: "Club Updates, Match Logs & Open Trial Alerts",
+        includedIn: ["fan", "super-fan", "member", "super-member"],
+      },
+      {
+        name: "Private Governance Ballot Voting Rights",
+        includedIn: ["super-fan", "member", "super-member"],
+      },
+      {
+        name: "Eligible to Stand for Club Election After Repeat Cycle Payment",
+        includedIn: ["member", "super-member"],
+      },
+      {
+        name: "Eligible to Stand for Club Election Immediately",
+        includedIn: ["super-member"],
+      },
+    ],
+  },
   volunteers: {
     id: "volunteers",
-    eyebrow: "02 / VOLUNTEERS PROGRAM",
+    eyebrow: "03 / VOLUNTEERS PROGRAM",
     title: "Run the Matchday With Us.",
     subtitle:
       "Big-club atmosphere does not build itself. Our volunteer crew keeps touchlines crisp, cameras rolling, and supporters locked in — no gatekeeping, real sports-ops experience.",
@@ -595,13 +798,13 @@ export const CONTACT_DATA = {
         number: "03",
         title: "Stats & Performance Logging",
         description:
-          "Track possession intervals, shot zones, substitutions, and official DIVUP ten-match verification records live from the sidelines.",
+          "Track goals scored, scorers, yellow/red cards, substitutions, and verified match records live from the sidelines for our shared Matches ledger.",
       },
       {
         number: "04",
         title: "Community & Fan Zone Hosts",
         description:
-          "Run supporter check-ins, matchday chants, opponent polls, and first-time visitor welcomes with immaculate club energy.",
+          "Run supporter check-ins, matchday chants, public community polls, and first-time visitor welcomes with immaculate club energy.",
       },
     ],
   },

@@ -3,19 +3,19 @@
 import { LayeredText } from "@/components/ui/layered-text";
 
 const LAYERED_CLUB_LINES = [
-  { top: "\u00A0", bottom: "UNITEDFC" },
-  { top: "UNITEDFC", bottom: "PASSION" },
-  { top: "PASSION", bottom: "TACTICS" },
-  { top: "TACTICS", bottom: "DIVUP5" },
-  { top: "DIVUP5", bottom: "CHENNAI" },
-  { top: "CHENNAI", bottom: "GLORY" },
-  { top: "GLORY", bottom: "\u00A0" },
+  { top: "\u00A0", bottom: "THAMIZHAGAM" },
+  { top: "THAMIZHAGAM", bottom: "GRASSROOTS" },
+  { top: "GRASSROOTS", bottom: "DIVUP" },
+  { top: "DIVUP", bottom: "ENOMOTIA" },
+  { top: "ENOMOTIA", bottom: "TAMIL NADU" },
+  { top: "TAMIL NADU", bottom: "FOREVER" },
+  { top: "FOREVER", bottom: "\u00A0" },
 ];
 
 export function AboutSection() {
   return (
     <section
-      aria-label="UnitedFC tactical showcase"
+      aria-label="United Thamizhagam FC identity showcase"
       className="relative z-20 flex min-h-[90svh] w-full items-center justify-center bg-section px-[var(--section-padding-x)] py-20"
     >
       <div className="mx-auto flex w-full max-w-[var(--container-max)] items-center justify-center">

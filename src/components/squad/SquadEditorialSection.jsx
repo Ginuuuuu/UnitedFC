@@ -56,11 +56,7 @@ function SquadMemberCard({ player, tilted = false, className = "" }) {
           </div>
         </div>
 
-        {/* Thin Vertical Hairline Rule on Right Edge */}
-        <div
-          aria-hidden="true"
-          className="my-3 ml-auto mr-1 w-px flex-1 bg-on-primary/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        />
+        <div className="my-3 flex-1" aria-hidden="true" />
 
         {/* Bottom Row: Player Name / Role / Links left + Bar Signal Icon right */}
         <div className="flex items-end justify-between gap-3">
@@ -163,7 +159,7 @@ export function SquadEditorialSection() {
             </h2>
           </div>
 
-          <div className="border-l border-primary pl-4 lg:col-span-4 lg:col-start-8">
+          <div className="lg:col-span-4 lg:col-start-8">
             <p className="font-body text-xs leading-relaxed text-text sm:text-sm">
               {featured.note}
             </p>

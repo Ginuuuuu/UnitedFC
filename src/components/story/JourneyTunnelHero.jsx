@@ -201,7 +201,8 @@ export function JourneyTunnelHero() {
               We Came From.
             </h1>
             <p className={`mt-5 max-w-md font-body text-text ${styles.subtitle}`}>
-              Scroll through the years, pitches, and spirit that shaped UnitedFC from day one.
+              Scroll through the years, pitches, and spirit that shaped United Thamizhagam FC from
+              day one.
             </p>
           </motion.div>
 

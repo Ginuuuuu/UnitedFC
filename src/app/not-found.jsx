@@ -4,7 +4,7 @@ import { ROUTES } from "@/constants";
 
 export const metadata = {
   title: "404 — Offside",
-  description: "This page flagged offside on the UnitedFC pitch.",
+  description: "This page flagged offside on the United Thamizhagam FC pitch.",
 };
 
 export default function NotFoundPage() {

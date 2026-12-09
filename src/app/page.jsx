@@ -13,7 +13,8 @@ import {
 
 export const metadata = {
   title: "Home",
-  description: "UnitedFC — One Club. One Identity. Built on passion. Driven by ambition.",
+  description:
+    "United Thamizhagam FC — One Club. One Identity. Built on passion. Driven by ambition.",
 };
 
 export default function HomePage() {

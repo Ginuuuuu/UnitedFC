@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useInView } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export default function ShutterText({
-  text = "unitedFC",
+  text = "United Thamizhagam FC",
   trigger = "auto",
   textClassName = "text-heading",
   className = "",

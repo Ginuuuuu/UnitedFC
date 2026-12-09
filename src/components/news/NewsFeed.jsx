@@ -20,7 +20,7 @@ export function NewsFeed() {
   return (
     <section className="bg-background py-20 md:py-28">
       <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
-        <RevealBlock className="flex flex-col justify-between gap-8 border-b border-divider pb-8 lg:flex-row lg:items-end">
+        <RevealBlock className="flex flex-col justify-between gap-8 pb-8 lg:flex-row lg:items-end">
           <div>
             <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
               02 / CLUB DISPATCHES ARCHIVE
@@ -55,7 +55,7 @@ export function NewsFeed() {
         </RevealBlock>
 
         {/* Corporate Flat Editorial Ledger Rows */}
-        <div className="divide-y divide-divider border-b border-divider">
+        <div className="space-y-6">
           {visibleArticles.map((article, index) => {
             const isExpanded = expandedId === article.id;
 
@@ -94,7 +94,7 @@ export function NewsFeed() {
                     </p>
 
                     {isExpanded ? (
-                      <div className="mt-4 border-l-2 border-primary pl-4">
+                      <div className="mt-4 bg-section/65 p-4">
                         <p className="font-body text-sm leading-relaxed text-heading/90 sm:text-base">
                           <EnomotiaText text={article.details} />
                         </p>

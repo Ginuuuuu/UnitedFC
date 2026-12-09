@@ -4,32 +4,52 @@ export const mainNavigation = [
   {
     label: "Story & Journey",
     href: ROUTES.STORY,
-    description: "The history and journey of UnitedFC",
+    description: "The founding reaction, Day-count log, and milestones of United Thamizhagam FC",
   },
   {
     label: "Founding Team",
     href: ROUTES.FOUNDING_TEAM,
-    description: "The founders behind UnitedFC",
+    description: "The seven founding seats behind United Thamizhagam FC",
   },
   {
     label: "Squad",
     href: ROUTES.SQUAD,
-    description: "UnitedFC squad overview",
+    description: "United Thamizhagam FC squad overview",
+  },
+  {
+    label: "Matches",
+    href: ROUTES.MATCHES,
+    description: "United Thamizhagam FC matchday stats, past game, and next game display",
   },
   {
     label: "DIVUP",
     href: ROUTES.DIVUP,
-    description: "DIVUP explainer, statistics, past game and next game information",
+    description: "Provisional DIVUP competition ladder and 10-match season framework",
+  },
+  {
+    label: "Fan-Owned",
+    href: ROUTES.FAN_OWNED,
+    description: "How 100% supporter ownership works and annual transparency report",
+  },
+  {
+    label: "Community",
+    href: ROUTES.COMMUNITY,
+    description: "Public supporter polls and private member ballot governance",
+  },
+  {
+    label: "Join",
+    href: ROUTES.JOIN,
+    description: "Provisional membership tiers and supporter registration",
   },
   {
     label: "News",
     href: ROUTES.NEWS,
-    description: "Official UnitedFC match logs, squad updates, and club announcements",
+    description: "Official United Thamizhagam FC dispatches, trial updates, and club notes",
   },
   {
-    label: "Contact Us",
+    label: "Contact",
     href: ROUTES.CONTACT,
-    description: "Get in touch with UnitedFC",
+    description: "Role-based club desks for Sponsorship, Membership, Players, and Volunteers",
   },
 ];
 
@@ -44,36 +64,29 @@ export const footerColumns = [
     ],
   },
   {
-    heading: "DIVUP",
+    heading: "Football & Structure",
     links: [
       { label: "DIVUP Explainer", href: ROUTES.DIVUP },
-      { label: "Statistics", href: ROUTES.DIVUP },
-      { label: "Past Games", href: ROUTES.DIVUP },
-      { label: "Next Game", href: ROUTES.DIVUP },
+      { label: "Match Stats", href: ROUTES.MATCHES },
+      { label: "Past & Next Game", href: ROUTES.MATCHES },
+      { label: "DIVUP Season Log", href: `${ROUTES.DIVUP}#records` },
     ],
   },
   {
-    heading: "Heritage",
+    heading: "Governance",
     links: [
-      { label: "Our Roots", href: ROUTES.STORY },
-      { label: "Club Timeline", href: ROUTES.STORY },
-      { label: "Leadership", href: ROUTES.FOUNDING_TEAM },
-    ],
-  },
-  {
-    heading: "Community",
-    links: [
-      { label: "First Team", href: ROUTES.SQUAD },
-      { label: "Latest News", href: ROUTES.HOME },
-      { label: "Club Identity", href: ROUTES.HOME },
-      { label: "Volunteers", href: `${ROUTES.CONTACT}#volunteers` },
+      { label: "100% Fan-Owned", href: ROUTES.FAN_OWNED },
+      { label: "Transparency Report", href: `${ROUTES.FAN_OWNED}#transparency-report` },
+      { label: "Community Voting", href: ROUTES.COMMUNITY },
+      { label: "Join the Club", href: ROUTES.JOIN },
     ],
   },
   {
     heading: "Connect",
     links: [
       { label: "Contact Us", href: ROUTES.CONTACT },
-      { label: "Club Inquiries", href: ROUTES.CONTACT },
+      { label: "Volunteers", href: `${ROUTES.CONTACT}#volunteers` },
+      { label: "News", href: ROUTES.NEWS },
     ],
   },
 ];

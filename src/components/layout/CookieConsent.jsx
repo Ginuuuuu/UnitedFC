@@ -117,7 +117,7 @@ export function CookieConsent() {
       </p>
 
       {expanded ? (
-        <div className="mt-4 divide-y divide-divider border-t border-divider pt-1">
+        <div className="mt-4 space-y-2 pt-2">
           {COOKIE_BANNER_DATA.categories.map((category) => {
             const active = category.locked ? true : Boolean(preferences[category.id]);
 
@@ -175,7 +175,7 @@ export function CookieConsent() {
         </div>
       ) : null}
 
-      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-divider pt-4">
+      <div className="mt-4 flex flex-wrap items-center gap-2 pt-2">
         <button
           type="button"
           onClick={() =>

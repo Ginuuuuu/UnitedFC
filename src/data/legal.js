@@ -7,7 +7,7 @@ export const COOKIE_BANNER_DATA = {
   eyebrow: "COOKIE PREFERENCES",
   title: "Control Your Matchday Telemetry.",
   description:
-    "UnitedFC uses essential cookies to keep club pages reliable and optional analytics to measure match-log and fixture engagement.",
+    "United Thamizhagam FC uses essential cookies to keep club pages reliable and optional analytics to measure match-log and fixture engagement.",
   acceptLabel: "Accept",
   rejectLabel: "Reject",
   moreLabel: "More",
@@ -47,7 +47,7 @@ export const COOKIES_PAGE_DATA = {
   hero: {
     word: "cookies",
     description:
-      "How UnitedFC handles browser storage, session integrity, and supporter privacy across every club touchpoint.",
+      "How United Thamizhagam FC handles browser storage, session integrity, and supporter privacy across every club touchpoint.",
     bullets: [
       "Zero ad-network retargeting trackers",
       "Transparent essential vs optional controls",
@@ -59,7 +59,7 @@ export const COOKIES_PAGE_DATA = {
       number: "01",
       title: "WHO IS RESPONSIBLE",
       paragraphs: [
-        "United Thamizhagam FC (operated by ENOMOTIA at Chennai Grassroots Complex, Tamil Nadu 600001) maintains the UnitedFC website strictly as a club and competition information platform.",
+        "United Thamizhagam FC (operated by ENOMOTIA at Chennai Grassroots Complex, Tamil Nadu 600001) maintains the United Thamizhagam FC website strictly as a club and competition information platform.",
         "Questions about browser storage, cookie choices, or club digital governance can be directed to hello@unitedfc.club.",
       ],
     },
@@ -76,7 +76,7 @@ export const COOKIES_PAGE_DATA = {
       title: "FUNCTIONAL CLUB PREFERENCES",
       paragraphs: [
         "When preference storage is permitted, the website remembers non-identifying interface selections such as positional unit filters in the First Team Directory and active competition pillars across the DIVUP pages.",
-        "These local entries contain zero names, emails, or personal identifiers and never track activity outside UnitedFC pages.",
+        "These local entries contain zero names, emails, or personal identifiers and never track activity outside United Thamizhagam FC pages.",
       ],
     },
     {
@@ -84,15 +84,15 @@ export const COOKIES_PAGE_DATA = {
       title: "MATCHDAY ANALYTICS TELEMETRY",
       paragraphs: [
         "If you accept optional analytics, aggregated traffic measurements record overall page load health, match-log readership trends, and navigation flow across fixtures and news dispatches.",
-        "UnitedFC never builds behavioral advertising profiles, never deploys third-party ad-network pixels, and never sells visitor metrics to data brokers.",
+        "United Thamizhagam FC never builds behavioral advertising profiles, never deploys third-party ad-network pixels, and never sells visitor metrics to data brokers.",
       ],
     },
     {
       number: "05",
       title: "EXTERNAL SOCIAL CHANNELS",
       paragraphs: [
-        "Links leading to UnitedFC social channels including X, LinkedIn, Instagram, and Facebook navigate directly to external services operated by independent providers.",
-        "Those external platforms set their own cookies only once you leave the UnitedFC domain and are governed entirely by their own privacy and cookie policies.",
+        "Links leading to United Thamizhagam FC social channels including X, LinkedIn, Instagram, and Facebook navigate directly to external services operated by independent providers.",
+        "Those external platforms set their own cookies only once you leave the United Thamizhagam FC domain and are governed entirely by their own privacy and cookie policies.",
       ],
     },
     {
@@ -129,7 +129,7 @@ export const PRIVACY_PAGE_DATA = {
   hero: {
     word: "privacy",
     description:
-      "Protecting player records, trial applicant details, volunteer information, and supporter communications across UnitedFC.",
+      "Protecting player records, trial applicant details, volunteer information, and supporter communications across United Thamizhagam FC.",
     bullets: [
       "Trial & volunteer data used strictly for ops",
       "U-18 guardian verification safeguard",
@@ -149,15 +149,15 @@ export const PRIVACY_PAGE_DATA = {
       number: "02",
       title: "WHAT THIS WEBSITE RECORDS",
       paragraphs: [
-        "Browsing public UnitedFC pages requires no account creation. When consented, only aggregated traffic patterns, viewport compatibility metrics, and basic navigation performance are evaluated to keep matchday pages fast.",
-        "UnitedFC does not collect financial card numbers on this site, does not sell supporter records, and does not share mailing lists with third-party advertisers.",
+        "Browsing public United Thamizhagam FC pages requires no account creation. When consented, only aggregated traffic patterns, viewport compatibility metrics, and basic navigation performance are evaluated to keep matchday pages fast.",
+        "United Thamizhagam FC does not collect financial card numbers on this site, does not sell supporter records, and does not share mailing lists with third-party advertisers.",
       ],
     },
     {
       number: "03",
       title: "OPEN TRIAL APPLICATIONS",
       paragraphs: [
-        "When you submit a trial inquiry through the Contact Us desk, UnitedFC collects your full name, email address, preferred playing role, and brief sporting background.",
+        "When you submit a trial inquiry through the Contact Us desk, United Thamizhagam FC collects your full name, email address, preferred playing role, and brief sporting background.",
         "These details are reviewed exclusively by technical scouting leads to schedule upcoming ten-match cycle assessment slots and communicate ground timings in Chennai.",
       ],
     },
@@ -173,7 +173,7 @@ export const PRIVACY_PAGE_DATA = {
       number: "05",
       title: "PLAYER PROFILES & DIVUP RECORDS",
       paragraphs: [
-        "Active first-team players registered under UnitedFC sporting governance appear publicly with their club name, squad number, tactical role, and verified DIVUP competition indicators.",
+        "Active first-team players registered under United Thamizhagam FC sporting governance appear publicly with their club name, squad number, tactical role, and verified DIVUP competition indicators.",
         "Private residential addresses, personal contact numbers, and medical clearance documents remain offline inside restricted club administration records and are never displayed publicly.",
       ],
     },
@@ -189,7 +189,7 @@ export const PRIVACY_PAGE_DATA = {
       number: "07",
       title: "YOUTH SAFEGUARDS & RETENTION",
       paragraphs: [
-        "Applicants under eighteen years of age participating in UnitedFC trials must provide verified parental or guardian emergency contact clearance prior to stepping onto the pitch.",
+        "Applicants under eighteen years of age participating in United Thamizhagam FC trials must provide verified parental or guardian emergency contact clearance prior to stepping onto the pitch.",
         "Trial submissions, friendly fixture requests, and volunteer notes are retained strictly for the active ten-match cycle or competitive season and purged once operational use concludes.",
       ],
     },
@@ -197,7 +197,7 @@ export const PRIVACY_PAGE_DATA = {
       number: "08",
       title: "YOUR RIGHTS & DELETION DESK",
       paragraphs: [
-        "You hold full rights to request a summary of any personal information held by UnitedFC, request factual corrections to squad or inquiry records, or request permanent erasure of your submissions.",
+        "You hold full rights to request a summary of any personal information held by United Thamizhagam FC, request factual corrections to squad or inquiry records, or request permanent erasure of your submissions.",
         "Send any access, update, or deletion request directly to hello@unitedfc.club for human review within fourteen business days.",
       ],
     },
@@ -214,12 +214,12 @@ export const TERMS_PAGE_DATA = {
     cursiveEyebrow: "/ Club Governance",
     titleLines: ["One rulebook", "from pitch to", "digital."],
     subtitle:
-      "Clear expectations governing open merit trials, Chennai Grassroots Complex ground conduct, volunteer crews, and official UnitedFC assets.",
+      "Clear expectations governing open merit trials, Chennai Grassroots Complex ground conduct, volunteer crews, and official United Thamizhagam FC assets.",
   },
   hero: {
     word: "terms",
     description:
-      "Rules of engagement covering website usage, open squad trial eligibility, matchday ground conduct, and UnitedFC brand assets.",
+      "Rules of engagement covering website usage, open squad trial eligibility, matchday ground conduct, and United Thamizhagam FC brand assets.",
     bullets: [
       "Merit-only open trial & DIVUP standards",
       "Chennai Grassroots Complex code of conduct",
@@ -231,7 +231,7 @@ export const TERMS_PAGE_DATA = {
       number: "01",
       title: "ACCEPTANCE OF CLUB TERMS",
       paragraphs: [
-        "By accessing the UnitedFC website, submitting trial or volunteer forms, arranging exhibition matches, or attending home fixtures hosted by United Thamizhagam FC (ENOMOTIA), you agree to comply with these Terms of Service.",
+        "By accessing the United Thamizhagam FC website, submitting trial or volunteer forms, arranging exhibition matches, or attending home fixtures hosted by United Thamizhagam FC (ENOMOTIA), you agree to comply with these Terms of Service.",
         "If you disagree with any part of these standards, please refrain from submitting operational registrations or utilizing proprietary club materials.",
       ],
     },
@@ -240,7 +240,7 @@ export const TERMS_PAGE_DATA = {
       title: "OPEN TRIAL ELIGIBILITY & SELECTION",
       paragraphs: [
         "Submitting an open trial registration enters your profile for assessment scheduling across upcoming ten-match DIVUP cycles and never guarantees selection into the final 22-player first-team roster.",
-        "UnitedFC operates strictly on merit-only sporting criteria with zero paid trial entry fees or roster buy-ins.",
+        "United Thamizhagam FC operates strictly on merit-only sporting criteria with zero paid trial entry fees or roster buy-ins.",
       ],
     },
     {
@@ -279,7 +279,7 @@ export const TERMS_PAGE_DATA = {
       number: "07",
       title: "INTELLECTUAL PROPERTY & CREST",
       paragraphs: [
-        "All United Thamizhagam FC emblems, the UnitedFC and ENOMOTIA wordmarks, Project 2047 heritage materials, photography, and editorial copy belong exclusively to the club.",
+        "All United Thamizhagam FC emblems, wordmarks, Project 2047 heritage materials, photography, and editorial copy, alongside the ENOMOTIA wordmark, belong exclusively to their respective owners.",
         "Non-commercial supporter sharing with proper attribution is welcomed, whereas unauthorized merchandise printing, counterfeit ticketing, or false partnership claims are strictly prohibited.",
       ],
     },
@@ -287,7 +287,7 @@ export const TERMS_PAGE_DATA = {
       number: "08",
       title: "GOVERNING LAW & FORMAL NOTICES",
       paragraphs: [
-        "UnitedFC publishes match logs and squad statistics in good faith following post-match verification, without warranty regarding real-time third-party delays.",
+        "United Thamizhagam FC publishes match logs and squad statistics in good faith following post-match verification, without warranty regarding real-time third-party delays.",
         "These terms are governed by the laws of India with jurisdiction in Chennai, Tamil Nadu, and formal notices may be sent to hello@unitedfc.club.",
       ],
     },

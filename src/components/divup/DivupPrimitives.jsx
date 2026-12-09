@@ -18,7 +18,7 @@ export function DivupSectionHeader({ eyebrow, title, subtitle }) {
 
 export function DivupLedgerNote({ label, text, inverted = false }) {
   return (
-    <div className={`border-t pt-6 ${inverted ? "border-on-primary/25" : "border-divider"}`}>
+    <div className="pt-4">
       <p
         className={`font-body text-xs font-bold uppercase tracking-[0.2em] ${
           inverted ? "text-accent" : "text-primary"

@@ -4,7 +4,7 @@ import { COOKIES_PAGE_DATA } from "@/data/legal";
 export const metadata = {
   title: "Cookies Policy",
   description:
-    "How United Thamizhagam FC (UnitedFC) uses essential cookies, functional preferences, and matchday analytics.",
+    "How United Thamizhagam FC uses essential cookies, functional preferences, and matchday analytics.",
 };
 
 export default function CookiesPage() {

@@ -14,7 +14,7 @@ const APERTURE_NEWS_SLIDES = ABOUT_SLIDES.map((slide) => ({
 export function NewsApertureSection() {
   return (
     <section
-      aria-label="Latest UnitedFC news showcase"
+      aria-label="Latest United Thamizhagam FC news showcase"
       className="relative z-20 w-full bg-secondary"
     >
       <ApertureCarousel
@@ -25,7 +25,7 @@ export function NewsApertureSection() {
         ink="#fbf7f6"
         actionHref={ROUTES.NEWS}
         actionLabel="Explore Club News →"
-        ariaLabel="UnitedFC club news carousel"
+        ariaLabel="United Thamizhagam FC club news carousel"
       />
     </section>
   );

@@ -14,17 +14,17 @@ export const HERO_DATA = {
 export const ABOUT_SLIDES = [
   {
     eyebrow: "Club News • Dec 2026",
-    title: "UnitedFC Prepares for Inaugural DIVUP5 Season",
+    title: "United Thamizhagam FC Prepares for Inaugural DIVUP5 Season",
     description:
       "United Thamizhagam FC steps onto the pitch for a ten-match competitive campaign — building squad chemistry, tactical discipline, and matchday culture from day one.",
     ctaLabel: "Follow the Campaign",
     ctaHref: ROUTES.DIVUP,
     src: "/images/news-pitch.jpg",
-    imageAlt: "UnitedFC match football on the pitch ahead of the DIVUP5 kickoff",
+    imageAlt: "United Thamizhagam FC match football on the pitch ahead of the DIVUP5 kickoff",
   },
   {
     eyebrow: "Club News • Academy Pathway",
-    title: "UnitedFC Launches Chennai Youth Conditioning Block",
+    title: "United Thamizhagam FC Launches Chennai Youth Conditioning Block",
     description:
       "Bi-weekly tactical development sessions open for U-18 and U-21 players focused on high-tempo pressing triggers, positional rotations, and match video review.",
     ctaLabel: "Explore News Updates",
@@ -59,15 +59,15 @@ export const CLUB_PRODUCTS = {
   items: [
     {
       id: "player-edition",
-      name: "UnitedFC Home Match Jersey",
+      name: "United Thamizhagam FC Home Match Jersey",
       title: "Home Match",
       subtitle: "Player Kit",
       eyebrow: "#1 Official Matchwear",
       label: "Home Match",
       image: "/images/merch/player-jersey.png",
-      imageAlt: "UnitedFC Official Home Match Jersey in deep maroon",
+      imageAlt: "United Thamizhagam FC Official Home Match Jersey in deep maroon",
       rating: 4.9,
-      chef: "UnitedFC Kit Lab",
+      chef: "United Thamizhagam FC Kit Lab",
       kitchen: "2026 First Team Collection",
       description:
         "Engineered in deep club maroon with breathable aero-mesh paneling and a heat-pressed Thamizhagam crest.",
@@ -77,13 +77,13 @@ export const CLUB_PRODUCTS = {
     },
     {
       id: "fan-edition",
-      name: "UnitedFC Fan Edition Jersey",
+      name: "United Thamizhagam FC Fan Edition Jersey",
       title: "Fan Edition",
       subtitle: "Terrace Kit",
       eyebrow: "#2 Supporter Favorite",
       label: "Fan Edition",
       image: "/images/merch/fan-jersey.png",
-      imageAlt: "UnitedFC Fan Edition Supporter Jersey in champagne sand",
+      imageAlt: "United Thamizhagam FC Fan Edition Supporter Jersey in champagne sand",
       rating: 4.8,
       chef: "Chennai Terrace Studio",
       kitchen: "2026 Supporter Line",
@@ -95,15 +95,15 @@ export const CLUB_PRODUCTS = {
     },
     {
       id: "away-charcoal",
-      name: "UnitedFC Away Charcoal Kit",
+      name: "United Thamizhagam FC Away Charcoal Kit",
       title: "Away Night",
       subtitle: "Charcoal Kit",
       eyebrow: "#3 Road Fixtures",
       label: "Away Charcoal",
       image: "/images/merch/away-jersey.png",
-      imageAlt: "UnitedFC Away Charcoal Kit in obsidian black",
+      imageAlt: "United Thamizhagam FC Away Charcoal Kit in obsidian black",
       rating: 4.9,
-      chef: "UnitedFC Kit Lab",
+      chef: "United Thamizhagam FC Kit Lab",
       kitchen: "2026 Away Collection",
       description:
         "Stealth charcoal road shirt built for floodlit away grounds, featuring subtle tonal ribbing and crisp trim.",
@@ -113,13 +113,13 @@ export const CLUB_PRODUCTS = {
     },
     {
       id: "third-ivory",
-      name: "UnitedFC Third Ivory Kit",
+      name: "United Thamizhagam FC Third Ivory Kit",
       title: "Heritage",
       subtitle: "Ivory Kit",
       eyebrow: "#4 Heritage Drop",
       label: "Third Ivory",
       image: "/images/merch/third-jersey.png",
-      imageAlt: "UnitedFC Third Ivory Kit in warm parchment ivory",
+      imageAlt: "United Thamizhagam FC Third Ivory Kit in warm parchment ivory",
       rating: 4.7,
       chef: "Chennai Heritage Archive",
       kitchen: "2026 Limited Drop",
@@ -131,15 +131,15 @@ export const CLUB_PRODUCTS = {
     },
     {
       id: "gk-emerald",
-      name: "UnitedFC Goalkeeper Emerald Kit",
+      name: "United Thamizhagam FC Goalkeeper Emerald Kit",
       title: "Shot Stopper",
       subtitle: "Keeper Kit",
       eyebrow: "#5 Last Line",
       label: "Keeper Kit",
       image: "/images/merch/gk-jersey.png",
-      imageAlt: "UnitedFC Goalkeeper Emerald Kit in deep forest teal",
+      imageAlt: "United Thamizhagam FC Goalkeeper Emerald Kit in deep forest teal",
       rating: 4.8,
-      chef: "UnitedFC Kit Lab",
+      chef: "United Thamizhagam FC Kit Lab",
       kitchen: "2026 Goalkeeper Line",
       description:
         "High-contrast forest emerald keeper shirt with articulated shoulder gussets for unrestricted diving reach.",
@@ -149,13 +149,13 @@ export const CLUB_PRODUCTS = {
     },
     {
       id: "training-anthem",
-      name: "UnitedFC Training Anthem Jersey",
+      name: "United Thamizhagam FC Training Anthem Jersey",
       title: "Pre-Match",
       subtitle: "Anthem Top",
       eyebrow: "#6 Touchline Wear",
       label: "Anthem Top",
       image: "/images/merch/training-jersey.png",
-      imageAlt: "UnitedFC Training Anthem Jersey in crimson maroon",
+      imageAlt: "United Thamizhagam FC Training Anthem Jersey in crimson maroon",
       rating: 4.8,
       chef: "Chennai Performance Lab",
       kitchen: "2026 Training Range",
@@ -231,7 +231,7 @@ export const QUOTE_DATA = {
   eyebrow: "Touchline Truth",
   quote:
     "Every established club treats an upcoming team like a warm-up fixture — right up until minute eighty, when they are time-wasting at the corner flag.",
-  attribution: "UnitedFC • Still Taking Notes",
+  attribution: "United Thamizhagam FC • Still Taking Notes",
 };
 
 export const JOURNEY_DATA = {
@@ -248,11 +248,11 @@ export const CLUB_VOICES = [
   {
     name: "Mithun",
     role: "Club Captain & Defense",
-    mark: "unitedfc",
+    mark: "united thamizhagam fc",
     image: "/images/voices/cutout-1.png",
     segments: [
       { text: "The real ", highlight: true },
-      { text: "strength of UnitedFC ", highlight: false },
+      { text: "strength of United Thamizhagam FC ", highlight: false },
       { text: "is the dressing room. It's like ", highlight: true },
       { text: "having 22 ", highlight: false },
       { text: "brothers on ", highlight: true },
@@ -304,71 +304,67 @@ export const CLUB_VOICES = [
 ];
 
 export const CLUB_ECOSYSTEM_DATA = {
-  zoomBannerWord: "UNITED FC",
+  zoomBannerWord: "UNITED THAMIZHAGAM FC",
   crestSrc: "/images/united-crest.png",
   crestAlt: "United Thamizhagam FC Official Crest",
   signature: "United Forever",
   partnerNode: {
     eyebrow: "OFFICIAL PARTNER",
     name: "ENOMOTIA",
-    description:
-      "Title strategic partner powering club governance, squad analytics & Project 2047.",
   },
-  divupNode: {
-    eyebrow: "04 / COMPETITIVE PATHWAY",
-    title: "DIVUP 10-Match Block",
+  nilgiriTahr: {
+    eyebrow: "01 / THE NILGIRI TAHR",
+    title: "The Spirit of Our Land",
     description:
-      "Five merit divisions pushing ten high-tempo fixtures toward official league play.",
-    image: "/images/news-chapter.jpg",
-    imageAlt: "Championship silverware and official football on matchday turf",
+      "Our state animal. A sure-footed climber that reminds us to keep moving forward, one step at a time.",
+    image: "/images/crest-story/nilgiri-tahr.png",
+    imageAlt: "Nilgiri Tahr standing atop mountain ridges in warm gold light",
   },
-  attackStrategy: {
-    eyebrow: "01 / ATTACK STRATEGY",
-    title: "Vertical Wing Overloads",
+  tamilNaduHome: {
+    eyebrow: "02 / OUR HOME",
+    title: "Rooted in Tamil Nadu",
+    description: "Different places. Different stories. One land that brings us together.",
+    image: "/images/crest-story/tamil-nadu.png",
+    imageAlt: "Luminous golden outline map of Tamil Nadu above dark crimson hills",
+  },
+  sikkuKolam: {
+    eyebrow: "03 / THE SIKKU KOLAM",
+    title: "Connected by Culture",
     description:
-      "Half-space third-man sprints, fast 3-pass switches, and front-three high pressing.",
-    image: "/images/news-academy.jpg",
-    imageAlt: "Match football and player boots on turf",
+      "One continuous line woven around many points — just like our club, where different people unite to create something greater.",
+    image: "/images/crest-story/sikku-kolam.png",
+    imageAlt: "Continuous golden Sikku Kolam knot pattern around glowing dots",
   },
-  tempoPressing: {
-    eyebrow: "02 / MATCHDAY TEMPO",
-    title: "5-Second Recovery Press",
+  vintageFootball: {
+    eyebrow: "04 / THE VINTAGE FOOTBALL",
+    title: "Honouring Our Football History",
     description:
-      "Immediate counter-pressing traps upon turnover, locking opposition inside wide lanes.",
-    image: "/images/news-pitch.jpg",
-    imageAlt: "Match football poised cleanly on natural green pitch",
+      "Inspired by the 1950s footballs of India's 1956 Olympic semifinal era — honouring our past and the future we build.",
+    image: "/images/crest-story/vintage-football.png",
+    imageAlt: "1950s vintage stitched brown leather football with central laces",
   },
-  defenseStrategy: {
-    eyebrow: "03 / DEFENSE STRATEGY",
-    title: "Compact Block & Trap",
+  sengandhalFlower: {
+    eyebrow: "05 / THE SENGANDHAL",
+    title: "A Flower of Our Land",
     description:
-      "30m vertical compactness, touchline pressing traps, and decisive near-post structure.",
-    image: "/images/about-team.jpg",
-    imageAlt: "UnitedFC squad grouped together before kickoff",
+      "Our state flower. Its distinctive flame-shaped petals bring Tamil Nadu's natural heritage directly into our club identity.",
+    image: "/images/crest-story/sengandhal.png",
+    imageAlt: "Sengandhal flame lily flower with crimson-and-gold petals",
   },
-  bestPlayer: {
-    eyebrow: "05 / BEST PLAYER OF THE WEEK",
-    name: "Karthik",
-    meta: "Forward • #09 • 9.2 MVP",
-    stats: "2 Goals • 1 Assist • 11.4 km",
-    description: "Two clinical finishes inside the six-yard box sealed three points.",
-    image: "/images/squad/player-1.jpg",
-    imageAlt: "Karthik — Best Player of the Week",
-  },
-  keeperCommand: {
-    eyebrow: "06 / GOALKEEPING & SET PIECES",
-    title: "Box Command & Sweeping",
+  paddyStalks: {
+    eyebrow: "06 / THE PADDY STALKS",
+    title: "A Land That Feeds Us",
     description:
-      "Sweeper-keeper distribution splitting midfields alongside rehearsed attacking corners.",
-    image: "/images/squad/player-4.jpg",
-    imageAlt: "UnitedFC goalkeeper distributing play cleanly",
+      "Paddy fields have long defined life in Tamil Nadu. The stalks in our crest pay tribute to our farmers and the land they cultivate.",
+    image: "/images/crest-story/paddy-stalks.png",
+    imageAlt: "Twin arching golden paddy rice stalks in warm harvest light",
   },
-  fanClub: {
-    eyebrow: "07 / FAN CLUB",
-    title: "Chennai Twelfth Man",
+  warriorShield: {
+    eyebrow: "07 / THE SHIELD",
+    title: "Standing Together",
     description:
-      "Matchday brass drums, hand-painted tifos, away convoys, and open community pitch nights.",
-    image: "/images/journey-stadium.jpg",
-    imageAlt: "Supporters filling the stadium stands on match night",
+      "Inspired by the shields once carried by warriors — reminding us that a club is stronger when its people stand together.",
+    image: "/images/crest-story/warrior-shield.png",
+    imageAlt: "Golden-rimmed heraldic warrior shield above a crimson heritage banner",
   },
 };

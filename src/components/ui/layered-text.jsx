@@ -4,8 +4,8 @@ import { gsap } from "gsap";
 import { useEffect, useRef, useState } from "react";
 
 const DEFAULT_LINES = [
-  { top: "\u00A0", bottom: "UNITEDFC" },
-  { top: "UNITEDFC", bottom: "PASSION" },
+  { top: "\u00A0", bottom: "THAMIZHAGAM" },
+  { top: "THAMIZHAGAM", bottom: "PASSION" },
   { top: "PASSION", bottom: "TACTICS" },
   { top: "TACTICS", bottom: "DIVUP5" },
   { top: "DIVUP5", bottom: "CHENNAI" },

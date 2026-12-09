@@ -1,11 +1,13 @@
+import { DIVUP_DERIVED_RECORDS } from "@/data/matches";
+
 export const DIVUP_HERO = {
   clubLabel: "UNITED THAMIZHAGAM FC",
   programLabel: "PROJECT 2047",
   title: "DIVUP",
   tagline: "PLAY. EARN. RISE.",
-  subtitle: "OFFICIAL COMPETITION FRAMEWORK & REGULATIONS",
-  pillars: ["FIVE DIVISIONS.", "TEN MATCHES PER SEASON.", "ONE PATH TOWARD OFFICIAL COMPETITION."],
-  footerMeta: "CLUB FRAMEWORK • NOVEMBER 2026",
+  subtitle: "PROVISIONAL COMPETITION FRAMEWORK (DRAFT SPEC)",
+  pillars: ["FIVE DIVISIONS.", "TEN MATCHES PER SEASON.", "PROVISIONAL FRAMEWORK PENDING REVIEW."],
+  footerMeta: "PROVISIONAL SPEC • SUBJECT TO FULLER DOCUMENTATION",
 };
 
 export const DIVUP_SECTION_NAV = [
@@ -47,8 +49,8 @@ export const DIVUP_CONCEPT = {
     },
   ],
   callout: {
-    label: "OUR CORE PRINCIPLE",
-    text: "Earn progress on the pitch. Complete every season. Preserve accurate results.",
+    label: "PROVISIONAL DRAFT SPECIFICATION",
+    text: "This framework summarizes the club's working verbal model — treat exact thresholds and rules as provisional until fuller club documentation is reviewed.",
   },
 };
 
@@ -240,30 +242,12 @@ export const DIVUP_SEASON_RECORDS = {
   title: "A record supporters can trust.",
   subtitle:
     "A simple, consistent match log makes the entire competition understandable and verifiable.",
-  scorecardStats: [
-    { label: "Current Division", value: "DIVUP5" },
-    { label: "Season", value: "01" },
-    { label: "Matches Played", value: "0 / 10" },
-    { label: "Record (W-D-L)", value: "0 - 0 - 0" },
-    { label: "Goals (GF / GA)", value: "0 / 0" },
-    { label: "Points / Target", value: "0 / 18" },
-  ],
+  scorecardStats: DIVUP_DERIVED_RECORDS.scorecardStats,
   tableHeaders: ["MD", "OPPONENT", "RESULT", "POINTS"],
-  fixtures: [
-    { md: "01", opponent: "To be confirmed", result: "—", points: "—" },
-    { md: "02", opponent: "To be confirmed", result: "—", points: "—" },
-    { md: "03", opponent: "To be confirmed", result: "—", points: "—" },
-    { md: "04", opponent: "To be confirmed", result: "—", points: "—" },
-    { md: "05", opponent: "To be confirmed", result: "—", points: "—" },
-    { md: "06", opponent: "To be confirmed", result: "—", points: "—" },
-    { md: "07", opponent: "To be confirmed", result: "—", points: "—" },
-    { md: "08", opponent: "To be confirmed", result: "—", points: "—" },
-    { md: "09", opponent: "To be confirmed", result: "—", points: "—" },
-    { md: "10", opponent: "To be confirmed", result: "—", points: "—" },
-  ],
+  fixtures: DIVUP_DERIVED_RECORDS.fixtures,
   callout: {
-    label: "RECOMMENDED PUBLIC SCORECARD",
-    text: "Display division, season number, matches played, wins, draws, losses, goals for, goals against, points earned and the relevant progression target. Maintain an internal fixture log for verification.",
+    label: "SHARED MATCHES DATA MODEL",
+    text: "Standings, goals, and match rows read directly from the club's shared Matches ledger — genuinely 0 / 10 right now as trials have only just closed.",
   },
 };
 
@@ -303,23 +287,24 @@ export const DIVUP_ROAD_TO_CFA = {
 
 export const DIVUP_ONE_PAGE_SUMMARY = {
   id: "status",
-  eyebrow: "09 / OFFICIAL STATUS",
-  title: "The framework in one page.",
-  subtitle: "A concise reference for supporters, players, coaches, volunteers and partners.",
+  eyebrow: "09 / PROVISIONAL STATUS",
+  title: "Working framework in one page.",
+  subtitle:
+    "Provisional draft reference pending review of the club's fuller competition documentation.",
   rows: [
-    { label: "COMPETITION NAME", value: "DIVUP" },
+    { label: "COMPETITION NAME", value: "DIVUP (Provisional Working Spec)" },
     { label: "CLUB", value: "United Thamizhagam FC" },
     { label: "FORMAT", value: "Five internal divisions: DIVUP5 to DIVUP1" },
     { label: "SEASON", value: "Exactly 10 qualifying friendly matches" },
     { label: "POINTS", value: "3 win / 1 draw / 0 loss" },
-    { label: "PROMOTION TARGETS", value: "18 / 20 / 22 / 24 / 26 points" },
+    { label: "PROMOTION TARGETS", value: "18 / 20 / 22 / 24 / 26 points (subject to review)" },
     { label: "FIXTURE CADENCE", value: "Approximately every 2–3 weeks" },
     { label: "EARLY COMPLETION", value: "Not permitted; all ten matches are mandatory" },
     { label: "OPPONENT POLLS", value: "Optional, only from multiple suitable shortlisted options" },
-    { label: "NEXT MILESTONE", value: "Target CFA Fourth Division after DIVUP1 completion" },
+    { label: "DATA SOURCE", value: "Powered by the shared club Matches data model" },
   ],
   callout: {
-    label: "OFFICIAL CLUB FRAMEWORK",
-    text: "DIVUP is an unofficial internal challenge. CFA entry remains subject to separate association requirements.",
+    label: "PROVISIONAL WORKING MODEL",
+    text: "DIVUP is an internal club challenge and this page is a provisional summary until full competition rules are finalized.",
   },
 };

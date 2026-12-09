@@ -4,7 +4,7 @@ import { TERMS_PAGE_DATA } from "@/data/legal";
 export const metadata = {
   title: "Terms of Service",
   description:
-    "Terms covering UnitedFC website usage, open squad trials, Chennai ground conduct, and club intellectual property.",
+    "Terms covering United Thamizhagam FC website usage, open squad trials, Chennai ground conduct, and club intellectual property.",
 };
 
 export default function TermsPage() {

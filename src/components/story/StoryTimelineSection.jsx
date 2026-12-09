@@ -26,7 +26,7 @@ export function StoryTimelineSection() {
     >
       <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
         {/* Clean Editorial Header + Year Chapter Selector */}
-        <RevealBlock className="grid grid-cols-1 items-end gap-8 border-b border-divider pb-10 lg:grid-cols-12">
+        <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
               {JOURNEY_TIMELINE_HEADER.eyebrow}
@@ -81,7 +81,7 @@ export function StoryTimelineSection() {
         </RevealBlock>
 
         {/* Non-Overlapping Alternating 12-Column Editorial Chapters */}
-        <div className="divide-y divide-divider border-b border-divider">
+        <div className="space-y-6">
           {visibleChapters.map((chapter, index) => {
             const photo = chapter.photos?.[0];
             const paragraphs = getEventParagraphs(chapter.events);

@@ -4,7 +4,8 @@ import { StoryRoadmapSection } from "@/components/story/StoryRoadmapSection";
 
 export const metadata = {
   title: "Story & Journey",
-  description: "How and where UnitedFC came from — our story and stepped club roadmap.",
+  description:
+    "How United Thamizhagam FC started in response to 'no football culture' — our mission, Day-count log, crest reveal, and 150/150 trials milestone.",
 };
 
 export default function StoryPage() {
@@ -14,11 +15,11 @@ export default function StoryPage() {
         firstSection={
           <EditorialPageHero
             word="journey"
-            description="Every ground, matchday chapter, and turning point shaping UnitedFC from day one."
+            description="Born in response to 'no football culture' — our mission, Day-count log, crest reveal, and 150/150 closed trials."
             bullets={[
-              "Roots from clay pitches in 2001",
-              "Interactive stepped club archive",
-              "Twenty-five years toward official league play",
+              "From Day 01 spark to full club mission",
+              "Crest reveal & Tamil Nadu roots",
+              "150/150 trials closed ahead of Matchday 01",
             ]}
           />
         }

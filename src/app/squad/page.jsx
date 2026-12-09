@@ -9,7 +9,8 @@ import { SQUAD_DATA } from "@/data/clubPages";
 
 export const metadata = {
   title: "Squad",
-  description: "UnitedFC First Team squad roster, tactical structure, and open trials pathway.",
+  description:
+    "United Thamizhagam FC First Team squad roster, tactical structure, and open trials pathway.",
 };
 
 export default function SquadPage() {
@@ -45,7 +46,7 @@ export default function SquadPage() {
               {system.description}
             </p>
 
-            <div className="mt-14 grid grid-cols-2 gap-8 border-t border-divider pt-10 md:grid-cols-4">
+            <div className="mt-14 grid grid-cols-2 gap-8 md:grid-cols-4">
               {system.specs.map((spec) => (
                 <div key={spec.label}>
                   <p className="font-sports text-4xl tracking-wide text-primary sm:text-5xl">
@@ -120,14 +121,14 @@ export default function SquadPage() {
               </div>
             </div>
 
-            <div className="divide-y divide-on-primary/20 border-y border-on-primary/20 lg:col-span-5 lg:col-start-8">
+            <div className="space-y-6 lg:col-span-5 lg:col-start-8">
               {[
                 { label: "Selection Window", value: "Pre-DIVUP 10-Match Block" },
                 { label: "Match Assessment", value: "11v11 Live Tactical Trial" },
                 { label: "Priority Slots", value: "GK • CB • Holding 6 • #9" },
                 { label: "Home Complex", value: "Chennai Grassroots Ground" },
               ].map((item) => (
-                <div key={item.label} className="flex items-baseline justify-between gap-6 py-5">
+                <div key={item.label} className="flex items-baseline justify-between gap-6 py-2">
                   <span className="shrink-0 font-body text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
                     {item.label}
                   </span>

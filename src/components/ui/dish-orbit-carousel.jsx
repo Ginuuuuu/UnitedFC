@@ -524,7 +524,7 @@ export function DishOrbitCarousel({
         style={{ height }}
         role="region"
         aria-roledescription="carousel"
-        aria-label="UnitedFC Official Club Merch"
+        aria-label="United Thamizhagam FC Official Club Merch"
         tabIndex={0}
         onKeyDown={onKeyDown}
       >
@@ -685,7 +685,7 @@ export function DishOrbitCarousel({
                     </span>
                   </div>
                   <p className="dsh-chef">{d.chef}</p>
-                  <p className="dsh-kit">{d.kitchen ?? "UnitedFC Studio"}</p>
+                  <p className="dsh-kit">{d.kitchen ?? "United Thamizhagam FC Studio"}</p>
                   {tab === "overview" || !d.ingredients?.length ? (
                     <p className="dsh-desc">{d.description}</p>
                   ) : (

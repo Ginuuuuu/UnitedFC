@@ -6,16 +6,46 @@ import { useEffect, useRef, useState } from "react";
 import { CONTACT_DATA } from "@/data/clubPages";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-export function ContactForm() {
+export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
   const prefersReducedMotion = useReducedMotion();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [track, setTrack] = useState(CONTACT_DATA.tracks[0]);
+  const [track, setTrack] = useState(defaultTrack);
+  const [selectedMembership, setSelectedMembership] = useState(null);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const nameInputRef = useRef(null);
+
+  useEffect(() => {
+    const handleMembershipSelect = (event) => {
+      const detail = event.detail;
+      if (!detail?.name) {
+        return;
+      }
+
+      setSubmitted(false);
+      setTrack("Membership");
+      setSelectedMembership({
+        name: detail.name,
+        priceLabel: detail.priceLabel,
+      });
+      setMessage((prev) =>
+        prev.trim()
+          ? prev
+          : `I would like to register provisional interest for the ${detail.name} tier (${detail.priceLabel}).`,
+      );
+
+      window.setTimeout(() => {
+        nameInputRef.current?.focus({ preventScroll: true });
+      }, 350);
+    };
+
+    window.addEventListener("unitedfc:select-membership", handleMembershipSelect);
+    return () => window.removeEventListener("unitedfc:select-membership", handleMembershipSelect);
+  }, []);
 
   useEffect(() => {
     if (!dropdownOpen) {
@@ -73,7 +103,7 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="border-t border-primary pt-8">
+      <div className="pt-4">
         <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary">
           <Check size={18} aria-hidden="true" />
         </div>
@@ -84,8 +114,11 @@ export function ContactForm() {
           Received, {name.trim()}. Respect.
         </h3>
         <p className="mt-3 max-w-xl font-body text-sm leading-relaxed text-text sm:text-base">
-          Your <span className="text-heading">{track}</span> note has been queued for our Chennai
-          front-office desk ({email.trim()}). Expect a direct reply within 24 business hours.
+          Your <span className="text-heading">{track}</span>
+          {selectedMembership && track === "Membership" ? (
+            <span className="text-primary"> ({selectedMembership.name})</span>
+          ) : null}{" "}
+          note has been queued for our role-based {track.toLowerCase()} desk ({email.trim()}).
         </p>
         <button
           type="button"
@@ -102,7 +135,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="border-t border-divider pt-7">
+    <form onSubmit={handleSubmit} noValidate className="pt-2">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-6">
         <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-heading">
           Direct Dispatch Form
@@ -128,8 +161,8 @@ export function ContactForm() {
             aria-haspopup="listbox"
             aria-expanded={dropdownOpen}
             onClick={() => setDropdownOpen((prev) => !prev)}
-            className={`mt-1.5 flex w-full cursor-pointer items-center justify-between border-b py-3 text-left font-body text-sm text-heading transition-colors focus:outline-none ${
-              dropdownOpen ? "border-primary" : "border-divider hover:border-text/60"
+            className={`mt-2 flex w-full cursor-pointer items-center justify-between rounded-md px-3.5 py-3 text-left font-body text-sm text-heading transition-colors focus:outline-none ${
+              dropdownOpen ? "bg-background" : "bg-background/65 hover:bg-background"
             }`}
           >
             <span id="contact-track-value">{track}</span>
@@ -151,7 +184,7 @@ export function ContactForm() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute left-0 right-0 top-full z-30 mt-1 divide-y divide-divider bg-background py-1 shadow-[0_20px_50px_rgba(34,30,30,0.16)]"
+                className="absolute left-0 right-0 top-full z-30 mt-1.5 rounded-md bg-background py-1 shadow-[0_20px_50px_rgba(34,30,30,0.16)]"
               >
                 {CONTACT_DATA.tracks.map((option) => {
                   const selected = option === track;
@@ -191,12 +224,13 @@ export function ContactForm() {
               Your Name
             </label>
             <input
+              ref={nameInputRef}
               id="contact-name"
               type="text"
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder="Full Name"
-              className="mt-1.5 w-full border-b border-divider bg-transparent px-0 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:border-primary focus:outline-none"
+              className="mt-2 w-full rounded-md bg-background/65 px-3.5 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-background focus:outline-none"
             />
           </div>
 
@@ -213,10 +247,30 @@ export function ContactForm() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="you@domain.com"
-              className="mt-1.5 w-full border-b border-divider bg-transparent px-0 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:border-primary focus:outline-none"
+              className="mt-2 w-full rounded-md bg-background/65 px-3.5 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-background focus:outline-none"
             />
           </div>
         </div>
+
+        {selectedMembership && track === "Membership" ? (
+          <div className="flex items-center justify-between gap-4 rounded-md bg-background/70 px-4 py-3">
+            <div>
+              <p className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                Selected Membership Tier
+              </p>
+              <p className="mt-0.5 font-body text-sm font-semibold text-heading">
+                {selectedMembership.name} &mdash; {selectedMembership.priceLabel}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSelectedMembership(null)}
+              className="cursor-pointer font-body text-xs font-semibold uppercase tracking-[0.14em] text-text transition-colors hover:text-primary focus:outline-none"
+            >
+              Clear
+            </button>
+          </div>
+        ) : null}
 
         <div>
           <label
@@ -231,7 +285,7 @@ export function ContactForm() {
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             placeholder="Tell us your position, volunteer track, fixture dates, or partnership brief..."
-            className="mt-1.5 w-full resize-none border-b border-divider bg-transparent px-0 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:border-primary focus:outline-none"
+            className="mt-2 w-full resize-none rounded-md bg-background/65 px-3.5 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-background focus:outline-none"
           />
         </div>
 
@@ -251,7 +305,7 @@ export function ContactForm() {
           </button>
 
           <p className="font-body text-xs text-text">
-            Routed directly to UnitedFC front-office operations.
+            Routed directly to United Thamizhagam FC front-office operations.
           </p>
         </div>
       </div>

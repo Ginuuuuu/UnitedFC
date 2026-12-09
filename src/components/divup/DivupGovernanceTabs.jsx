@@ -35,7 +35,7 @@ export function DivupGovernanceTabs() {
         <div
           role="tablist"
           aria-label="Competition governance categories"
-          className="mt-10 flex flex-col items-start divide-y divide-divider border-y border-divider"
+          className="mt-10 flex flex-col items-start space-y-2"
         >
           {GOVERNANCE_TRACKS.map((track) => {
             const isSelected = track.key === current.key;
@@ -46,8 +46,8 @@ export function DivupGovernanceTabs() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveKey(track.key)}
-                className={`flex w-full cursor-pointer items-center justify-between py-4 text-left font-heading text-sm font-bold uppercase tracking-[0.14em] transition-colors focus:outline-none ${
-                  isSelected ? "text-primary" : "text-text hover:text-heading"
+                className={`flex w-full cursor-pointer items-center justify-between px-3 py-3.5 text-left font-heading text-sm font-bold uppercase tracking-[0.14em] transition-colors focus:outline-none ${
+                  isSelected ? "bg-surface/60 text-primary" : "text-text hover:text-heading"
                 }`}
               >
                 <span>{track.tabLabel}</span>
@@ -59,9 +59,9 @@ export function DivupGovernanceTabs() {
       </div>
 
       <div role="tabpanel" className="lg:col-span-6 lg:col-start-7">
-        <div className="divide-y divide-divider">
+        <div className="space-y-8">
           {current.data.items.map((item) => (
-            <div key={item.number} className="py-6 first:pt-0">
+            <div key={item.number}>
               <div className="grid grid-cols-[3rem_1fr] items-baseline gap-4">
                 <span className="font-sports text-2xl tracking-wider text-primary">
                   {item.number}

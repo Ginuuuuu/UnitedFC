@@ -66,10 +66,7 @@ export default function NewsPage() {
                 </div>
               </RevealBlock>
 
-              <RevealBlock
-                delay={0.1}
-                className="mt-14 grid grid-cols-2 gap-8 border-t border-divider pt-10 md:grid-cols-4"
-              >
+              <RevealBlock delay={0.1} className="mt-14 grid grid-cols-2 gap-8 pt-4 md:grid-cols-4">
                 {featured.metrics.map((metric) => (
                   <div key={metric.label}>
                     <p className="font-sports text-4xl tracking-wide text-primary sm:text-5xl">

@@ -4,7 +4,7 @@ import { PRIVACY_PAGE_DATA } from "@/data/legal";
 export const metadata = {
   title: "Privacy Policy",
   description:
-    "Privacy and data governance standards for UnitedFC trialists, squad members, volunteers, and supporters.",
+    "Privacy and data governance standards for United Thamizhagam FC trialists, squad members, volunteers, and supporters.",
 };
 
 export default function PrivacyPage() {

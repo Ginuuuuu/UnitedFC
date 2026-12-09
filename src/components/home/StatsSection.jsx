@@ -21,12 +21,12 @@ export function StatsSection() {
         <ImagePlayer
           images={CLUB_REEL_IMAGES}
           interval={500}
-          alt="UnitedFC matchday field action moment"
+          alt="United Thamizhagam FC matchday field action moment"
           renderImage={(src) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={src}
-              alt="UnitedFC matchday field action moment"
+              alt="United Thamizhagam FC matchday field action moment"
               loading="eager"
               decoding="sync"
               className="h-full w-full object-cover"

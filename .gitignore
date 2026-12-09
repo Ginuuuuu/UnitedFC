@@ -43,3 +43,7 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Website design & project rules
+PROJECT_RULES.md
+DESIGN_AND_STACK.md

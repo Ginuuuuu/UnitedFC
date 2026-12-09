@@ -80,7 +80,7 @@ export function SquadShowcaseSection() {
 
   return (
     <section
-      aria-label="UnitedFC first team squad group"
+      aria-label="United Thamizhagam FC first team squad group"
       className="relative z-20 flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-background px-[var(--section-padding-x)] pt-6 pb-14"
     >
       {/* Top Middle Muted "squad" Heading Only */}

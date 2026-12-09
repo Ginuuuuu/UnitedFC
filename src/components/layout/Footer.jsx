@@ -13,16 +13,18 @@ const LEFT_LINKS = [
   { label: "Story & Journey", href: ROUTES.STORY },
   { label: "Founding Team", href: ROUTES.FOUNDING_TEAM },
   { label: "Squad", href: ROUTES.SQUAD },
+  { label: "Matches", href: ROUTES.MATCHES },
   { label: "DIVUP", href: ROUTES.DIVUP },
   { label: "News", href: ROUTES.NEWS },
   { label: "Contact Us", href: ROUTES.CONTACT },
 ];
 
 const RIGHT_LINKS = [
+  { label: "100% Fan-Owned", href: ROUTES.FAN_OWNED },
+  { label: "Transparency Report", href: `${ROUTES.FAN_OWNED}#transparency-report` },
+  { label: "Join the Club", href: ROUTES.JOIN },
+  { label: "Community Voting", href: ROUTES.COMMUNITY },
   { label: "Volunteers", href: `${ROUTES.CONTACT}#volunteers` },
-  { label: "Open Trials", href: `${ROUTES.SQUAD}#trials` },
-  { label: "DIVUP Points", href: `${ROUTES.DIVUP}#points` },
-  { label: "Road to CFA", href: `${ROUTES.DIVUP}#road-to-cfa` },
   { label: "Cookies Policy", href: ROUTES.COOKIES },
   { label: "Privacy Policy", href: ROUTES.PRIVACY },
   { label: "Terms of Service", href: ROUTES.TERMS },
@@ -129,7 +131,7 @@ export function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter Your Email"
-                  className="w-full border-b border-surface bg-transparent py-3 font-body text-sm text-heading placeholder:text-text/70 focus:border-primary focus:outline-none"
+                  className="w-full rounded-md bg-background/75 px-3.5 py-3 font-body text-sm text-heading placeholder:text-text/70 transition-colors focus:bg-background focus:outline-none"
                 />
                 {emailError ? (
                   <p className="mt-2 font-body text-xs text-primary">{emailError}</p>
@@ -192,7 +194,7 @@ export function Footer() {
               </ul>
             </nav>
 
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-surface/80 pt-5">
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 pt-2">
               <span className="font-body text-xs font-medium text-text sm:text-sm">
                 Follow us on socials
               </span>
@@ -225,16 +227,13 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Perforated Tick Ruler Separator */}
-      <div className={styles.tickDivider} aria-hidden="true" />
-
       {/* Lower Band: Brand Wordmark Split + Ground/Online/Contact Details + Scroll Top */}
       <div className={styles.lowerBand}>
         <div className={`${styles.container} grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10`}>
           {/* Left: Brand Lockup & Copyright */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <div className="w-full max-w-xs border-t border-surface pt-3">
+              <div className="w-full max-w-xs pt-1">
                 <p className="font-body text-xs font-medium leading-snug text-heading sm:text-sm">
                   Grassroots ambition that connects,
                   <br />
@@ -243,8 +242,7 @@ export function Footer() {
               </div>
 
               <p className="mt-5 font-heading text-4xl font-extrabold leading-none tracking-[-0.04em] sm:text-5xl">
-                <span className="text-primary">United</span>
-                <span className="text-text">\</span>
+                <span className="text-primary">Thamizhagam</span>
                 <span className="text-heading">FC</span>
               </p>
 
@@ -252,7 +250,7 @@ export function Footer() {
                 <div className="relative h-9 w-20 shrink-0 overflow-hidden rounded-full">
                   <Image
                     src="/images/news-pitch.jpg"
-                    alt="UnitedFC grassroots pitch"
+                    alt="United Thamizhagam FC grassroots pitch"
                     fill
                     sizes="80px"
                     className="object-cover"
@@ -282,7 +280,7 @@ export function Footer() {
           {/* Right: Ground / Online / Hotline / Up Arrow aligned straight under nav columns */}
           <div className="flex flex-col justify-between gap-10 lg:col-span-5 lg:col-start-8">
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-              <div className="border-t border-surface pt-3">
+              <div className="pt-1">
                 <p className="font-body text-[10px] font-bold uppercase tracking-[0.18em] text-text/75">
                   Ground
                 </p>
@@ -293,7 +291,7 @@ export function Footer() {
                 </div>
               </div>
 
-              <div className="border-t border-surface pt-3">
+              <div className="pt-1">
                 <p className="font-body text-[10px] font-bold uppercase tracking-[0.18em] text-text/75">
                   Online
                 </p>
@@ -309,7 +307,7 @@ export function Footer() {
             </div>
 
             <div className="flex items-end justify-between gap-6">
-              <div className="w-full max-w-xs border-t border-surface pt-3">
+              <div className="w-full max-w-xs pt-1">
                 <p className="font-body text-[10px] font-bold uppercase tracking-[0.18em] text-text/75">
                   Club Desk
                 </p>

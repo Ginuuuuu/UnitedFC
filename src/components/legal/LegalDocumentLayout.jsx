@@ -129,12 +129,6 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                           >
                             {section.number}
                           </span>
-                          <span
-                            aria-hidden="true"
-                            className={`h-px shrink-0 transition-all duration-300 ${
-                              isActive ? "w-9 bg-primary" : "w-4 bg-text/30"
-                            }`}
-                          />
                           <span className="truncate leading-snug">{section.title}</span>
                         </button>
                       );
@@ -142,7 +136,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                   </nav>
                 </div>
 
-                <div className="mt-10 border-t border-divider pt-5">
+                <div className="mt-10 pt-2">
                   <div className="mb-4 flex items-center justify-between font-body text-[11px] font-bold uppercase tracking-[0.14em]">
                     <span className="text-text/70">UPDATED</span>
                     <span className="text-heading">{lastUpdated}</span>
@@ -176,7 +170,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
 
               {/* Right Paragraph-Only Legal Clauses Column */}
               <div className="lg:col-span-8 lg:pt-4">
-                <div className="divide-y divide-divider border-t border-divider">
+                <div className="space-y-4">
                   {sections.map((section, idx) => (
                     <article
                       key={section.number}

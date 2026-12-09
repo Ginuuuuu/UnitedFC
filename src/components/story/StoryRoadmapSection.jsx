@@ -11,15 +11,16 @@ if (typeof window !== "undefined") {
 }
 
 const STEPPED_MILESTONES = [
-  // 1. Horizontal Phase (2001 - 2012) along Y = 420
+  // 1. Horizontal Phase along Y = 420
   {
     id: "m-2001",
-    year: "2001",
-    month: "May",
-    title: "Chennai Clay Roots",
-    slangQuote: "“Modhal Kick — Oru stitched ball, pathinoru jodi boots, ellam red-clay pitch-la!”",
+    year: "Day 01",
+    month: "The Spark",
+    title: "Reaction to 'No Football Culture'",
+    slangQuote:
+      "“Who said there is no football culture here? Watch us build a real club from zero.”",
     content:
-      "First kickabout on red-clay grounds in Chennai. Seven founding players unite behind one badge and pre-sunrise sessions.",
+      "United Thamizhagam FC began as a direct answer to the comment that our region has no football culture — turning doubt into daily action.",
     x: 420,
     y: 420,
     stemDirection: "up",
@@ -28,12 +29,13 @@ const STEPPED_MILESTONES = [
   },
   {
     id: "m-2006",
-    year: "2006",
-    month: "December",
-    title: "District Senior Shield",
-    slangQuote: "“Floodlight Roar — Aaru knockout matches unbeaten, full supporter terrace!”",
+    year: "Day 07",
+    month: "The Mission",
+    title: "Fan-Owned From Day One",
+    slangQuote:
+      "“Built in the open, accountable to supporters, and driven by pure football merit.”",
     content:
-      "Lifted the District Senior Shield unbeaten under floodlights and established our permanent Saturday matchday ground.",
+      "Set out the club mission clearly for every newcomer: build a transparent, 100% supporter-owned club with zero gatekeeping.",
     x: 800,
     y: 420,
     stemDirection: "down",
@@ -42,12 +44,12 @@ const STEPPED_MILESTONES = [
   },
   {
     id: "m-2012",
-    year: "2012",
-    month: "March",
-    title: "Youth Pathway Opened",
-    slangQuote: "“Thalaimurai Pathway — U-13, U-15, U-18 ellam oru UnitedFC identity keezha!”",
+    year: "Day 14",
+    month: "Crest Reveal",
+    title: "Rooted in Tamil Heritage",
+    slangQuote: "“Nilgiri Tahr, Sengandhal, Sikku Kolam, Paddy & Shield — our land in one badge.”",
     content:
-      "Opened the UnitedFC Youth Pathway across Chennai neighbourhoods, developing homegrown talent into first-team starters.",
+      "Revealed the official United Thamizhagam FC crest uniting seven Tamil cultural emblems with India's 1956 Olympic football spirit.",
     x: 1200,
     y: 420,
     stemDirection: "up",
@@ -57,12 +59,12 @@ const STEPPED_MILESTONES = [
   // 2. Straight Downward Vertical Phase along X = 1200
   {
     id: "m-2018",
-    year: "2018",
-    month: "October",
-    title: "State Amateur Semi-Finals",
-    slangQuote: "“Ninety Minutes Full Press — Shortcuts illama semi-finals varaikkum poraattam!”",
+    year: "Day 28",
+    month: "Trials Open",
+    title: "Merit Selection Launched",
+    slangQuote: "“No politics, no shortcuts — just boots on grass and honest 11v11 trials.”",
     content:
-      "Reached the State Amateur Cup semi-finals powered by a core squad forged inside our own high-tempo conditioning blocks.",
+      "Opened open-to-all football trials across Chennai, welcoming players from every background to earn their place on the pitch.",
     x: 1200,
     y: 620,
     stemDirection: "right",
@@ -70,12 +72,12 @@ const STEPPED_MILESTONES = [
   },
   {
     id: "m-2022",
-    year: "2022",
-    month: "August",
-    title: "DIVUP Five-Tier Blueprint",
-    slangQuote: "“Merit Over Hype — Match logs-um verified minutes-um dhaan selection!”",
+    year: "Day 42",
+    month: "150 / 150",
+    title: "Open Trials Closed",
+    slangQuote: "“150/150 trial slots filled and completed — the hunger was always here.”",
     content:
-      "Drafted the five-division DIVUP progression framework with transparent player logs and structured ten-match blocks.",
+      "Closed our landmark 150/150 open trial intake, proving first-hand how much discipline and football energy exists across Tamil Nadu.",
     x: 1200,
     y: 800,
     stemDirection: "left",
@@ -85,12 +87,12 @@ const STEPPED_MILESTONES = [
   // 3. Straight Sideward Horizontal Phase along Y = 920
   {
     id: "m-2026",
-    year: "2026",
-    month: "Season 1",
-    title: "Inaugural DIVUP5 Kickoff",
-    slangQuote: "“DIVUP5 Ready — United Thamizhagam FC official league charge thodangudhu!”",
+    year: "Now",
+    month: "DIVUP5",
+    title: "Ready for Matchday 01",
+    slangQuote: "“Trials closed, zero matches played yet — our first ten-match climb starts next.”",
     content:
-      "Inaugural ten-match DIVUP5 campaign backed by front-office governance, volunteer crews, and ENOMOTIA squad analytics.",
+      "With trials freshly concluded and official match logs ready, United Thamizhagam FC prepares to kick off its provisional DIVUP campaign.",
     x: 1700,
     y: 920,
     stemDirection: "up",
@@ -101,9 +103,9 @@ const STEPPED_MILESTONES = [
     year: "2047",
     month: "Horizon",
     title: "Project 2047 Vision",
-    slangQuote: "“United Forever — Grassroots clay-la irundhu permanent CFA football institution!”",
+    slangQuote: "“United Forever — grassroots ambition growing into a lasting CFA club.”",
     content:
-      "Long-horizon roadmap turning Chennai football passion into a permanent, league-ready club institution.",
+      "Our long-horizon promise to turn a Day 01 spark into a permanent, fan-owned football institution built step by step.",
     x: 2120,
     y: 920,
     stemDirection: "down",
@@ -277,11 +279,11 @@ export function StoryRoadmapSection({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={imageUrl} alt={imageAlt} draggable={false} className={styles.leadImg} />
               <div className={styles.leadOverlay} aria-hidden="true">
-                <span className={styles.leadPill}>EST. 2001 • UNITEDFC</span>
+                <span className={styles.leadPill}>DAY 01 ONWARD • UNITED THAMIZHAGAM FC</span>
                 <div>
-                  <div className={styles.leadKicker}>THE JOURNEY</div>
+                  <div className={styles.leadKicker}>THE MISSION</div>
                   <div className={styles.leadHeadline}>
-                    From Chennai Clay to CFA League Ambition
+                    Built in Answer to &ldquo;No Football Culture&rdquo;
                   </div>
                 </div>
               </div>
@@ -351,11 +353,11 @@ export function StoryRoadmapSection({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={imageUrl} alt={imageAlt} draggable={false} className={styles.mobileLeadImg} />
           <div className={styles.mobileLeadOverlay}>
-            <span className={styles.mobileLeadPill}>EST. 2001 • UNITEDFC</span>
+            <span className={styles.mobileLeadPill}>DAY 01 ONWARD • UNITED THAMIZHAGAM FC</span>
             <div>
-              <div className={styles.mobileLeadKicker}>THE JOURNEY</div>
+              <div className={styles.mobileLeadKicker}>THE MISSION</div>
               <div className={styles.mobileLeadHeadline}>
-                From Chennai Clay to CFA League Ambition
+                Built in Answer to &ldquo;No Football Culture&rdquo;
               </div>
             </div>
           </div>
