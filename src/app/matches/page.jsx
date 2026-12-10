@@ -34,44 +34,38 @@ export default function MatchesPage() {
         }
         secondSection={
           <div className="relative bg-surface">
-            {/* Section 2: Matchday Stats — Balanced Density & Scannable Rhythm */}
-            <section className="bg-section py-20 md:py-24">
-              <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
-                <RevealBlock className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-                  <div className="lg:col-span-6">
-                    <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                      {stats.eyebrow}
-                    </p>
-                    <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
-                      {stats.title}
-                    </h2>
-                  </div>
-
-                  <p className="font-body text-sm leading-relaxed text-text sm:text-base lg:col-span-5 lg:col-start-8">
+            {/* Section 2: Matchday Stats — Asymmetric 12-Column Open Editorial Layout */}
+            <section className="bg-section py-20 md:py-28">
+              <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-16">
+                {/* Left Column: Header + Open 3-Metric Strip */}
+                <RevealBlock className="lg:col-span-5">
+                  <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                    {stats.eyebrow}
+                  </p>
+                  <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
+                    {stats.title}
+                  </h2>
+                  <p className="mt-4 font-body text-sm leading-relaxed text-text sm:text-base">
                     {stats.emptyStatus}
                   </p>
+
+                  <div className="mt-10 grid grid-cols-3 gap-6">
+                    {stats.summaryFields.map((field) => (
+                      <div key={field.key}>
+                        <p className="font-sports text-5xl leading-none tracking-wide text-primary tabular-nums sm:text-6xl">
+                          {formatStatValue(stats.totals[field.key])}
+                        </p>
+                        <p className="mt-2 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-heading">
+                          {field.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </RevealBlock>
 
-                {/* Team Totals Strip */}
-                <RevealBlock delay={0.05} className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  {stats.summaryFields.map((field) => (
-                    <div key={field.key} className="bg-background/60 px-6 py-6">
-                      <p className="font-sports text-5xl leading-none tracking-wide text-primary tabular-nums sm:text-6xl">
-                        {formatStatValue(stats.totals[field.key])}
-                      </p>
-                      <p className="mt-3 font-body text-xs font-bold uppercase tracking-[0.16em] text-heading">
-                        {field.label}
-                      </p>
-                    </div>
-                  ))}
-                </RevealBlock>
-
-                {/* Scorers & Discipline Ledgers */}
-                <RevealBlock
-                  delay={0.1}
-                  className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-12"
-                >
-                  {/* Scorer Table */}
+                {/* Right Column: Clean Open Scorers & Discipline Ledgers (Zero Boxed Stripes) */}
+                <RevealBlock delay={0.08} className="space-y-12 lg:col-span-6 lg:col-start-7">
+                  {/* Scorer Ledger */}
                   <div>
                     <div className="flex items-baseline justify-between gap-4 pb-3">
                       <h3 className="font-heading text-xl font-bold text-heading sm:text-2xl">
@@ -82,20 +76,18 @@ export default function MatchesPage() {
                       </span>
                     </div>
 
-                    <div className="mt-2 grid grid-cols-[1fr_5rem_5rem] gap-4 px-4 py-2 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+                    <div className="mt-2 grid grid-cols-[1fr_5rem_5rem] gap-4 py-2 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
                       <span>Player</span>
                       <span className="text-right">Matches</span>
                       <span className="text-right">Goals</span>
                     </div>
 
                     {stats.scorers.length > 0 ? (
-                      <ul className="mt-1 space-y-1.5">
-                        {stats.scorers.map((entry, idx) => (
+                      <ul className="mt-1 space-y-2">
+                        {stats.scorers.map((entry) => (
                           <li
                             key={entry.player}
-                            className={`grid grid-cols-[1fr_5rem_5rem] items-baseline gap-4 px-4 py-3.5 font-body text-sm text-heading ${
-                              idx % 2 === 0 ? "bg-background/65" : "bg-background/35"
-                            }`}
+                            className="grid grid-cols-[1fr_5rem_5rem] items-baseline gap-4 py-2 font-body text-sm text-heading"
                           >
                             <span className="font-semibold">{entry.player}</span>
                             <span className="text-right font-sports text-xl tracking-wide text-text tabular-nums">
@@ -108,13 +100,13 @@ export default function MatchesPage() {
                         ))}
                       </ul>
                     ) : (
-                      <p className="mt-3 bg-background/50 px-4 py-4 font-body text-sm text-text">
+                      <p className="mt-3 font-body text-sm text-text">
                         No goal scorers recorded yet — awaits opening fixture after trials.
                       </p>
                     )}
                   </div>
 
-                  {/* Yellow / Red Cards Table */}
+                  {/* Discipline Ledger */}
                   <div>
                     <div className="flex items-baseline justify-between gap-4 pb-3">
                       <h3 className="font-heading text-xl font-bold text-heading sm:text-2xl">
@@ -125,20 +117,18 @@ export default function MatchesPage() {
                       </span>
                     </div>
 
-                    <div className="mt-2 grid grid-cols-[1fr_5rem_5rem] gap-4 px-4 py-2 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+                    <div className="mt-2 grid grid-cols-[1fr_5rem_5rem] gap-4 py-2 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
                       <span>Player</span>
                       <span className="text-right">Yellow</span>
                       <span className="text-right">Red</span>
                     </div>
 
                     {stats.cards.length > 0 ? (
-                      <ul className="mt-1 space-y-1.5">
-                        {stats.cards.map((entry, idx) => (
+                      <ul className="mt-1 space-y-2">
+                        {stats.cards.map((entry) => (
                           <li
                             key={entry.player}
-                            className={`grid grid-cols-[1fr_5rem_5rem] items-baseline gap-4 px-4 py-3.5 font-body text-sm text-heading ${
-                              idx % 2 === 0 ? "bg-background/65" : "bg-background/35"
-                            }`}
+                            className="grid grid-cols-[1fr_5rem_5rem] items-baseline gap-4 py-2 font-body text-sm text-heading"
                           >
                             <span className="font-semibold">{entry.player}</span>
                             <span className="text-right font-sports text-xl tracking-wide text-heading tabular-nums">
@@ -151,7 +141,7 @@ export default function MatchesPage() {
                         ))}
                       </ul>
                     ) : (
-                      <p className="mt-3 bg-background/50 px-4 py-4 font-body text-sm text-text">
+                      <p className="mt-3 font-body text-sm text-text">
                         No yellow or red cards recorded yet — awaits opening fixture after trials.
                       </p>
                     )}
@@ -160,9 +150,9 @@ export default function MatchesPage() {
               </div>
             </section>
 
-            {/* Section 3: Past-Game & Next-Game Display (Generous Bottom Clearance Above Sticky Bar) */}
-            <section className="bg-surface pt-20 pb-28 md:pt-24 md:pb-32">
-              <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
+            {/* Section 3: Past-Game & Next-Game Open Typographic Split */}
+            <section className="bg-surface pt-20 pb-28 md:pt-28 md:pb-32">
+              <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
                 <RevealBlock>
                   <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
                     {fixtures.eyebrow}
@@ -174,10 +164,10 @@ export default function MatchesPage() {
 
                 <RevealBlock
                   delay={0.08}
-                  className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10"
+                  className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16"
                 >
-                  {/* Past Game Display */}
-                  <div className="bg-background/55 p-7 sm:p-9">
+                  {/* Past Game Column (Zero Card Box) */}
+                  <div>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-primary">
                         Past Game
@@ -187,8 +177,7 @@ export default function MatchesPage() {
                       </span>
                     </div>
 
-                    {/* Balanced 3-Column Scoreboard — Zero Cramping */}
-                    <div className="mt-7 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+                    <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
                       <div>
                         <p className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text">
                           Home
@@ -212,7 +201,7 @@ export default function MatchesPage() {
                       </div>
                     </div>
 
-                    <dl className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <dl className="mt-9 grid grid-cols-1 gap-6 sm:grid-cols-2">
                       <div>
                         <dt className="font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
                           Date
@@ -248,8 +237,8 @@ export default function MatchesPage() {
                     </dl>
                   </div>
 
-                  {/* Next Game Display */}
-                  <div className="bg-background/80 p-7 sm:p-9">
+                  {/* Next Game Column (Zero Card Box) */}
+                  <div>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-primary">
                         Next Game
@@ -259,8 +248,7 @@ export default function MatchesPage() {
                       </span>
                     </div>
 
-                    {/* Balanced 3-Column Fixture Header */}
-                    <div className="mt-7 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+                    <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
                       <div>
                         <p className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text">
                           Home
@@ -284,7 +272,7 @@ export default function MatchesPage() {
                       </div>
                     </div>
 
-                    <dl className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <dl className="mt-9 grid grid-cols-1 gap-6 sm:grid-cols-2">
                       <div>
                         <dt className="font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
                           Date

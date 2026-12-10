@@ -32,10 +32,10 @@ export default function FoundingTeamPage() {
           />
         }
         secondSection={
-          <section className="flex min-h-[100svh] w-full items-center bg-surface py-24 md:py-32">
-            <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
+          <section className="w-full bg-surface py-20 md:py-28">
+            <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
               <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-                {/* Left Column: Operating Thesis + ENOMOTIA Strategic Backing */}
+                {/* Left Column: Operating Thesis + Open ENOMOTIA Backing Callout */}
                 <div className="lg:col-span-6">
                   <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
                     {thesis.eyebrow}
@@ -43,11 +43,11 @@ export default function FoundingTeamPage() {
                   <h2 className="mt-4 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl">
                     {thesis.title}
                   </h2>
-                  <p className="mt-6 max-w-xl font-body text-base leading-relaxed text-text sm:text-lg">
+                  <p className="mt-5 max-w-xl font-body text-base leading-relaxed text-text sm:text-lg">
                     <EnomotiaText text={thesis.description} />
                   </p>
 
-                  <div className="mt-10 rounded-lg bg-background/60 p-5">
+                  <div className="mt-8">
                     <p className="font-body text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
                       {thesis.anchorNote.label}
                     </p>
@@ -58,9 +58,9 @@ export default function FoundingTeamPage() {
 
                   <a
                     href="#founders-board"
-                    className="mt-10 inline-flex items-center gap-2.5 font-body text-xs font-bold uppercase tracking-[0.18em] text-primary transition-opacity hover:opacity-80"
+                    className="mt-8 inline-flex items-center gap-2.5 font-body text-xs font-bold uppercase tracking-[0.18em] text-primary transition-opacity hover:opacity-80"
                   >
-                    <span>Inspect the Seven Founding Seats</span>
+                    <span>Seats</span>
                     <ArrowDown size={15} aria-hidden="true" />
                   </a>
                 </div>
@@ -91,7 +91,7 @@ export default function FoundingTeamPage() {
 
       {/* Section 4: Three Operating Wings + Non-Negotiable Standards */}
       <section className="w-full bg-section py-24 md:py-32">
-        <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
+        <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           {/* Operating Wings */}
           <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
@@ -169,7 +169,7 @@ export default function FoundingTeamPage() {
 
       {/* Section 5: High-Contrast Closing Action Band */}
       <section className="w-full bg-primary py-24 text-on-primary md:py-28">
-        <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
+        <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
               <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-accent">
@@ -186,7 +186,7 @@ export default function FoundingTeamPage() {
             <div className="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
               <Link
                 href={closing.primaryCta.href}
-                className="inline-flex items-center gap-2.5 rounded-full bg-background px-7 py-3.5 font-body text-xs font-bold uppercase tracking-[0.16em] text-heading transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-background px-8 py-3.5 font-body text-xs font-bold uppercase tracking-[0.16em] text-heading transition-opacity hover:opacity-90"
               >
                 <span>{closing.primaryCta.label}</span>
                 <ArrowRight size={15} className="text-primary" aria-hidden="true" />
@@ -194,7 +194,7 @@ export default function FoundingTeamPage() {
 
               <Link
                 href={closing.secondaryCta.href}
-                className="inline-flex items-center gap-2 font-body text-xs font-bold uppercase tracking-[0.16em] text-accent transition-opacity hover:opacity-80"
+                className="inline-flex items-center gap-2 whitespace-nowrap font-body text-xs font-bold uppercase tracking-[0.16em] text-accent transition-opacity hover:opacity-80"
               >
                 <span>{closing.secondaryCta.label}</span>
                 <ArrowRight size={14} aria-hidden="true" />

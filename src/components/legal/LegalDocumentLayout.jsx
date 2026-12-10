@@ -84,7 +84,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
         }
         secondSection={
           <section className="w-full bg-section pt-20 pb-16 md:pt-28 md:pb-24">
-            <div className="mx-auto grid w-full max-w-[var(--container-max)] grid-cols-1 items-start gap-10 px-[var(--section-padding-x)] lg:grid-cols-12 lg:gap-10">
+            <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-10 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-10">
               {/* Left Sticky Column matching editorial Workbench reference */}
               <aside className="lg:sticky lg:top-[calc(var(--navbar-height)+1.5rem)] lg:col-span-4 lg:flex lg:min-h-[calc(100svh-var(--navbar-height)-3rem)] lg:flex-col lg:justify-between lg:py-4">
                 <div>
@@ -146,9 +146,9 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                     <button
                       type="button"
                       onClick={openCookiePreferences}
-                      className="mb-4 inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
+                      className="mb-4 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
                     >
-                      <span>Manage Cookie Preferences</span>
+                      <span>Preferences</span>
                       <ArrowRight size={13} className="text-accent" aria-hidden="true" />
                     </button>
                   ) : null}

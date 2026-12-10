@@ -83,8 +83,8 @@ export const FAN_OWNED_DATA = {
       },
     ],
     ctas: {
-      primary: { label: "See Membership Tiers", href: ROUTES.JOIN },
-      secondary: { label: "Go to Community Voting", href: ROUTES.COMMUNITY },
+      primary: { label: "Join", href: ROUTES.JOIN },
+      secondary: { label: "Vote", href: ROUTES.COMMUNITY },
     },
   },
 };

@@ -29,7 +29,7 @@ export default function JoinPage() {
       />
 
       <section id="join-registration" className="scroll-mt-24 bg-section py-20 md:py-28">
-        <div className="mx-auto grid w-full max-w-[var(--container-max)] grid-cols-1 items-start gap-12 px-[var(--section-padding-x)] lg:grid-cols-12 lg:gap-16">
+        <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-16">
           <RevealBlock className="lg:col-span-5">
             <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
               PRE-LAUNCH SIGN-UP UI

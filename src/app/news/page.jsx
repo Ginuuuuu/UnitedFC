@@ -27,8 +27,8 @@ export default function NewsPage() {
           />
         }
         secondSection={
-          <section className="flex min-h-[100svh] items-center bg-section py-20 md:py-28">
-            <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
+          <section className="bg-section py-20 md:py-28">
+            <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
               <RevealBlock className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
                 <div className="lg:col-span-6">
                   <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
@@ -44,7 +44,7 @@ export default function NewsPage() {
                   <div className="mt-8">
                     <Link
                       href={featured.ctaHref}
-                      className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+                      className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
                     >
                       <span>{featured.ctaLabel}</span>
                       <ArrowRight size={15} className="text-accent" aria-hidden="true" />

@@ -21,6 +21,8 @@
 
   --container-max: 100%;
   --section-padding-x: clamp(1rem, 2vw, 2rem);
+  --editorial-container-max: 100%;
+  --editorial-padding-x: clamp(1rem, 2vw, 2rem);
   --section-padding-y: 3rem;
   --navbar-height: 64px;
   --hero-title-size: 3.5rem;

@@ -21,7 +21,7 @@ Only the seven colours listed below may be used across the website:
 ### Usage Notes
 
 - **Navigation Bar**: Uses `#0B0B0C` black fading cleanly to `transparent` (and `#0B0B0C` for mobile drawer), never maroon.
-- **Zero Outlines / Boxed Card Borders**: Avoid card frames, border outlines, and rings across UI elements.
+- **Zero Cards, Outlines & Divider Lines**: Strictly avoid boxed cards, card frames, border outlines, rings, horizontal/vertical divider rules (`border-*`, `divide-*`, `<hr>`), and accent indicator bars across UI elements. Separate sections and items cleanly via whitespace, typography, and tonal surface contrast.
 
 ---
 

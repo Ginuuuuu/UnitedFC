@@ -101,7 +101,7 @@ export function FoundingBoardShowcase() {
 
   return (
     <section id="founders-board" className="scroll-mt-24 bg-background py-24 md:py-32">
-      <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
+      <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
         {/* Header + Filter Bar */}
         <RevealBlock className="flex flex-col justify-between gap-8 pb-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">

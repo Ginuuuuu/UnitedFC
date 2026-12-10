@@ -20,6 +20,15 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
   const nameInputRef = useRef(null);
 
   useEffect(() => {
+    const handleTrackSelect = (event) => {
+      const nextTrack = event.detail?.track;
+      if (!nextTrack) {
+        return;
+      }
+      setSubmitted(false);
+      setTrack(nextTrack);
+    };
+
     const handleMembershipSelect = (event) => {
       const detail = event.detail;
       if (!detail?.name) {
@@ -43,8 +52,12 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
       }, 350);
     };
 
+    window.addEventListener("unitedfc:select-track", handleTrackSelect);
     window.addEventListener("unitedfc:select-membership", handleMembershipSelect);
-    return () => window.removeEventListener("unitedfc:select-membership", handleMembershipSelect);
+    return () => {
+      window.removeEventListener("unitedfc:select-track", handleTrackSelect);
+      window.removeEventListener("unitedfc:select-membership", handleMembershipSelect);
+    };
   }, []);
 
   useEffect(() => {
@@ -126,9 +139,9 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
             setSubmitted(false);
             setMessage("");
           }}
-          className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-6 py-3 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
+          className="mt-7 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
         >
-          Send Another Note
+          Reset
         </button>
       </div>
     );
@@ -161,8 +174,8 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
             aria-haspopup="listbox"
             aria-expanded={dropdownOpen}
             onClick={() => setDropdownOpen((prev) => !prev)}
-            className={`mt-2 flex w-full cursor-pointer items-center justify-between rounded-md px-3.5 py-3 text-left font-body text-sm text-heading transition-colors focus:outline-none ${
-              dropdownOpen ? "bg-background" : "bg-background/65 hover:bg-background"
+            className={`mt-2 flex w-full cursor-pointer items-center justify-between rounded-md px-4 py-3 text-left font-body text-sm text-heading transition-colors focus:outline-none ${
+              dropdownOpen ? "bg-background" : "bg-background/85 hover:bg-background"
             }`}
           >
             <span id="contact-track-value">{track}</span>
@@ -195,6 +208,11 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
                         onClick={() => {
                           setTrack(option);
                           setDropdownOpen(false);
+                          window.dispatchEvent(
+                            new CustomEvent("unitedfc:track-changed", {
+                              detail: { track: option },
+                            }),
+                          );
                         }}
                         className={`flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left font-body text-sm transition-colors focus:outline-none ${
                           selected
@@ -230,7 +248,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder="Full Name"
-              className="mt-2 w-full rounded-md bg-background/65 px-3.5 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-background focus:outline-none"
+              className="mt-2 w-full rounded-md bg-background/85 px-4 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-background focus:outline-none"
             />
           </div>
 
@@ -247,7 +265,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="you@domain.com"
-              className="mt-2 w-full rounded-md bg-background/65 px-3.5 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-background focus:outline-none"
+              className="mt-2 w-full rounded-md bg-background/85 px-4 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-background focus:outline-none"
             />
           </div>
         </div>
@@ -285,7 +303,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             placeholder="Tell us your position, volunteer track, fixture dates, or partnership brief..."
-            className="mt-2 w-full resize-none rounded-md bg-background/65 px-3.5 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-background focus:outline-none"
+            className="mt-2 w-full resize-none rounded-md bg-background/85 px-4 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-background focus:outline-none"
           />
         </div>
 
@@ -295,17 +313,17 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
           </p>
         ) : null}
 
-        <div className="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
           <button
             type="submit"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+            className="inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
           >
-            <span>Submit to Club Desk</span>
+            <span>Submit</span>
             <ArrowRight size={15} className="text-accent" aria-hidden="true" />
           </button>
 
           <p className="font-body text-xs text-text">
-            Routed directly to United Thamizhagam FC front-office operations.
+            Routed directly to club front-office operations.
           </p>
         </div>
       </div>

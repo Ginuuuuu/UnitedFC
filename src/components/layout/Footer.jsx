@@ -3,6 +3,7 @@
 import { ArrowRight, ArrowUp } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { FlipText } from "@/components/ui/FlipText";
 import { ENOMOTIA_URL, ROUTES } from "@/constants";
@@ -74,9 +75,14 @@ function HalftoneRadialBurst() {
 }
 
 export function Footer() {
+  const pathname = usePathname();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [emailError, setEmailError] = useState("");
+
+  if (pathname?.startsWith(`${ROUTES.SQUAD}/`)) {
+    return null;
+  }
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });

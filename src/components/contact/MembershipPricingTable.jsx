@@ -150,16 +150,13 @@ export function PricingTable({
             })}
           </div>
 
-          {features.map((feature, rowIdx) => {
+          {features.map((feature) => {
             const activeIncludes = shouldShowCheck(feature, selectedPlan);
 
             return (
               <div
                 key={feature.name}
-                className={cn(
-                  "grid grid-cols-[1.8fr_repeat(4,minmax(6rem,1fr))] items-center gap-4 rounded-md px-3 transition-colors",
-                  rowIdx % 2 === 0 ? "bg-section/40" : "bg-transparent",
-                )}
+                className="grid grid-cols-[1.8fr_repeat(4,minmax(6rem,1fr))] items-center gap-4 px-3 transition-colors"
               >
                 <div
                   className={cn(
@@ -226,11 +223,11 @@ export function PricingTable({
           type="button"
           onClick={handleGetStarted}
           className={cn(
-            "inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-primary px-8 py-4 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:w-auto sm:text-sm",
+            "inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-8 py-4 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:w-auto sm:text-sm",
             buttonClassName,
           )}
         >
-          <span>Register Intent for {activePlan.name}</span>
+          <span>Register</span>
           <ArrowRight size={15} className="text-accent" aria-hidden="true" />
         </button>
       </div>
@@ -243,7 +240,7 @@ export function MembershipPricingSection() {
 
   return (
     <section id={membership.id} className="scroll-mt-24 bg-background py-24 md:py-32">
-      <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
+      <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
         <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
             <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">

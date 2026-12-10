@@ -25,38 +25,33 @@ export default function FanOwnedPage() {
           />
         }
         secondSection={
-          <section className="flex min-h-[95svh] items-center bg-section py-20 md:py-28">
-            <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
-              <RevealBlock className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-                <div className="lg:col-span-6">
-                  <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                    {explainer.eyebrow}
-                  </p>
-                  <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
-                    {explainer.title}
-                  </h2>
-                </div>
-
-                <p className="font-body text-sm leading-relaxed text-text sm:text-base lg:col-span-5 lg:col-start-8">
+          <section className="bg-section py-20 md:py-28">
+            <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-16">
+              <RevealBlock className="lg:col-span-4">
+                <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                  {explainer.eyebrow}
+                </p>
+                <h2 className="mt-3 font-heading text-4xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl">
+                  {explainer.title}
+                </h2>
+                <p className="mt-5 font-body text-sm leading-relaxed text-text sm:text-base">
                   {explainer.subtitle}
                 </p>
               </RevealBlock>
 
-              <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-14">
+              <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
                 {explainer.points.map((point, index) => (
                   <RevealBlock key={point.number} delay={index * 0.05}>
-                    <div className="grid grid-cols-[3.25rem_1fr] items-baseline gap-4">
+                    <div>
                       <span className="font-sports text-4xl leading-none tracking-wider text-primary">
                         {point.number}
                       </span>
-                      <div>
-                        <h3 className="font-heading text-xl font-bold leading-snug text-heading sm:text-2xl">
-                          {point.title}
-                        </h3>
-                        <p className="mt-3 font-body text-sm leading-relaxed text-text sm:text-base">
-                          {point.detail}
-                        </p>
-                      </div>
+                      <h3 className="mt-2 font-heading text-xl font-bold leading-snug text-heading sm:text-2xl">
+                        {point.title}
+                      </h3>
+                      <p className="mt-2.5 font-body text-sm leading-relaxed text-text">
+                        {point.detail}
+                      </p>
                     </div>
                   </RevealBlock>
                 ))}
@@ -68,7 +63,7 @@ export default function FanOwnedPage() {
 
       {/* Annual Transparency Report Stub (Empty Until First Cycle Exists) */}
       <section id={transparencyReport.id} className="scroll-mt-24 bg-surface py-20 md:py-28">
-        <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
+        <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
@@ -84,7 +79,7 @@ export default function FanOwnedPage() {
               <div className="mt-10 flex flex-wrap items-center gap-6">
                 <Link
                   href={transparencyReport.ctas.primary.href}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90"
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90"
                 >
                   <span>{transparencyReport.ctas.primary.label}</span>
                   <ArrowRight size={15} className="text-accent" aria-hidden="true" />
@@ -92,7 +87,7 @@ export default function FanOwnedPage() {
 
                 <Link
                   href={transparencyReport.ctas.secondary.href}
-                  className="inline-flex items-center gap-2 font-body text-xs font-bold uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80"
+                  className="inline-flex items-center gap-2 whitespace-nowrap font-body text-xs font-bold uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80"
                 >
                   <span>{transparencyReport.ctas.secondary.label}</span>
                   <ArrowRight size={14} aria-hidden="true" />

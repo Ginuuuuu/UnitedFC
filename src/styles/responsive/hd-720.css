@@ -3,11 +3,21 @@
   :root {
     --container-max: 100%;
     --section-padding-x: clamp(1.25rem, 2.2vw, 2rem);
+    --editorial-container-max: 100%;
+    --editorial-padding-x: clamp(2rem, 6vw, 4.5rem);
     --section-padding-y: 3.5rem;
     --navbar-height: 64px;
     --hero-title-size: 3.75rem;
     --section-title-size: 2.25rem;
     --stat-value-size: 3.75rem;
     --body-size: 1rem;
+  }
+}
+
+/* Desktop 1024px–1599.98px: 12.5% horizontal margins (75% content width) for editorial sections */
+@media screen and (min-width: 1024px) and (max-width: 1599.98px) {
+  :root {
+    --editorial-container-max: 100%;
+    --editorial-padding-x: 12.5vw;
   }
 }

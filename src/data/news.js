@@ -18,7 +18,7 @@ export const NEWS_PAGE_DATA = {
       "With all 150 open trial slots closed in Chennai and no official matches played yet, the club is finalizing matchday operations and preparing its provisional DIVUP5 opening fixture.",
     image: "/images/news-pitch.jpg",
     imageAlt: "Match ball ready on the turf pitch ahead of opening fixtures",
-    ctaLabel: "View Matches & Stats",
+    ctaLabel: "Explore",
     ctaHref: ROUTES.MATCHES,
     metrics: [
       { label: "TRIAL SLOTS CLOSED", value: "150 / 150" },
@@ -42,7 +42,7 @@ export const NEWS_PAGE_DATA = {
       image: "/images/news-academy.jpg",
       imageAlt: "Players lacing boots beside training balls before open trial sessions",
       ctaHref: ROUTES.CONTACT,
-      ctaLabel: "Contact Players Desk",
+      ctaLabel: "Contact",
     },
     {
       id: "divup-provisional-spec",
@@ -57,7 +57,7 @@ export const NEWS_PAGE_DATA = {
       image: "/images/news-chapter.jpg",
       imageAlt: "Official match football on turf ahead of club fixtures",
       ctaHref: ROUTES.DIVUP,
-      ctaLabel: "Read Provisional Spec",
+      ctaLabel: "Read",
     },
     {
       id: "supporters-strength",
@@ -72,7 +72,7 @@ export const NEWS_PAGE_DATA = {
       image: "/images/about-team.jpg",
       imageAlt: "United Thamizhagam FC team gathered before matchday operations",
       ctaHref: `${ROUTES.CONTACT}#volunteers`,
-      ctaLabel: "Join Volunteer Crew",
+      ctaLabel: "Join",
     },
     {
       id: "fan-owned-transparency",
@@ -87,7 +87,7 @@ export const NEWS_PAGE_DATA = {
       image: "/images/journey-stadium.jpg",
       imageAlt: "Packed night stadium illuminated under match floodlights",
       ctaHref: ROUTES.FAN_OWNED,
-      ctaLabel: "Explore 100% Fan-Owned",
+      ctaLabel: "Explore",
     },
   ],
 };

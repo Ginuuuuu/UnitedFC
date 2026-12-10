@@ -19,7 +19,7 @@ export function NewsFeed() {
 
   return (
     <section className="bg-background py-20 md:py-28">
-      <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
+      <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
         <RevealBlock className="flex flex-col justify-between gap-8 pb-8 lg:flex-row lg:items-end">
           <div>
             <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
@@ -94,13 +94,13 @@ export function NewsFeed() {
                     </p>
 
                     {isExpanded ? (
-                      <div className="mt-4 bg-section/65 p-4">
+                      <div className="mt-4 space-y-3">
                         <p className="font-body text-sm leading-relaxed text-heading/90 sm:text-base">
                           <EnomotiaText text={article.details} />
                         </p>
                         <Link
                           href={article.ctaHref}
-                          className="mt-4 inline-flex items-center gap-2 font-body text-xs font-semibold uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80"
+                          className="inline-flex items-center gap-2 whitespace-nowrap font-body text-xs font-semibold uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80"
                         >
                           <span>{article.ctaLabel}</span>
                           <ArrowRight size={14} aria-hidden="true" />
@@ -112,9 +112,9 @@ export function NewsFeed() {
                       type="button"
                       onClick={() => setExpandedId(isExpanded ? null : article.id)}
                       aria-expanded={isExpanded}
-                      className="mt-5 inline-flex cursor-pointer items-center gap-1.5 font-body text-xs font-bold uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80 focus:outline-none"
+                      className="mt-5 inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap font-body text-xs font-bold uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80 focus:outline-none"
                     >
-                      <span>{isExpanded ? "Close Dispatch" : "Read Full Dispatch"}</span>
+                      <span>{isExpanded ? "Close" : "Read"}</span>
                       <ChevronDown
                         size={14}
                         className={`transition-transform duration-200 ${

@@ -2,15 +2,16 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { EditorialPageHero } from "@/components/layout/EditorialPageHero";
 import { SectionTransitionPair } from "@/components/layout/SectionTransition";
+import { PlayersOfWeekSection } from "@/components/squad/PlayersOfWeekSection";
 import { SquadDirectory } from "@/components/squad/SquadDirectory";
-import { SquadEditorialSection } from "@/components/squad/SquadEditorialSection";
+import { SquadPngShowcase } from "@/components/squad/SquadPngShowcase";
 import { RevealBlock } from "@/components/ui/MotionPrimitives";
 import { SQUAD_DATA } from "@/data/clubPages";
 
 export const metadata = {
   title: "Squad",
   description:
-    "United Thamizhagam FC First Team squad roster, tactical structure, and open trials pathway.",
+    "United Thamizhagam FC Players of the Week across Main Team, U19, and U16, interactive squad showcase, tactical structure, and first-team roster.",
 };
 
 export default function SquadPage() {
@@ -25,16 +26,18 @@ export default function SquadPage() {
             description="High-tempo pressing, clean ball progression, and a dressing room locked in for all ninety minutes."
             bullets={[
               "4-3-3 vertical press identity",
-              "Full first-team unit breakdown",
+              "Main Team, U19 & U16 matchweek standouts",
               "Open trials every ten-match cycle",
             ]}
           />
         }
-        secondSection={<SquadEditorialSection />}
+        secondSection={<PlayersOfWeekSection />}
       />
 
-      <section className="flex min-h-[75svh] items-center bg-surface py-20 md:py-28">
-        <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
+      <SquadPngShowcase />
+
+      <section className="bg-surface py-20 md:py-28">
+        <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock>
             <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
               {system.eyebrow}
@@ -63,7 +66,7 @@ export default function SquadPage() {
       </section>
 
       <section id="roster" className="scroll-mt-24 bg-background py-24 md:py-32">
-        <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
+        <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
@@ -76,8 +79,8 @@ export default function SquadPage() {
 
             <div className="lg:col-span-5">
               <p className="font-body text-base leading-relaxed text-text sm:text-lg">
-                {roster.subtitle} Organized by positional unit with preferred foot, matchday role,
-                and tactical output benchmarks.
+                {roster.subtitle} Select any player to open their full spotlight and season
+                performance table.
               </p>
             </div>
           </RevealBlock>
@@ -86,11 +89,8 @@ export default function SquadPage() {
         </div>
       </section>
 
-      <section
-        id="trials"
-        className="flex min-h-[78svh] w-full scroll-mt-24 items-center bg-primary py-24 md:py-36"
-      >
-        <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
+      <section id="trials" className="w-full scroll-mt-24 bg-primary py-24 md:py-32">
+        <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">
               <p className="font-body text-xs font-bold uppercase tracking-[0.24em] text-accent sm:text-sm">
@@ -106,7 +106,7 @@ export default function SquadPage() {
               <div className="mt-10 flex flex-wrap items-center gap-6">
                 <Link
                   href={trialsBanner.ctaHref}
-                  className="inline-flex shrink-0 items-center gap-3 rounded-full bg-background px-9 py-4 font-body text-xs font-bold uppercase tracking-[0.18em] text-heading transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+                  className="inline-flex shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-background px-9 py-4 font-body text-xs font-bold uppercase tracking-[0.18em] text-heading transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
                 >
                   <span>{trialsBanner.ctaLabel}</span>
                   <ArrowRight size={16} className="text-primary" aria-hidden="true" />
@@ -114,9 +114,9 @@ export default function SquadPage() {
 
                 <a
                   href="#roster"
-                  className="inline-flex items-center gap-2 font-body text-xs font-bold uppercase tracking-[0.18em] text-accent transition-opacity hover:opacity-80 focus:outline-none sm:text-sm"
+                  className="inline-flex items-center gap-2 whitespace-nowrap font-body text-xs font-bold uppercase tracking-[0.18em] text-accent transition-opacity hover:opacity-80 focus:outline-none sm:text-sm"
                 >
-                  <span>Inspect Current Squad Pool</span>
+                  <span>Roster</span>
                 </a>
               </div>
             </div>

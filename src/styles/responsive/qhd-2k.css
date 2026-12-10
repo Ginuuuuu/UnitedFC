@@ -3,6 +3,8 @@
   :root {
     --container-max: 2400px;
     --section-padding-x: 2.5rem;
+    --editorial-container-max: calc(var(--container-max) * 0.75 + var(--section-padding-x) * 2);
+    --editorial-padding-x: var(--section-padding-x);
     --section-padding-y: 4.5rem;
     --navbar-height: 76px;
     --hero-title-size: 5.5rem;

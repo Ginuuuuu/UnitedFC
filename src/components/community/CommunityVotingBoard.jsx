@@ -61,8 +61,8 @@ export function CommunityVotingBoard() {
   return (
     <>
       {/* Mode 1: Public Voting — Pure Interactive Typographic Tallies (Zero Option Boxes / Progress Lines) */}
-      <section className="flex min-h-[90svh] items-center bg-section py-20 md:py-28">
-        <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
+      <section className="bg-section py-20 md:py-28">
+        <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
@@ -173,7 +173,7 @@ export function CommunityVotingBoard() {
 
       {/* Mode 2: Private Voting (Secret Ballot Gated by Membership Tier) — Asymmetric 12-Col Open Layout */}
       <section className="bg-surface py-20 md:py-28">
-        <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)]">
+        <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
             {/* Left Sticky Explanation + Lock Status (Zero Box Wrapper) */}
             <div className="lg:sticky lg:top-28 lg:col-span-5">
@@ -202,9 +202,9 @@ export function CommunityVotingBoard() {
               <div className="mt-10">
                 <Link
                   href={ROUTES.JOIN}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90"
+                  className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90"
                 >
-                  <span>Inspect Membership Tiers</span>
+                  <span>Join</span>
                   <ArrowRight size={15} className="text-accent" aria-hidden="true" />
                 </Link>
               </div>

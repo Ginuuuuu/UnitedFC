@@ -17,9 +17,10 @@ The colours below are the **only** permitted brand colours in the project:
 | Brand buttons    | Deep Maroon    | `#66142A` | `--primary`    |
 | Warm highlights  | Champagne Sand | `#CCAE9B` | `--accent`     |
 
-- Always reference colours through centralized CSS variables or their mapped Tailwind theme tokens (`bg-background`, `bg-navbar` / `bg-section`, `bg-surface`, `bg-primary`, `bg-secondary`, `text-on-primary`, `text-accent`, `text-heading`, `text-text`, `bg-divider`, `divide-divider`).
+- Always reference colours through centralized CSS variables or their mapped Tailwind theme tokens (`bg-background`, `bg-navbar` / `bg-section`, `bg-surface`, `bg-primary`, `bg-secondary`, `text-on-primary`, `text-accent`, `text-heading`, `text-text`).
 - The top navigation bar (`Navbar`) uses only warm ivory (`#FBF7F6`) fading cleanly to transparent (never maroon).
 - **Strictly do not use boxed cards or element outlines anywhere on the website.**
+- **Strictly do not use divider lines, horizontal or vertical hairline rules (`border-t`, `border-b`, `border-y`, `border-l`, `border-r`, `divide-y`, `divide-x`, `<hr>`), or accent indicator bars (`h-[2px]`, `h-[3px]`, `border-l-2`, `border-t-2`) anywhere on the website.** Separate content purely through whitespace, grid rhythm, typography, and subtle tonal surface washes.
 - Never introduce additional brand colours, arbitrary Tailwind colour values, or inline hex values in components.
 
 ### Approved Typography System
