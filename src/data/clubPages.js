@@ -1114,6 +1114,19 @@ const TEAM_ROSTER = [
     quote: "Slot into either flank without drop-off and track runners all the way home.",
     image: PRO_IMAGES.rodrygo,
   },
+  {
+    id: "team-dharshan-arul",
+    firstName: "Dharshan",
+    lastName: "Arul",
+    number: "23",
+    unit: "FORWARDS",
+    role: "Half-Space Forward",
+    foot: "Left",
+    totalGoals: 8,
+    bestMatch: "2G vs Coastal Strikers",
+    quote: "Drift between center-back and fullback, receive on the half-turn, and finish low.",
+    image: PRO_IMAGES.dybala,
+  },
 ].map((spec, index) => buildSquadPlayer({ ...spec, tier: "Team", nation: "India" }, index + 17));
 
 const UNDER19_ROSTER = [
@@ -1409,6 +1422,19 @@ const UNDER19_ROSTER = [
     quote: "Bring direct speed on the flank and run at tired legs immediately.",
     image: PRO_IMAGES.estevao,
   },
+  {
+    id: "u19-23-sriram-velu",
+    firstName: "Sriram",
+    lastName: "Velu",
+    number: "23",
+    unit: "MIDFIELDERS",
+    role: "Attacking Midfielder",
+    foot: "Right",
+    totalGoals: 7,
+    bestMatch: "1G, 2A vs Guindy Colts U19",
+    quote: "Connect the midfield diamond under pressure and slip passes into the wide channels.",
+    image: PRO_IMAGES.rodrygo,
+  },
 ].map((spec, index) => buildSquadPlayer({ ...spec, tier: "Under19" }, index + 39));
 
 const UNDER16_ROSTER = [
@@ -1700,6 +1726,19 @@ const UNDER16_ROSTER = [
     quote: "Hold up play with strength and attack every near-post delivery.",
     image: PRO_IMAGES.richarlison,
   },
+  {
+    id: "u16-23-keshav-selva",
+    firstName: "Keshav",
+    lastName: "Selva",
+    number: "23",
+    unit: "MIDFIELDERS",
+    role: "Wide Playmaker",
+    foot: "Left",
+    totalGoals: 6,
+    bestMatch: "1G, 1A vs Kilpauk U16",
+    quote: "Check inside to create overloads and deliver whipped diagonals toward the back post.",
+    image: PRO_IMAGES.raphinha,
+  },
 ].map((spec, index) => buildSquadPlayer({ ...spec, tier: "Under16" }, index + 61));
 
 const ROSTER_BY_TIER = {
@@ -1713,7 +1752,7 @@ export const SQUAD_DATA = {
     eyebrow: "FIRST TEAM ROSTER • DIVUP5 SEASON 01",
     title: "LOCKED IN FOR NINETY MINUTES.",
     subtitle:
-      "Zero passengers, high-tempo pressing, and clean ball progression — twenty-two squad players ready to cook from the first whistle.",
+      "Zero passengers, high-tempo pressing, and clean ball progression — twenty-three squad players ready to cook from the first whistle.",
   },
   playersOfTheWeek: {
     eyebrow: "01 / PLAYERS OF THE WEEK",
@@ -1761,7 +1800,7 @@ export const SQUAD_DATA = {
   roster: {
     eyebrow: "04 / REGISTERED PLAYERS",
     title: "Squad Directory.",
-    subtitle: "Browse all 22 players across Team, Under19, and Under16.",
+    subtitle: "Browse all 23 players across Team, Under19, and Under16.",
     positions: ["ALL", "GOALKEEPERS", "DEFENDERS", "MIDFIELDERS", "FORWARDS"],
     tiers: ["Team", "Under19", "Under16"],
     byTier: ROSTER_BY_TIER,

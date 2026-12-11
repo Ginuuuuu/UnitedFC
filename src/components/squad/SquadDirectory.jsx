@@ -124,7 +124,7 @@ export function SquadDirectory() {
         })}
       </div>
 
-      {/* Compact 22-Player Grid — Open Transparent Cutouts */}
+      {/* Compact 23-Player Directory — Open Transparent Cutouts With Centered Final Row */}
       <div
         id="squad-directory-panel"
         role="tabpanel"
@@ -145,7 +145,7 @@ export function SquadDirectory() {
               duration: prefersReducedMotion ? 0 : 0.28,
               ease: EASE_EDITORIAL,
             }}
-            className="grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-4 md:grid-cols-6"
+            className="flex flex-wrap justify-center gap-x-4 gap-y-6"
           >
             {tierPlayers.map((player, index) => {
               const playerSlug = getPlayerSlug(player, index);
@@ -156,7 +156,7 @@ export function SquadDirectory() {
                 <Link
                   key={`${activeTier}-${playerSlug}-${index}`}
                   href={`/squad/${playerSlug}`}
-                  className="group block min-w-0 focus:outline-none"
+                  className="group block w-[calc((100%-2rem-1px)/3)] shrink-0 grow-0 min-w-0 focus:outline-none sm:w-[calc((100%-3rem-1px)/4)] md:w-[calc((100%-5rem-1px)/6)]"
                 >
                   <div className="relative aspect-[4/5] w-full pt-3">
                     <div
