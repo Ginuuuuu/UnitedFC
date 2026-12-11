@@ -20,6 +20,7 @@ export default function NewsPage() {
   return (
     <main className="bg-background">
       <SectionTransitionPair
+        overlayTone="secondary"
         firstSection={
           <EditorialPageHero
             word={hero.word}
@@ -28,7 +29,7 @@ export default function NewsPage() {
           />
         }
         secondSection={
-          <section className="bg-primary py-20 text-on-primary md:py-28">
+          <section className="bg-secondary py-20 text-on-primary md:py-28">
             <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
               <RevealBlock className="rounded-[6px] bg-background p-6 text-heading sm:p-10 lg:p-12">
                 <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">

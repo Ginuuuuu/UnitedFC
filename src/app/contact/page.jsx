@@ -18,6 +18,7 @@ export default function ContactPage() {
   return (
     <main className="bg-background">
       <SectionTransitionPair
+        overlayTone="secondary"
         firstSection={
           <EditorialPageHero
             word={hero.word}
@@ -124,7 +125,7 @@ export default function ContactPage() {
       {/* Volunteers Program — Asymmetric Split with 2×2 Role Cards */}
       <section
         id={volunteers.id}
-        className="scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
+        className="scroll-mt-24 bg-secondary py-20 text-on-primary md:py-28"
       >
         <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-16">
           <RevealBlock className="lg:col-span-4">
@@ -151,10 +152,10 @@ export default function ContactPage() {
 
             <a
               href="#contact-channels"
-              className="mt-8 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-background px-7 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] text-primary transition-colors hover:bg-section focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
+              className="mt-8 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
             >
               <span>Apply</span>
-              <ArrowUpRight size={15} className="text-primary" aria-hidden="true" />
+              <ArrowUpRight size={15} className="text-accent" aria-hidden="true" />
             </a>
           </RevealBlock>
 

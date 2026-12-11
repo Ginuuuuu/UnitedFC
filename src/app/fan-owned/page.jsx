@@ -17,6 +17,7 @@ export default function FanOwnedPage() {
   return (
     <main className="bg-background">
       <SectionTransitionPair
+        overlayTone="secondary"
         firstSection={
           <EditorialPageHero
             word={hero.word}
@@ -162,7 +163,7 @@ export default function FanOwnedPage() {
       {/* Section 03: Annual Governance Cadence */}
       <section
         id={governanceCycle.id}
-        className="scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
+        className="scroll-mt-24 bg-secondary py-20 text-on-primary md:py-28"
       >
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">

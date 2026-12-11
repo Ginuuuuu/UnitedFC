@@ -156,6 +156,7 @@ export default function MatchesPage() {
   return (
     <main className="bg-background">
       <SectionTransitionPair
+        overlayTone="secondary"
         firstSection={
           <EditorialPageHero
             word={hero.word}
@@ -173,7 +174,7 @@ export default function MatchesPage() {
             {/* Section 2: Dedicated Past Match Result Section */}
             <section
               id="past-match"
-              className="relative overflow-hidden scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
+              className="relative overflow-hidden scroll-mt-24 bg-secondary py-20 text-on-primary md:py-28"
             >
               <div className="pointer-events-none absolute inset-0 select-none" aria-hidden="true">
                 <Image
@@ -182,9 +183,9 @@ export default function MatchesPage() {
                   fill
                   unoptimized
                   sizes="100vw"
-                  className="object-cover object-[50%_48%] opacity-45"
+                  className="object-cover object-[50%_48%] opacity-48"
                 />
-                <div className="absolute inset-0 bg-linear-to-b from-primary/85 via-primary/35 to-primary/90" />
+                <div className="absolute inset-0 bg-linear-to-b from-secondary/88 via-primary/32 to-secondary/92" />
               </div>
 
               <div className="relative z-10 mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">

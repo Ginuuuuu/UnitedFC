@@ -24,7 +24,7 @@ export function DivupFiveSpotlight() {
 
   return (
     <div
-      className="w-full max-w-[23.5rem] rounded-[6px] bg-primary p-4 text-on-primary shadow-[0_18px_40px_rgba(102,20,42,0.22)] sm:w-[23.5rem] sm:p-4.5"
+      className="w-full max-w-[23.5rem] rounded-[6px] bg-linear-to-br from-primary via-primary to-secondary p-4 text-on-primary shadow-[0_18px_40px_rgba(34,30,30,0.28)] sm:w-[23.5rem] sm:p-4.5"
       aria-label="Active DIVUP 5 ladder tracker"
     >
       <div className="flex items-center justify-between gap-2">
@@ -34,7 +34,7 @@ export function DivupFiveSpotlight() {
 
         <a
           href={`#${DIVUP_STRUCTURE.id}`}
-          className="inline-flex items-center gap-1 rounded-[6px] bg-background/15 px-2 py-0.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-on-primary transition-colors hover:bg-background/25 tabular-nums"
+          className="inline-flex items-center gap-1 rounded-[6px] bg-secondary/75 px-2 py-0.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-on-primary transition-colors hover:bg-secondary tabular-nums"
         >
           <span>{matchesStat} Played</span>
           <ArrowRight size={10} aria-hidden="true" />
@@ -80,8 +80,8 @@ export function DivupFiveSpotlight() {
               className={cn(
                 "cursor-pointer rounded-[6px] py-1.5 text-center font-subheading text-[10px] font-bold uppercase tracking-[0.14em] transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-background",
                 isSelected
-                  ? "bg-background text-primary shadow-[0_4px_12px_rgba(34,30,30,0.16)]"
-                  : "bg-background/15 text-on-primary/80 hover:bg-background/25 hover:text-on-primary",
+                  ? "bg-background text-secondary shadow-[0_4px_12px_rgba(34,30,30,0.2)]"
+                  : "bg-secondary/60 text-on-primary/85 hover:bg-secondary",
               )}
             >
               {shortLabel}

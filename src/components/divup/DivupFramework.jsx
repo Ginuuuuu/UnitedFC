@@ -148,7 +148,7 @@ function DivupPointsSection() {
   return (
     <section
       id={DIVUP_POINTS.id}
-      className="scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
+      className="scroll-mt-24 bg-secondary py-20 text-on-primary md:py-28"
     >
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
@@ -388,7 +388,7 @@ function DivupStatusSummarySection() {
   return (
     <section
       id={DIVUP_ONE_PAGE_SUMMARY.id}
-      className="scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
+      className="scroll-mt-24 bg-secondary py-20 text-on-primary md:py-28"
     >
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
@@ -435,6 +435,7 @@ export function DivupFramework() {
   return (
     <main className="bg-background">
       <SectionTransitionPair
+        overlayTone="secondary"
         firstSection={
           <EditorialPageHero
             word="divup"

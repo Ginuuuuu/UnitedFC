@@ -21,6 +21,7 @@ export default function CommunityPage() {
   return (
     <main className="bg-background">
       <SectionTransitionPair
+        overlayTone="secondary"
         firstSection={
           <EditorialPageHero
             word={hero.word}
@@ -125,7 +126,7 @@ export default function CommunityPage() {
       {/* Mode 2: Private Voting (Secret Ballot Gate & 2×2 Tier Eligibility Cards) */}
       <section
         id={privateSection.id}
-        className="scroll-mt-24 bg-primary py-16 text-on-primary md:py-24"
+        className="scroll-mt-24 bg-secondary py-16 text-on-primary md:py-24"
       >
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
@@ -158,10 +159,10 @@ export default function CommunityPage() {
                 <div className="mt-6">
                   <Link
                     href={ROUTES.JOIN}
-                    className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-background px-8 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] text-primary transition-colors hover:bg-section"
+                    className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90"
                   >
                     <span>Join</span>
-                    <ArrowRight size={15} className="text-primary" aria-hidden="true" />
+                    <ArrowRight size={15} className="text-accent" aria-hidden="true" />
                   </Link>
                 </div>
               </RevealBlock>

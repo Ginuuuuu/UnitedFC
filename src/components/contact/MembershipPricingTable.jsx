@@ -392,7 +392,7 @@ export function MembershipPricingSection() {
   return (
     <section
       id={id}
-      className="relative overflow-hidden scroll-mt-24 bg-primary py-24 text-on-primary md:py-32"
+      className="relative overflow-hidden scroll-mt-24 bg-secondary py-24 text-on-primary md:py-32"
     >
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-[min(100%,860px)] select-none"
@@ -404,13 +404,13 @@ export function MembershipPricingSection() {
           fill
           unoptimized
           sizes="100vw"
-          className="object-cover object-[50%_46%] opacity-45"
+          className="object-cover object-[50%_46%] opacity-48"
         />
-        <div className="absolute inset-0 bg-linear-to-b from-primary/85 via-primary/35 to-primary" />
+        <div className="absolute inset-0 bg-linear-to-b from-secondary/88 via-primary/35 to-secondary" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
-        <RevealBlock className="relative mx-auto mb-10 max-w-3xl rounded-[6px] bg-primary/65 px-6 py-5 text-center backdrop-blur-[2px]">
+        <RevealBlock className="relative mx-auto mb-10 max-w-3xl rounded-[6px] bg-secondary/70 px-6 py-5 text-center backdrop-blur-[2px]">
           <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
             {eyebrow}
           </p>

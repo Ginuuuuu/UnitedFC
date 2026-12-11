@@ -81,6 +81,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
   return (
     <main className="bg-background">
       <SectionTransitionPair
+        overlayTone="secondary"
         firstSection={
           <EditorialPageHero
             word={data.hero.word}
@@ -89,7 +90,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
           />
         }
         secondSection={
-          <section className="w-full bg-primary pt-16 pb-20 md:pt-24 md:pb-28">
+          <section className="w-full bg-secondary pt-16 pb-20 md:pt-24 md:pb-28">
             <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-8 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-10">
               {/* Left Sticky Index & Governance Metadata Card (4px Radius) */}
               <aside className="rounded-[6px] bg-background p-6 text-heading sm:p-7 lg:sticky lg:top-[calc(var(--navbar-height)+1.5rem)] lg:col-span-4 lg:flex lg:max-h-[calc(100svh-var(--navbar-height)-3rem)] lg:flex-col lg:justify-between lg:overflow-y-auto">

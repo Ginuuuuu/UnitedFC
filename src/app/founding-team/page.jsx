@@ -21,6 +21,7 @@ export default function FoundingTeamPage() {
     <main className="bg-background">
       {/* Section 1 Preserved + Section 2 Thesis */}
       <SectionTransitionPair
+        overlayTone="secondary"
         firstSection={
           <EditorialPageHero
             word={hero.word}
@@ -112,7 +113,7 @@ export default function FoundingTeamPage() {
       <FoundingBoardShowcase />
 
       {/* Section 4: Three Operating Wings + Non-Negotiable Standards */}
-      <section className="w-full bg-primary py-24 text-on-primary md:py-32">
+      <section className="w-full bg-secondary py-24 text-on-primary md:py-32">
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           {/* Operating Wings Header */}
           <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-12">
