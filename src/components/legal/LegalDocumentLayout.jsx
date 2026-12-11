@@ -7,12 +7,18 @@ import { EditorialPageHero } from "@/components/layout/EditorialPageHero";
 import { SectionTransitionPair } from "@/components/layout/SectionTransition";
 import { EnomotiaText } from "@/components/ui/EnomotiaText";
 import { COOKIE_CONSENT_EVENT } from "@/data/legal";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function LegalDocumentLayout({ data, showCookieManager = false }) {
+  const prefersReducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const clauseRefs = useRef([]);
 
+  const { lastUpdated, metadata, sidebar, sections, relatedLinks } = data;
+  const lastTitleIdx = sidebar.titleLines.length - 1;
+
   useEffect(() => {
+    clauseRefs.current = clauseRefs.current.slice(0, sections.length);
     let rafId = null;
 
     const updateActiveClause = () => {
@@ -56,21 +62,21 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
         window.cancelAnimationFrame(rafId);
       }
     };
-  }, [data.sections.length]);
+  }, [sections.length]);
 
   const scrollToClause = (idx) => {
     const node = clauseRefs.current[idx];
     if (!node) return;
-    node.scrollIntoView({ behavior: "smooth", block: "start" });
+    node.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
     setActiveIndex(idx);
   };
 
   const openCookiePreferences = () => {
     window.dispatchEvent(new Event(COOKIE_CONSENT_EVENT));
   };
-
-  const { lastUpdated, sidebar, sections, relatedLinks } = data;
-  const lastTitleIdx = sidebar.titleLines.length - 1;
 
   return (
     <main className="bg-background">
@@ -83,16 +89,23 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
           />
         }
         secondSection={
-          <section className="w-full bg-section pt-20 pb-16 md:pt-28 md:pb-24">
-            <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-10 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-10">
-              {/* Left Sticky Column matching editorial Workbench reference */}
-              <aside className="lg:sticky lg:top-[calc(var(--navbar-height)+1.5rem)] lg:col-span-4 lg:flex lg:min-h-[calc(100svh-var(--navbar-height)-3rem)] lg:flex-col lg:justify-between lg:py-4">
+          <section className="w-full bg-surface pt-16 pb-20 md:pt-24 md:pb-28">
+            <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-8 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-10">
+              {/* Left Sticky Index & Governance Metadata Card (4px Radius) */}
+              <aside className="rounded-[6px] bg-background p-6 sm:p-7 lg:sticky lg:top-[calc(var(--navbar-height)+1.5rem)] lg:col-span-4 lg:flex lg:max-h-[calc(100svh-var(--navbar-height)-3rem)] lg:flex-col lg:justify-between lg:overflow-y-auto">
                 <div>
-                  <p className="font-accent text-3xl text-primary sm:text-4xl">
-                    {sidebar.cursiveEyebrow}
-                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-accent text-3xl text-primary sm:text-4xl">
+                      {sidebar.cursiveEyebrow}
+                    </p>
+                    {metadata?.code ? (
+                      <span className="rounded-[6px] bg-section px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text">
+                        {metadata.code}
+                      </span>
+                    ) : null}
+                  </div>
 
-                  <h2 className="mt-4 font-heading text-4xl font-extrabold leading-[0.98] tracking-tight sm:text-5xl xl:text-[3.25rem]">
+                  <h2 className="mt-2.5 font-heading text-3xl font-extrabold leading-[0.98] tracking-tight sm:text-4xl xl:text-[2.5rem]">
                     {sidebar.titleLines.map((line, idx) => (
                       <span
                         key={line}
@@ -103,12 +116,12 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                     ))}
                   </h2>
 
-                  <p className="mt-6 max-w-md font-body text-sm leading-relaxed text-text sm:text-base">
+                  <p className="mt-3 font-body text-xs leading-relaxed text-text sm:text-sm">
                     {sidebar.subtitle}
                   </p>
 
-                  {/* Scroll-synced dash numbered index */}
-                  <nav aria-label="Policy sections" className="mt-10 space-y-3">
+                  {/* Scroll-Synced Clause Index */}
+                  <nav aria-label="Policy sections" className="mt-5 space-y-1">
                     {sections.map((section, idx) => {
                       const isActive = idx === activeIndex;
                       return (
@@ -116,15 +129,16 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                           key={section.number}
                           type="button"
                           onClick={() => scrollToClause(idx)}
-                          className={`flex w-full cursor-pointer items-center gap-3.5 text-left font-body text-xs uppercase tracking-[0.14em] transition-colors duration-300 focus:outline-none sm:text-sm ${
+                          aria-current={isActive ? "location" : undefined}
+                          className={`group flex w-full cursor-pointer items-center gap-3 rounded-[6px] px-2.5 py-1.5 text-left font-body text-xs uppercase tracking-[0.13em] transition-colors duration-200 focus:outline-none ${
                             isActive
-                              ? "font-bold text-heading"
-                              : "font-medium text-text/45 hover:text-text/80"
+                              ? "bg-surface font-bold text-heading"
+                              : "bg-transparent font-medium text-text/70 hover:bg-section hover:text-heading"
                           }`}
                         >
                           <span
-                            className={`shrink-0 tabular-nums transition-colors duration-300 ${
-                              isActive ? "text-primary" : "text-text/45"
+                            className={`shrink-0 tabular-nums transition-colors duration-200 ${
+                              isActive ? "text-primary" : "text-text/50 group-hover:text-primary"
                             }`}
                           >
                             {section.number}
@@ -136,24 +150,68 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                   </nav>
                 </div>
 
-                <div className="mt-10 pt-2">
-                  <div className="mb-4 flex items-center justify-between font-body text-[11px] font-bold uppercase tracking-[0.14em]">
-                    <span className="text-text/70">UPDATED</span>
-                    <span className="text-heading">{lastUpdated}</span>
+                <div className="mt-5">
+                  <div className="rounded-[6px] bg-section p-3.5 sm:p-4">
+                    <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5">
+                      <div>
+                        <dt className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text/75">
+                          UPDATED
+                        </dt>
+                        <dd className="mt-0.5 font-body text-xs font-bold uppercase tracking-[0.08em] text-heading">
+                          {lastUpdated}
+                        </dd>
+                      </div>
+
+                      <div>
+                        <dt className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text/75">
+                          SECTIONS
+                        </dt>
+                        <dd className="mt-0.5 font-body text-xs font-bold uppercase tracking-[0.08em] text-heading tabular-nums">
+                          {String(sections.length).padStart(2, "0")} CLAUSES
+                        </dd>
+                      </div>
+
+                      {metadata?.jurisdiction ? (
+                        <div>
+                          <dt className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text/75">
+                            JURISDICTION
+                          </dt>
+                          <dd className="mt-0.5 font-body text-xs font-semibold text-heading">
+                            {metadata.jurisdiction}
+                          </dd>
+                        </div>
+                      ) : null}
+
+                      {metadata?.deskEmail ? (
+                        <div>
+                          <dt className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text/75">
+                            DATA DESK
+                          </dt>
+                          <dd className="mt-0.5 truncate font-body text-xs font-semibold text-primary">
+                            <a
+                              href={`mailto:${metadata.deskEmail}`}
+                              className="transition-opacity hover:opacity-80 focus:outline-none"
+                            >
+                              {metadata.deskEmail}
+                            </a>
+                          </dd>
+                        </div>
+                      ) : null}
+                    </dl>
                   </div>
 
                   {showCookieManager ? (
                     <button
                       type="button"
                       onClick={openCookiePreferences}
-                      className="mb-4 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
+                      className="mt-3.5 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
                     >
                       <span>Preferences</span>
                       <ArrowRight size={13} className="text-accent" aria-hidden="true" />
                     </button>
                   ) : null}
 
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2">
                     {relatedLinks.map((link) => (
                       <Link
                         key={link.href}
@@ -168,37 +226,54 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                 </div>
               </aside>
 
-              {/* Right Paragraph-Only Legal Clauses Column */}
-              <div className="lg:col-span-8 lg:pt-4">
-                <div className="space-y-4">
-                  {sections.map((section, idx) => (
+              {/* Right Numbered Legal Clause Cards (4px Radius) */}
+              <div className="space-y-5 lg:col-span-8">
+                {sections.map((section, idx) => {
+                  const isActive = idx === activeIndex;
+
+                  return (
                     <article
                       key={section.number}
+                      id={`clause-${section.number}`}
                       ref={(el) => {
                         clauseRefs.current[idx] = el;
                       }}
-                      className="scroll-mt-[calc(var(--navbar-height)+1.5rem)] py-10 first:pt-6 last:pb-16 sm:py-12"
+                      className="scroll-mt-[calc(var(--navbar-height)+1.5rem)] rounded-[6px] bg-background p-6 sm:p-8 md:p-10"
                     >
-                      <h2 className="flex items-baseline gap-4 font-heading text-xl font-bold uppercase tracking-tight text-heading sm:text-2xl">
-                        <span className="font-body text-base font-medium tabular-nums text-text/60 sm:text-lg">
-                          {section.number}
-                        </span>
-                        <span>{section.title}</span>
-                      </h2>
+                      <div className="flex flex-wrap items-start justify-between gap-3 sm:items-center">
+                        <div className="flex min-w-0 flex-1 items-start gap-3.5 sm:items-center">
+                          <span
+                            className={`inline-flex shrink-0 items-center justify-center rounded-[6px] px-2.5 py-1 font-sports text-xl leading-none tracking-wider tabular-nums transition-colors duration-200 sm:text-2xl ${
+                              isActive ? "bg-primary text-on-primary" : "bg-section text-primary"
+                            }`}
+                          >
+                            {section.number}
+                          </span>
+                          <h2 className="font-heading text-xl font-extrabold uppercase tracking-tight text-heading sm:text-2xl">
+                            {section.title}
+                          </h2>
+                        </div>
+
+                        {section.tag ? (
+                          <span className="shrink-0 rounded-[6px] bg-section px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text">
+                            {section.tag}
+                          </span>
+                        ) : null}
+                      </div>
 
                       <div className="mt-5 space-y-4">
                         {section.paragraphs.map((paragraph, pIdx) => (
                           <p
                             key={pIdx}
-                            className="font-body text-sm leading-[1.75] text-text sm:text-[15px]"
+                            className="font-body text-sm leading-[1.78] text-text sm:text-[15px]"
                           >
                             <EnomotiaText text={paragraph} />
                           </p>
                         ))}
                       </div>
                     </article>
-                  ))}
-                </div>
+                  );
+                })}
               </div>
             </div>
           </section>

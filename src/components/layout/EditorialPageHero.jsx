@@ -22,6 +22,7 @@ export function EditorialPageHero({
   scorePlacement = "behind",
   backgroundNumberAriaLabel = "",
   wordClassName = "text-text/80",
+  hideWord = false,
 }) {
   const factor = word.length <= 5 ? word.length * 0.62 : word.length * 0.54;
   const displayWidthStyle = {
@@ -34,72 +35,138 @@ export function EditorialPageHero({
     <section className="flex h-[100svh] w-full flex-col overflow-hidden bg-background pt-[var(--navbar-height)]">
       <div className="mx-auto flex h-full w-full max-w-[var(--container-max)] flex-col justify-between px-[var(--section-padding-x)] pb-8 pt-4 sm:pb-10">
         {splitScore && scorePlacement === "below" ? (
-          <div className="relative flex flex-1 flex-col items-center justify-start overflow-hidden pt-2 sm:pt-4">
-            {/* Large Top Headline Shifted High Over Top Edge of Scores */}
-            <h1
-              className={`relative z-20 w-full select-none whitespace-nowrap text-center font-heading font-semibold lowercase leading-[0.8] tracking-[-0.02em] ${wordClassName}`}
-              style={displayWidthStyle}
-            >
-              {word}
-              {backgroundNumberAriaLabel ? (
-                <span className="sr-only"> — {backgroundNumberAriaLabel}</span>
-              ) : null}
-            </h1>
+          hideWord ? (
+            <div className="relative flex flex-1 items-center justify-center overflow-hidden">
+              <h1 className="sr-only">
+                {word}
+                {backgroundNumberAriaLabel ? ` — ${backgroundNumberAriaLabel}` : ""}
+              </h1>
 
-            {/* Unified 3-Column Scoreboard Centered Vertically & Shifted 15px Up */}
-            <div
-              aria-hidden="true"
-              className="relative z-10 flex w-full flex-1 select-none items-center justify-center"
-            >
-              <div className="grid w-full -translate-y-[15px] grid-cols-3 items-end gap-2 px-2 sm:gap-6 sm:px-8">
-                {/* Left Column: Score 2 with 2-Line Team Name Right Below */}
-                <div className="flex flex-col items-center justify-end text-center">
+              <div
+                aria-hidden="true"
+                className="grid w-full max-w-[82rem] select-none grid-cols-3 gap-x-1 px-1 sm:gap-x-6 sm:px-6"
+              >
+                {/* Row 1: Giant Score Numbers & Hyphen Centered Vertically & Horizontally */}
+                <div className="flex items-center justify-center">
                   <span
-                    className="text-center font-heading font-extrabold leading-[0.78] tracking-tight text-primary/45 tabular-nums"
-                    style={{ fontSize: "clamp(6.5rem, min(25vw, 37svh), 21rem)" }}
+                    className="text-center font-heading font-extrabold leading-[0.78] tracking-tight text-primary tabular-nums"
+                    style={{ fontSize: "clamp(6.25rem, min(32vw, 48svh), 32rem)" }}
                   >
                     {splitScore.leftScore}
                   </span>
-                  <p className="mt-3 font-heading text-xs font-extrabold uppercase leading-snug tracking-[0.14em] text-heading/85 sm:text-sm md:text-base">
+                </div>
+
+                <div className="flex items-center justify-center">
+                  <span
+                    className="text-center font-heading font-extrabold leading-[0.78] tracking-tight text-heading/35"
+                    style={{ fontSize: "clamp(4rem, min(20vw, 32svh), 22rem)" }}
+                  >
+                    -
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-center">
+                  <span
+                    className="text-center font-heading font-extrabold leading-[0.78] tracking-tight text-primary tabular-nums"
+                    style={{ fontSize: "clamp(6.25rem, min(32vw, 48svh), 32rem)" }}
+                  >
+                    {splitScore.rightScore}
+                  </span>
+                </div>
+
+                {/* Row 2: Crisp Team Labels & Match Meta Aligned Cleanly Beneath Scores */}
+                <div className="mt-2 flex flex-col items-center text-center sm:mt-3">
+                  <p className="font-heading text-[11px] font-extrabold uppercase leading-snug tracking-[0.1em] text-heading sm:text-sm sm:tracking-[0.14em] md:text-base">
                     <span className="block">{leftTeamLine1}</span>
                     {leftTeamLine2 ? <span className="block">{leftTeamLine2}</span> : null}
                   </p>
                 </div>
 
-                {/* Center Column: Hyphen + Match Name & Timing Right Below */}
-                <div className="flex flex-col items-center justify-end text-center">
-                  <span
-                    className="font-heading font-extrabold leading-[0.78] tracking-tight text-heading/35"
-                    style={{ fontSize: "clamp(5.5rem, min(18vw, 25svh), 15rem)" }}
-                  >
-                    -
+                <div className="mt-2 flex flex-col items-center text-center leading-snug sm:mt-3">
+                  <span className="font-heading text-[10px] font-extrabold uppercase tracking-[0.1em] text-heading sm:text-xs sm:tracking-[0.14em] md:text-sm">
+                    {splitScore.competition}
                   </span>
-                  <div className="mt-3 flex flex-col items-center leading-snug">
-                    <span className="font-heading text-[11px] font-extrabold uppercase tracking-[0.14em] text-heading sm:text-xs md:text-sm">
-                      {splitScore.competition}
-                    </span>
-                    <span className="mt-0.5 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary sm:text-xs">
-                      {splitScore.timing}
-                    </span>
-                  </div>
+                  <span className="mt-0.5 font-body text-[10px] font-bold uppercase tracking-[0.12em] text-primary sm:text-xs sm:tracking-[0.16em]">
+                    {splitScore.timing}
+                  </span>
                 </div>
 
-                {/* Right Column: Score 1 with 2-Line Team Name Right Below */}
-                <div className="flex flex-col items-center justify-end text-center">
-                  <span
-                    className="text-center font-heading font-extrabold leading-[0.78] tracking-tight text-primary/45 tabular-nums"
-                    style={{ fontSize: "clamp(6.5rem, min(25vw, 37svh), 21rem)" }}
-                  >
-                    {splitScore.rightScore}
-                  </span>
-                  <p className="mt-3 font-heading text-xs font-extrabold uppercase leading-snug tracking-[0.14em] text-heading/85 sm:text-sm md:text-base">
+                <div className="mt-2 flex flex-col items-center text-center sm:mt-3">
+                  <p className="font-heading text-[11px] font-extrabold uppercase leading-snug tracking-[0.1em] text-heading sm:text-sm sm:tracking-[0.14em] md:text-base">
                     <span className="block">{rightTeamLine1}</span>
                     {rightTeamLine2 ? <span className="block">{rightTeamLine2}</span> : null}
                   </p>
                 </div>
               </div>
             </div>
-          </div>
+          ) : (
+            <div className="relative flex flex-1 flex-col items-center justify-start overflow-hidden pt-2 sm:pt-4">
+              {/* Large Top Headline Shifted High Over Top Edge of Scores */}
+              <h1
+                className={`relative z-20 w-full select-none whitespace-nowrap text-center font-heading font-semibold lowercase leading-[0.8] tracking-[-0.02em] ${wordClassName}`}
+                style={displayWidthStyle}
+              >
+                {word}
+                {backgroundNumberAriaLabel ? (
+                  <span className="sr-only"> — {backgroundNumberAriaLabel}</span>
+                ) : null}
+              </h1>
+
+              {/* Unified 3-Column Scoreboard Centered Vertically & Shifted 15px Up */}
+              <div
+                aria-hidden="true"
+                className="relative z-10 flex w-full flex-1 select-none items-center justify-center"
+              >
+                <div className="grid w-full -translate-y-[15px] grid-cols-3 items-end gap-2 px-2 sm:gap-6 sm:px-8">
+                  {/* Left Column: Score 2 with 2-Line Team Name Right Below */}
+                  <div className="flex flex-col items-center justify-end text-center">
+                    <span
+                      className="text-center font-heading font-extrabold leading-[0.78] tracking-tight text-primary/45 tabular-nums"
+                      style={{ fontSize: "clamp(6.5rem, min(25vw, 37svh), 21rem)" }}
+                    >
+                      {splitScore.leftScore}
+                    </span>
+                    <p className="mt-3 font-heading text-xs font-extrabold uppercase leading-snug tracking-[0.14em] text-heading/85 sm:text-sm md:text-base">
+                      <span className="block">{leftTeamLine1}</span>
+                      {leftTeamLine2 ? <span className="block">{leftTeamLine2}</span> : null}
+                    </p>
+                  </div>
+
+                  {/* Center Column: Hyphen + Match Name & Timing Right Below */}
+                  <div className="flex flex-col items-center justify-end text-center">
+                    <span
+                      className="font-heading font-extrabold leading-[0.78] tracking-tight text-heading/35"
+                      style={{ fontSize: "clamp(5.5rem, min(18vw, 25svh), 15rem)" }}
+                    >
+                      -
+                    </span>
+                    <div className="mt-3 flex flex-col items-center leading-snug">
+                      <span className="font-heading text-[11px] font-extrabold uppercase tracking-[0.14em] text-heading sm:text-xs md:text-sm">
+                        {splitScore.competition}
+                      </span>
+                      <span className="mt-0.5 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary sm:text-xs">
+                        {splitScore.timing}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Right Column: Score 1 with 2-Line Team Name Right Below */}
+                  <div className="flex flex-col items-center justify-end text-center">
+                    <span
+                      className="text-center font-heading font-extrabold leading-[0.78] tracking-tight text-primary/45 tabular-nums"
+                      style={{ fontSize: "clamp(6.5rem, min(25vw, 37svh), 21rem)" }}
+                    >
+                      {splitScore.rightScore}
+                    </span>
+                    <p className="mt-3 font-heading text-xs font-extrabold uppercase leading-snug tracking-[0.14em] text-heading/85 sm:text-sm md:text-base">
+                      <span className="block">{rightTeamLine1}</span>
+                      {rightTeamLine2 ? <span className="block">{rightTeamLine2}</span> : null}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )
         ) : (
           <div className="relative flex flex-1 items-center justify-center overflow-hidden">
             {splitScore ? (

@@ -1,4 +1,3 @@
-export { AboutSection } from "./AboutSection";
 export { ClubEcosystemCanvas, ClubEcosystemMobileFlow } from "./ClubEcosystemSection";
 export { ClubVoicesSection } from "./ClubVoicesSection";
 export { HeroSection } from "./HeroSection";

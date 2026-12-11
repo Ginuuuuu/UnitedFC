@@ -12,7 +12,7 @@ export const COOKIE_BANNER_DATA = {
   rejectLabel: "Reject",
   moreLabel: "More",
   lessLabel: "Less",
-  saveLabel: "Save Selection",
+  saveLabel: "Save",
   policyLabel: "Read Cookies Policy",
   categories: [
     {
@@ -38,77 +38,127 @@ export const COOKIE_BANNER_DATA = {
 
 export const COOKIES_PAGE_DATA = {
   lastUpdated: "DECEMBER 2026",
+  metadata: {
+    code: "UTFC-CK-2026",
+    steward: "United Thamizhagam FC & ENOMOTIA",
+    jurisdiction: "Chennai, Tamil Nadu",
+    deskEmail: "hello@unitedfc.club",
+  },
   sidebar: {
     cursiveEyebrow: "/ Cookies Charter",
     titleLines: ["Transparent", "club", "telemetry."],
     subtitle:
-      "We run zero ad-network trackers. Browser storage exists strictly for navigation reliability, club filters, and optional matchday analytics.",
+      "We run zero ad-network trackers. Browser storage exists strictly for navigation reliability, club filters, ballot session safety, and optional matchday analytics.",
   },
   hero: {
     word: "cookies",
     description:
-      "How United Thamizhagam FC handles browser storage, session integrity, and supporter privacy across every club touchpoint.",
+      "How United Thamizhagam FC handles browser storage, session integrity, supporter voting states, and digital privacy across every club touchpoint.",
     bullets: [
       "Zero ad-network retargeting trackers",
       "Transparent essential vs optional controls",
-      "Instant preference updates anytime",
+      "Zero checkout cookies while gateway is deferred",
     ],
   },
   sections: [
     {
       number: "01",
+      tag: "Governance",
       title: "WHO IS RESPONSIBLE",
       paragraphs: [
-        "United Thamizhagam FC (operated by ENOMOTIA at Chennai Grassroots Complex, Tamil Nadu 600001) maintains the United Thamizhagam FC website strictly as a club and competition information platform.",
-        "Questions about browser storage, cookie choices, or club digital governance can be directed to hello@unitedfc.club.",
+        "United Thamizhagam FC (operated operationally alongside ENOMOTIA at Chennai Grassroots Complex, Tamil Nadu 600001) maintains this website strictly as a supporter, competition, and club governance information platform.",
+        "Unlike commercial media portals, this domain does not monetize supporter attention through behavioral ad networks or affiliate tracking cookies. Digital stewardship is routed cleanly through functional club desks rather than opaque third-party brokers.",
+        "Any question regarding browser storage, local state keys, or consent logging can be directed to hello@unitedfc.club.",
       ],
     },
     {
       number: "02",
+      tag: "Essential",
       title: "STRICTLY NECESSARY STORAGE",
       paragraphs: [
-        "Essential browser storage runs automatically to keep core website navigation, routing state, and Club Desk form submissions reliable across desktop and mobile sessions.",
-        "Your explicit cookie consent selection is stored locally inside your browser under the key unitedfc_cookie_consent so the bottom-right notice remembers your choice without repeatedly interrupting your reading.",
+        "Essential browser storage runs automatically to preserve core route transitions, form validation, anti-spam safeguards, and Contact Desk routing across desktop and mobile sessions.",
+        "Your explicit cookie consent choice is saved locally inside your browser under the key unitedfc_cookie_consent so the preferences notice remembers your selection without repeatedly interrupting match-log or policy reading.",
+        "Disabling essential storage inside browser developer tools may prevent preference dialogs or submission state notices from functioning reliably.",
       ],
     },
     {
       number: "03",
+      tag: "Preferences",
       title: "FUNCTIONAL CLUB PREFERENCES",
       paragraphs: [
-        "When preference storage is permitted, the website remembers non-identifying interface selections such as positional unit filters in the First Team Directory and active competition pillars across the DIVUP pages.",
-        "These local entries contain zero names, emails, or personal identifiers and never track activity outside United Thamizhagam FC pages.",
+        "When preference storage is permitted, the website remembers non-identifying interface choices such as positional unit filters in the First Team Directory, active DIVUP competition governance tabs, and reading state across news dispatches.",
+        "Local preference entries may also recall your selected provisional membership tier when navigating from the tier comparison table into the pre-launch interest registration desk.",
+        "These local entries contain zero personal names, residential addresses, or cross-site identifiers and never follow your activity outside United Thamizhagam FC pages.",
       ],
     },
     {
       number: "04",
+      tag: "Telemetry",
       title: "MATCHDAY ANALYTICS TELEMETRY",
       paragraphs: [
-        "If you accept optional analytics, aggregated traffic measurements record overall page load health, match-log readership trends, and navigation flow across fixtures and news dispatches.",
-        "United Thamizhagam FC never builds behavioral advertising profiles, never deploys third-party ad-network pixels, and never sells visitor metrics to data brokers.",
+        "If you opt in to optional analytics, aggregated operational measurements record overall page load health, viewport layout stability, match-log readership trends, and navigation flow across fixtures and club announcements.",
+        "These aggregate signals help the club operations team prepare bandwidth and server stability ahead of open trial windows and ten-match DIVUP fixture releases.",
+        "United Thamizhagam FC never builds cross-domain behavioral profiles, never deploys third-party ad-network pixels, and never sells or rents supporter traffic metrics.",
       ],
     },
     {
       number: "05",
-      title: "EXTERNAL SOCIAL CHANNELS",
+      tag: "Ballot Integrity",
+      title: "SUPPORTER POLLS & BALLOT SESSIONS",
       paragraphs: [
-        "Links leading to United Thamizhagam FC social channels including X, LinkedIn, Instagram, and Facebook navigate directly to external services operated by independent providers.",
-        "Those external platforms set their own cookies only once you leave the United Thamizhagam FC domain and are governed entirely by their own privacy and cookie policies.",
+        "Public community suggestion polls on the Community Voting page record your chosen suggestion locally in your browser so live community tallies display accurately without forcing account creation or personal login cookies.",
+        "When private secret ballots open for verified paying tiers (Super Fan, Member, and Super Member), eligibility verification and ballot casting will rely strictly on essential cryptographic session tokens rather than analytics or marketing cookies.",
+        "Individual ballot selections are never linked to advertising identifiers or exposed through client-side tracking scripts.",
       ],
     },
     {
       number: "06",
-      title: "STORAGE LIFESPAN & RETENTION",
+      tag: "Payments",
+      title: "DEFERRED CHECKOUT & GATEWAY BOUNDARY",
       paragraphs: [
-        "Session-level preference states clear automatically when your browser window closes, while your stored cookie consent decision remains saved locally for up to twelve months unless reset sooner.",
-        "Aggregated operational page telemetry is periodically rotated and never persists personal IP logs alongside browser preferences.",
+        "United Thamizhagam FC is establishing its registered legal entity, dedicated club banking, and merchant payment gateway onboarding directly before accepting paid supporter memberships online.",
+        "While live payment collection remains switched off, zero third-party card processor, wallet checkout, or merchant fraud-scoring cookies are loaded onto your browser.",
+        "Once verified payment infrastructure activates, any gateway session cookies will load exclusively inside the isolated checkout flow and will be documented clearly in an updated edition of this charter.",
       ],
     },
     {
       number: "07",
-      title: "MANAGING YOUR PREFERENCES",
+      tag: "External Links",
+      title: "EXTERNAL SOCIAL & PARTNER CHANNELS",
       paragraphs: [
-        "You can accept, reject optional storage, or customize individual categories anytime using the Cookie Preferences control panel on this website.",
-        "You may also clear or block browser storage completely inside your browser security settings at any point without losing access to public club dispatches or fixtures.",
+        "Links leading to United Thamizhagam FC social channels including X, LinkedIn, Instagram, and Facebook, as well as the external ENOMOTIA website, navigate directly to independent domains operated by separate organizations.",
+        "United Thamizhagam FC does not embed invisible social-network follow pixels or background retargeting scripts on club pages.",
+        "External providers set their own cookies only after you choose to leave the United Thamizhagam FC domain and are governed entirely by their respective privacy and cookie charters.",
+      ],
+    },
+    {
+      number: "08",
+      tag: "Retention",
+      title: "STORAGE LIFESPAN & ROTATION",
+      paragraphs: [
+        "Transient session interface states clear automatically when you close your browser tab or session, while your saved consent decision under unitedfc_cookie_consent remains stored locally for up to twelve months unless reset earlier.",
+        "Aggregated operational page telemetry is periodically rotated on a rolling cycle and never pairs persistent IP logs with local club interface preferences.",
+        "Local public poll markers remain strictly inside your own device storage until cleared via browser settings.",
+      ],
+    },
+    {
+      number: "09",
+      tag: "Browser Controls",
+      title: "BROWSER SETTINGS & PRIVACY SIGNALS",
+      paragraphs: [
+        "You may block, inspect, or delete cookies and localStorage entries at any time inside your browser privacy and security settings, or browse using private/incognito sessions that clear storage upon exit.",
+        "Where supported by your browser, United Thamizhagam FC honors default non-tracking preferences by keeping optional analytics disabled until you actively choose to accept them.",
+        "Rejecting optional storage never restricts access to public fixtures, squad directories, DIVUP tables, or news dispatches.",
+      ],
+    },
+    {
+      number: "10",
+      tag: "Controls",
+      title: "MANAGING PREFERENCES & REVISIONS",
+      paragraphs: [
+        "You can accept all categories, reject optional storage, or toggle individual preference and analytics switches at any moment using the Cookie Preferences panel accessible via the Preferences button on this page.",
+        "Material updates to browser storage practices—such as the future activation of secret-ballot session tokens or verified payment gateway cookies—will update the revision stamp shown in this charter.",
+        "For assistance auditing or clearing stored club preferences, write directly to hello@unitedfc.club.",
       ],
     },
   ],
@@ -120,85 +170,137 @@ export const COOKIES_PAGE_DATA = {
 
 export const PRIVACY_PAGE_DATA = {
   lastUpdated: "DECEMBER 2026",
+  metadata: {
+    code: "UTFC-PR-2026",
+    steward: "United Thamizhagam FC & ENOMOTIA",
+    jurisdiction: "Chennai, Tamil Nadu",
+    deskEmail: "hello@unitedfc.club",
+  },
   sidebar: {
     cursiveEyebrow: "/ Privacy Charter",
     titleLines: ["Protecting", "player & club", "records."],
     subtitle:
-      "We safeguard trialist details, matchday volunteers, and first-team telemetry — collecting strictly what keeps football operations moving.",
+      "We safeguard trialist medical clearances, supporter secret ballots, matchday volunteers, and first-team records — collecting strictly what keeps football operations honest.",
   },
   hero: {
     word: "privacy",
     description:
-      "Protecting player records, trial applicant details, volunteer information, and supporter communications across United Thamizhagam FC.",
+      "Protecting player records, trialist medical consent, supporter ballot secrecy, volunteer rosters, and club communications across United Thamizhagam FC.",
     bullets: [
       "Trial & volunteer data used strictly for ops",
-      "U-18 guardian verification safeguard",
-      "Direct deletion & access desk",
+      "Strict supporter secret-ballot confidentiality",
+      "U-18 guardian verification & medical isolation",
     ],
   },
   sections: [
     {
       number: "01",
-      title: "WHO IS RESPONSIBLE",
+      tag: "Governance",
+      title: "DATA CONTROLLER & ROLE-BASED GOVERNANCE",
       paragraphs: [
-        "ENOMOTIA and United Thamizhagam FC operate this website and oversee all personal records submitted through club applications, volunteer rosters, fixture inquiries, and matchday updates.",
-        "You can reach the club data desk at any time regarding your records via hello@unitedfc.club.",
+        "United Thamizhagam FC, supported operationally by ENOMOTIA from Chennai Grassroots Complex, Tamil Nadu 600001, acts as steward for personal records submitted through open trial notices, volunteer registrations, membership interest forms, and matchday inquiries.",
+        "Inbound club communications are structured around four transparent role-based desks—Sponsorship (sponsorship@unitedfc.club), Membership (membership@unitedfc.club), Players (players@unitedfc.club), and Volunteers (volunteers@unitedfc.club)—so named officers can transition cleanly without exposing supporter records across unrelated teams.",
+        "General data protection queries, access requests, and consent withdrawals are coordinated centrally through hello@unitedfc.club.",
       ],
     },
     {
       number: "02",
-      title: "WHAT THIS WEBSITE RECORDS",
+      tag: "Data Minimization",
+      title: "PUBLIC BROWSING & MINIMAL RECORDING",
       paragraphs: [
-        "Browsing public United Thamizhagam FC pages requires no account creation. When consented, only aggregated traffic patterns, viewport compatibility metrics, and basic navigation performance are evaluated to keep matchday pages fast.",
-        "United Thamizhagam FC does not collect financial card numbers on this site, does not sell supporter records, and does not share mailing lists with third-party advertisers.",
+        "Reading United Thamizhagam FC squad profiles, DIVUP tables, transparency report stubs, and club dispatches requires zero account creation or personal sign-in.",
+        "When optional telemetry is accepted, only aggregate page-health indicators and device-viewport metrics are reviewed so matchday schedules load cleanly on mobile and desktop networks.",
+        "United Thamizhagam FC never rents supporter mailing lists, never sells member contact books, and never monetizes visitor records through third-party data brokers.",
       ],
     },
     {
       number: "03",
-      title: "OPEN TRIAL APPLICATIONS",
+      tag: "Membership",
+      title: "MEMBERSHIP INTENT & DEFERRED PAYMENTS",
       paragraphs: [
-        "When you submit a trial inquiry through the Contact Us desk, United Thamizhagam FC collects your full name, email address, preferred playing role, and brief sporting background.",
-        "These details are reviewed exclusively by technical scouting leads to schedule upcoming ten-match cycle assessment slots and communicate ground timings in Chennai.",
+        "When you select a provisional membership tier (Fan, Super Fan, Member, or Super Member) on the Join or Contact desks, United Thamizhagam FC collects only your name, email address, chosen tier label, and optional introductory note.",
+        "Because official club entity registration, dedicated club banking, and merchant payment gateway onboarding remain in progress directly with the club, online card numbers, UPI credentials, and bank account details are neither requested nor stored on this website.",
+        "Registering tier interest creates an invitation queue for verified onboarding once official payment infrastructure launches—never an automatic financial deduction.",
       ],
     },
     {
       number: "04",
-      title: "MATCHDAY VOLUNTEER CREWS",
+      tag: "Ballot Secrecy",
+      title: "SUPPORTER BALLOT CONFIDENTIALITY",
       paragraphs: [
-        "Volunteers registering for Touchline Operations, Media & Reels, Stats Logging, or Fan Zone Hosting share contact details used strictly for fixture briefings, pitchside accreditation, and matchday scheduling.",
-        "Volunteer records are never repurposed for commercial outreach outside official United Thamizhagam FC match operations.",
+        "Open public suggestion polls (such as crest, kit, and matchday programme feedback) count anonymous community preferences without attaching individual names or building supporter voting dossiers.",
+        "Once private secret ballots launch for verified voting tiers (Super Fan, Member, and Super Member), eligibility validation is architecturally separated from ballot tally storage so no club officer, founder, or technical operator can inspect how any named supporter voted.",
+        "Only aggregated final quorum counts and winning resolutions are published in club governance logs and the Annual Transparency Report—individual voting histories are never disclosed, leaked, or shared.",
       ],
     },
     {
       number: "05",
-      title: "PLAYER PROFILES & DIVUP RECORDS",
+      tag: "Trials",
+      title: "OPEN TRIAL APPLICATIONS & MERIT SCOUTING",
       paragraphs: [
-        "Active first-team players registered under United Thamizhagam FC sporting governance appear publicly with their club name, squad number, tactical role, and verified DIVUP competition indicators.",
-        "Private residential addresses, personal contact numbers, and medical clearance documents remain offline inside restricted club administration records and are never displayed publicly.",
+        "Footballers contacting the Players desk for upcoming open trial cycles provide their full name, contact email or phone number, preferred tactical position, age bracket, and brief playing history.",
+        "Following completion of the inaugural 150-applicant trial intake, subsequent merit-trial inquiries are reviewed exclusively by technical scouting and coaching leads to assign pitch assessment slots across upcoming ten-match DIVUP cycles.",
+        "Trial contact details are never shared with outside player agents or commercial academies without your explicit written authorization.",
       ],
     },
     {
       number: "06",
-      title: "MATCHDAY PHOTOGRAPHY & REELS",
+      tag: "Safety & Consent",
+      title: "TRIALIST SAFETY, MEDICAL CONSENT & U-18 SAFEGUARDS",
       paragraphs: [
-        "Public fixtures, open trial scrimmages, and club training sessions at Chennai Grassroots Complex may be photographed or filmed for editorial match logs and documentary archives.",
-        "Any player, attendee, or visiting opponent requesting removal of a specific photograph or video clip may contact hello@unitedfc.club with the fixture date for prompt action.",
+        "Prior to stepping onto the pitch for any assessment match or training block, shortlisted trialists provide self-certified physical fitness confirmation, known allergy or medical alert disclosures, and an active emergency next-of-kin contact.",
+        "Medical readiness declarations, pitchside injury reports, and concussion-protocol notes are treated as strictly confidential health records: they remain isolated inside restricted offline club administration files accessible solely to designated medical/safety leads and are never uploaded to public web servers.",
+        "Applicants under eighteen years of age participating in youth or U-18/U-16 assessments must supply verified parent or legal guardian written consent and reachable emergency contact verification before participating in any on-pitch activity.",
       ],
     },
     {
       number: "07",
-      title: "YOUTH SAFEGUARDS & RETENTION",
+      tag: "Volunteers",
+      title: "MATCHDAY VOLUNTEER CREWS & ACCREDITATION",
       paragraphs: [
-        "Applicants under eighteen years of age participating in United Thamizhagam FC trials must provide verified parental or guardian emergency contact clearance prior to stepping onto the pitch.",
-        "Trial submissions, friendly fixture requests, and volunteer notes are retained strictly for the active ten-match cycle or competitive season and purged once operational use concludes.",
+        "Supporters registering for Touchline & Match Operations, Media & Reels, Stats & Performance Logging, or Community Fan Zone Hosting share contact details, skill preferences, and fixture availability.",
+        "These records are used exclusively to issue pre-match crew briefings 48 hours before kickoff, coordinate pitchside safety accreditation, and manage matchday logistics at Chennai venues.",
+        "Volunteer rosters are never repurposed for unrelated promotional campaigns outside official United Thamizhagam FC operations.",
       ],
     },
     {
       number: "08",
-      title: "YOUR RIGHTS & DELETION DESK",
+      tag: "Club Records",
+      title: "PLAYER PROFILES & DIVUP LEDGERS",
       paragraphs: [
-        "You hold full rights to request a summary of any personal information held by United Thamizhagam FC, request factual corrections to squad or inquiry records, or request permanent erasure of your submissions.",
-        "Send any access, update, or deletion request directly to hello@unitedfc.club for human review within fourteen business days.",
+        "Registered first-team players competing under United Thamizhagam FC sporting governance appear in public match logs and the First Team Directory with their club name, squad number, tactical role, and verified DIVUP performance indicators (appearances, goals, assists, and disciplinary tallies).",
+        "Private residential addresses, personal telephone numbers, identity verification numbers, and offline medical clearances remain strictly confidential inside restricted administration records and are never published on club pages.",
+        "Verified squad members may request factual updates or biographical corrections at any time through the Players desk.",
+      ],
+    },
+    {
+      number: "09",
+      tag: "Media Rights",
+      title: "MATCHDAY PHOTOGRAPHY, REELS & TAKEDOWN CONSENT",
+      paragraphs: [
+        "Public fixtures, open trial scrimmages, and official training sessions at Chennai Grassroots Complex may be photographed or filmed for match highlights, documentary reels, and Project 2047 club archives.",
+        "Notice of matchday filming is posted at pitch entry points and in pre-match crew briefings so attendees, trialists, and visiting opponents understand photography takes place in public sporting zones.",
+        "Any player, volunteer, parent/guardian, or supporter requesting removal or blurring of a specific photograph or video clip may write to hello@unitedfc.club with the fixture date and description for prompt, respectful action.",
+      ],
+    },
+    {
+      number: "10",
+      tag: "Security",
+      title: "ACCESS ISOLATION & RETENTION SCHEDULE",
+      paragraphs: [
+        "United Thamizhagam FC enforces least-privilege access across club desks so scouting leads view trial inquiries, volunteer coordinators view crew rosters, and medical/safety records stay segmented offline.",
+        "All digital form submissions travel over encrypted HTTPS transport, while unsuccessful trial logs, seasonal friendly inquiries, and expired volunteer sheets are purged once their active ten-match cycle or competitive season concludes.",
+        "Governance audit summaries and Annual Transparency Report totals retain only non-identifying aggregate figures required for supporter accountability.",
+      ],
+    },
+    {
+      number: "11",
+      tag: "Your Rights",
+      title: "ACCESS, CORRECTION & ERASURE DESK",
+      paragraphs: [
+        "You retain complete rights to request a copy of personal records held by United Thamizhagam FC, correct inaccurate squad, volunteer, or inquiry entries, withdraw optional media or trial consent, and request permanent deletion of your submissions.",
+        "Where applicable under Indian digital personal data protection standards, withdrawal of consent is honored promptly without affecting prior verified match records required for official competition integrity.",
+        "Submit any access, correction, or erasure request directly to hello@unitedfc.club for documented human review within fourteen business days.",
       ],
     },
   ],
@@ -210,85 +312,137 @@ export const PRIVACY_PAGE_DATA = {
 
 export const TERMS_PAGE_DATA = {
   lastUpdated: "DECEMBER 2026",
+  metadata: {
+    code: "UTFC-TM-2026",
+    steward: "United Thamizhagam FC & ENOMOTIA",
+    jurisdiction: "Chennai, Tamil Nadu",
+    deskEmail: "hello@unitedfc.club",
+  },
   sidebar: {
     cursiveEyebrow: "/ Club Governance",
     titleLines: ["One rulebook", "from pitch to", "digital."],
     subtitle:
-      "Clear expectations governing open merit trials, Chennai Grassroots Complex ground conduct, volunteer crews, and official United Thamizhagam FC assets.",
+      "Clear standards governing 100% fan-owned governance, secret ballots, open merit trials, trialist safety & consent, Chennai ground conduct, and club intellectual property.",
   },
   hero: {
     word: "terms",
     description:
-      "Rules of engagement covering website usage, open squad trial eligibility, matchday ground conduct, and United Thamizhagam FC brand assets.",
+      "Rules of engagement covering fan-owned governance, supporter ballot integrity, open trial eligibility and safety consent, Chennai ground conduct, and club IP.",
     bullets: [
       "Merit-only open trial & DIVUP standards",
-      "Chennai Grassroots Complex code of conduct",
-      "Crest, photography & editorial IP rights",
+      "Trialist safety, medical consent & ground conduct",
+      "Crest, Project 2047 & editorial IP protections",
     ],
   },
   sections: [
     {
       number: "01",
-      title: "ACCEPTANCE OF CLUB TERMS",
+      tag: "Governance",
+      title: "ACCEPTANCE & FAN-OWNED CHARTER",
       paragraphs: [
-        "By accessing the United Thamizhagam FC website, submitting trial or volunteer forms, arranging exhibition matches, or attending home fixtures hosted by United Thamizhagam FC (ENOMOTIA), you agree to comply with these Terms of Service.",
-        "If you disagree with any part of these standards, please refrain from submitting operational registrations or utilizing proprietary club materials.",
+        "By accessing the United Thamizhagam FC website, expressing membership interest, casting public polls or member ballots, applying for open trials or volunteer crews, or attending fixtures operated by United Thamizhagam FC (backed operationally with ENOMOTIA), you agree to abide by these Terms of Service.",
+        "United Thamizhagam FC is structured around a 100% fan-owned grassroots constitution: no private shareholder may sell, relocate, or extract commercial dividends from the club, and club resources remain dedicated to Chennai football operations.",
+        "If you do not accept any provision of these terms, please refrain from submitting operational registrations, attending club trial grounds, or reproducing club intellectual property.",
       ],
     },
     {
       number: "02",
-      title: "OPEN TRIAL ELIGIBILITY & SELECTION",
+      tag: "Membership",
+      title: "PROVISIONAL TIERS & DEFERRED CHECKOUT",
       paragraphs: [
-        "Submitting an open trial registration enters your profile for assessment scheduling across upcoming ten-match DIVUP cycles and never guarantees selection into the final 22-player first-team roster.",
-        "United Thamizhagam FC operates strictly on merit-only sporting criteria with zero paid trial entry fees or roster buy-ins.",
+        "The four membership tiers displayed across this platform—Fan (Free), Super Fan (₹300/year), Member (₹15,000 × 2/year), and Super Member (₹50,000/year)—represent the club's provisional draft governance policy and are explicitly flagged as awaiting final legal-entity adoption rather than final endorsement by ENOMOTIA.",
+        "No live online payments, dues, or recurring charges are processed until the club completes legal entity incorporation, dedicated club banking, and verified merchant payment gateway onboarding.",
+        "Submitting a tier selection through the Join or Contact desks records non-binding expression of interest only; paid membership benefits, ballot access, and election standing activate strictly upon future verified enrollment.",
       ],
     },
     {
       number: "03",
-      title: "PHYSICAL FITNESS & GEAR STANDARDS",
+      tag: "Ballots",
+      title: "SUPPORTER VOTING & BALLOT CONFIDENTIALITY",
       paragraphs: [
-        "All trialists, registered squad players, and visiting opposition athletes confirm they are medically fit for full-contact 11-a-side football before entering the pitch.",
-        "Proper molded cleats suited to turf conditions and regulation shin guards are mandatory for every training block, assessment match, and official fixture.",
+        "Open community polls are provided in good faith for creative and matchday suggestions without conferring binding governance authority, whereas future private secret ballots govern club leadership elections and constitutional proposals across eligible paying tiers (Super Fan voting rights; Member election standing after a repeat payment cycle; Super Member immediate election standing).",
+        "Every eligible supporter receives strictly one secret ballot per qualifying vote: automated voting scripts, duplicate identity manipulation, vote buying, or coercive campaigning inside club channels result in immediate ballot disqualification and membership suspension.",
+        "United Thamizhagam FC commits to strict ballot confidentiality—publishing verified quorum outcomes and Year 01 Annual Transparency Report accounts openly while keeping every individual supporter's secret ballot strictly private.",
       ],
     },
     {
       number: "04",
-      title: "GROUND CONDUCT & ZERO TOLERANCE",
+      tag: "Merit Trials",
+      title: "OPEN TRIAL ELIGIBILITY & MERIT SELECTION",
       paragraphs: [
-        "Supporters, visiting teams, volunteers, and players at Chennai Grassroots Complex must maintain unconditional respect toward match referees, touchline staff, and opponents.",
-        "Verbal abuse, discriminatory language, violent conduct, or unauthorized pitch encroachment results in immediate removal from club grounds and permanent matchday bans.",
+        "Submitting a trial application enters a candidate for technical review across upcoming open assessment windows (following the inaugural 150-applicant trial cycle) and never guarantees invitation to pitch assessments or final inclusion on the 22-player first-team squad.",
+        "United Thamizhagam FC operates strictly on merit-only sporting criteria—judging conditioning, tactical discipline, attitude, and match performance without paid trial entry fees, roster buy-ins, or personal favoritism.",
+        "Selection decisions made by the Sporting Director, coaching staff, and founding football operations panel are final.",
       ],
     },
     {
       number: "05",
-      title: "FIXTURES & WEATHER RESCHEDULING",
+      tag: "Safety & Consent",
+      title: "TRIALIST SAFETY, MEDICAL CONSENT & GEAR",
       paragraphs: [
-        "Published match kickoff times, DIVUP standings previews, and open trial dates remain subject to adjustment due to monsoon weather, turf drainage safety, or competition board rulings.",
-        "Visiting captains and shortlisted trialists receive direct club desk notice whenever ground conditions require rescheduling.",
+        "Full-contact 11-a-side football carries inherent physical risks including sprains, collisions, and surface abrasions; by attending any United Thamizhagam FC trial, training session, or friendly fixture, all trialists, squad athletes, and visiting opponents expressly assume ordinary sporting risk and warrant that they are medically fit to compete.",
+        "Molded cleats suited to turf conditions, regulation shin guards, and honest pre-session disclosure of recent concussions or acute injuries are mandatory prior to entering the pitch; athletes under eighteen must deliver verified parent or legal guardian signed consent and emergency contact clearance before participating.",
+        "Match officials, coaches, and touchline operations staff hold absolute authority to remove or rest any participant exhibiting suspected concussion, heat exhaustion, or unsafe tackle conduct without appeal.",
       ],
     },
     {
       number: "06",
-      title: "VOLUNTEER BRIEFINGS & OPERATIONS",
+      tag: "DIVUP Rules",
+      title: "DIVUP MATCH INTEGRITY & RESCHEDULING",
       paragraphs: [
-        "Matchday volunteers agree to follow technical-zone safety boundaries, media guidelines, and pre-match crew briefings issued 48 hours prior to kickoff.",
-        "Volunteering provides genuine sports-operations involvement and club community access without establishing salaried employment unless governed by a separate signed agreement.",
+        "DIVUP operates as an internal five-division (DIVUP5 through DIVUP1), ten-match-per-season progression framework toward CFA Fourth Division readiness—not an externally sanctioned association league. Every qualifying 11-a-side friendly must be designated before kickoff, and all ten matches must be completed without retroactive score edits or early graduation.",
+        "Published kickoff schedules, trial slots, and venue allocations at Chennai Grassroots Complex remain subject to adjustment due to monsoon rain, turf drainage safety, daylight limits, or opponent availability.",
+        "Visiting captains, match officials, and shortlisted trialists receive direct Club Desk notice whenever weather or ground conditions require rescheduling.",
       ],
     },
     {
       number: "07",
-      title: "INTELLECTUAL PROPERTY & CREST",
+      tag: "Conduct",
+      title: "GROUND CONDUCT & ZERO TOLERANCE",
       paragraphs: [
-        "All United Thamizhagam FC emblems, wordmarks, Project 2047 heritage materials, photography, and editorial copy, alongside the ENOMOTIA wordmark, belong exclusively to their respective owners.",
-        "Non-commercial supporter sharing with proper attribution is welcomed, whereas unauthorized merchandise printing, counterfeit ticketing, or false partnership claims are strictly prohibited.",
+        "Supporters, trialists, visiting squads, and volunteers attending Chennai Grassroots Complex or any away venue under the United Thamizhagam FC banner must uphold unconditional respect toward referees, opponents, touchline crews, and neighborhood residents.",
+        "Caste, religious, linguistic, gender, or racial slurs, verbal intimidation, violent conduct, unauthorized pitch encroachment, and alcohol or banned-substance possession on match grounds trigger immediate ejection and permanent club bans.",
+        "Visiting teams and supporters agree to keep equipment zones clear and follow touchline safety steward directions from warm-up through full-time.",
       ],
     },
     {
       number: "08",
-      title: "GOVERNING LAW & FORMAL NOTICES",
+      tag: "Volunteers",
+      title: "VOLUNTEER BRIEFINGS & OPERATIONS",
       paragraphs: [
-        "United Thamizhagam FC publishes match logs and squad statistics in good faith following post-match verification, without warranty regarding real-time third-party delays.",
-        "These terms are governed by the laws of India with jurisdiction in Chennai, Tamil Nadu, and formal notices may be sent to hello@unitedfc.club.",
+        "Accredited matchday volunteers agree to respect technical-zone boundaries, referee hospitality norms, accurate stats-logging discipline, and pre-match crew briefings issued 48 hours prior to kickoff.",
+        "Content captured on club cameras or official media shifts during volunteer duty forms part of the official club archive so players and supporters receive consistent editorial coverage.",
+        "Volunteering provides authentic grassroots sports-operations participation and community access without creating salaried employment, agency authority, or financial liability unless set forth in a separate signed agreement.",
+      ],
+    },
+    {
+      number: "09",
+      tag: "Intellectual Property",
+      title: "CREST, BRAND & INTELLECTUAL PROPERTY",
+      paragraphs: [
+        "All United Thamizhagam FC trademarks, crest artwork (including the Nilgiri Tahr and Sikku Kolam visual identity), Project 2047 heritage materials, DIVUP documentation, matchday photography, reels, and editorial copy—alongside the ENOMOTIA wordmark and brand assets—remain the exclusive intellectual property of their respective owners.",
+        "Supporters and community journalists are warmly welcome to share unedited match logs, news links, and club photography for non-commercial commentary with clear United Thamizhagam FC attribution.",
+        "Printing unauthorized merchandise, selling counterfeit match passes, scraping squad data for commercial betting feeds, training third-party commercial AI models on club media without license, or misrepresenting commercial sponsorship or endorsement is strictly prohibited.",
+      ],
+    },
+    {
+      number: "10",
+      tag: "Liability",
+      title: "RECORD ACCURACY & LIABILITY BOUNDARIES",
+      paragraphs: [
+        "United Thamizhagam FC publishes squad appearances, goalscorers, yellow/red card logs, and DIVUP points totals in good faith following post-match verification, without warranty against temporary clerical updates or network outages.",
+        "To the fullest extent permitted by applicable law, neither United Thamizhagam FC nor ENOMOTIA shall be liable for indirect or incidental damages arising from temporary website downtime, external social-platform interruptions, or weather-driven fixture postponements.",
+        "Nothing in these terms limits statutory personal rights or non-waivable obligations under Indian law.",
+      ],
+    },
+    {
+      number: "11",
+      tag: "Jurisdiction",
+      title: "AMENDMENTS, GOVERNING LAW & NOTICES",
+      paragraphs: [
+        "As United Thamizhagam FC transitions from provisional draft policies into its formal registered supporter entity, updated editions of these Terms of Service will publish on this page with an updated revision stamp and clear notice in club dispatches.",
+        "These Terms of Service are governed by and construed in accordance with the laws of India, with exclusive jurisdiction vested in the competent courts of Chennai, Tamil Nadu.",
+        "Formal legal notices, intellectual property inquiries, takedown requests, and governance correspondence should be delivered in writing to hello@unitedfc.club.",
       ],
     },
   ],

@@ -33,7 +33,7 @@ export function ClubVoicesSection() {
       aria-label="Club squad testimonials"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="flex min-h-[82svh] w-full flex-col items-center justify-center bg-background px-[var(--section-padding-x)] py-20"
+      className="relative z-20 flex min-h-[82svh] w-full flex-col items-center justify-center bg-section px-[var(--section-padding-x)] py-20"
     >
       <div className="mx-auto w-full max-w-4xl">
         <AnimatePresence mode="wait">
@@ -45,7 +45,7 @@ export function ClubVoicesSection() {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center justify-center gap-10 md:flex-row md:gap-16"
           >
-            {/* Left: Transparent studio PNG portrait blending cleanly into warm ivory background */}
+            {/* Left: Transparent studio PNG portrait blending cleanly into soft blush background */}
             <div className="relative aspect-[3/4] w-[220px] shrink-0 sm:w-[270px] [mask-image:radial-gradient(ellipse_86%_90%_at_50%_42%,black_64%,transparent_100%)]">
               <Image
                 src={current.image}

@@ -158,25 +158,27 @@ export function SquadDirectory() {
                   href={`/squad/${playerSlug}`}
                   className="group block min-w-0 focus:outline-none"
                 >
-                  <div
-                    className="relative aspect-[4/5] w-full overflow-hidden"
-                    style={PORTRAIT_EDGE_MASK_STYLE}
-                  >
-                    {player.image ? (
-                      <Image
-                        src={player.image}
-                        alt={`${player.name} — #${plainNumber} ${player.role}`}
-                        fill
-                        unoptimized
-                        sizes="(max-width: 640px) 30vw, (max-width: 768px) 22vw, 15vw"
-                        className={cn(
-                          "origin-bottom object-contain object-bottom",
-                          prefersReducedMotion
-                            ? ""
-                            : "transition-transform duration-300 group-hover:scale-[1.04] group-focus-visible:scale-[1.04]",
-                        )}
-                      />
-                    ) : null}
+                  <div className="relative aspect-[4/5] w-full pt-3">
+                    <div
+                      className={cn(
+                        "relative h-full w-full origin-bottom",
+                        prefersReducedMotion
+                          ? ""
+                          : "transition-transform duration-300 group-hover:scale-[1.04] group-focus-visible:scale-[1.04]",
+                      )}
+                      style={PORTRAIT_EDGE_MASK_STYLE}
+                    >
+                      {player.image ? (
+                        <Image
+                          src={player.image}
+                          alt={`${player.name} — #${plainNumber} ${player.role}`}
+                          fill
+                          unoptimized
+                          sizes="(max-width: 640px) 30vw, (max-width: 768px) 22vw, 15vw"
+                          className="object-contain object-bottom"
+                        />
+                      ) : null}
+                    </div>
                   </div>
 
                   <div className="mt-2 min-w-0">

@@ -89,7 +89,7 @@ export function CookieConsent() {
   return (
     <aside
       aria-label="Cookie preferences notice"
-      className="fixed bottom-4 right-4 z-[260] w-[calc(100vw-2rem)] max-w-[400px] rounded-lg bg-section p-5 shadow-[0_24px_60px_rgba(34,30,30,0.18)] sm:bottom-6 sm:right-6 sm:p-6"
+      className="fixed bottom-4 right-4 z-[260] w-[calc(100vw-2rem)] max-w-[400px] rounded-[6px] bg-section p-5 shadow-[0_24px_60px_rgba(34,30,30,0.18)] sm:bottom-6 sm:right-6 sm:p-6"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2">
@@ -181,7 +181,7 @@ export function CookieConsent() {
           onClick={() =>
             persistChoice(expanded ? preferences : { preferences: true, analytics: true })
           }
-          className="flex-1 cursor-pointer rounded-md bg-primary px-3.5 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
+          className="flex-1 cursor-pointer rounded-[6px] bg-primary px-3.5 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
         >
           {expanded ? COOKIE_BANNER_DATA.saveLabel : COOKIE_BANNER_DATA.acceptLabel}
         </button>
@@ -189,7 +189,7 @@ export function CookieConsent() {
         <button
           type="button"
           onClick={() => persistChoice({ preferences: false, analytics: false })}
-          className="flex-1 cursor-pointer rounded-md bg-surface px-3.5 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-heading transition-colors hover:text-primary focus:outline-none"
+          className="flex-1 cursor-pointer rounded-[6px] bg-surface px-3.5 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-heading transition-colors hover:text-primary focus:outline-none"
         >
           {COOKIE_BANNER_DATA.rejectLabel}
         </button>

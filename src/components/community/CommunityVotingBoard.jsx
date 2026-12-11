@@ -1,10 +1,8 @@
 "use client";
 
-import { ArrowRight, Check, Lock } from "lucide-react";
-import Link from "next/link";
+import { Check } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { RevealBlock } from "@/components/ui/MotionPrimitives";
-import { ROUTES } from "@/constants";
 import { COMMUNITY_VOTING_DATA } from "@/data/community";
 import { cn } from "@/lib/utils";
 
@@ -33,20 +31,30 @@ function getServerVotesSnapshot() {
   return EMPTY_SNAPSHOT;
 }
 
+function parseVotesSnapshot(rawSnapshot) {
+  try {
+    const parsed = JSON.parse(rawSnapshot);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      return parsed;
+    }
+    return {};
+  } catch {
+    return {};
+  }
+}
+
 export function CommunityVotingBoard() {
-  const { publicSection, privateSection } = COMMUNITY_VOTING_DATA;
+  const { publicSection } = COMMUNITY_VOTING_DATA;
   const rawVotes = useSyncExternalStore(
     subscribeToVotes,
     getClientVotesSnapshot,
     getServerVotesSnapshot,
   );
 
-  let selectedVotes = {};
-  try {
-    selectedVotes = JSON.parse(rawVotes);
-  } catch {
-    selectedVotes = {};
-  }
+  const selectedVotes = parseVotesSnapshot(rawVotes);
+  const votedPollCount = publicSection.polls.filter((poll) =>
+    Boolean(selectedVotes[poll.id]),
+  ).length;
 
   const castPublicVote = (pollId, optionId) => {
     const next = { ...selectedVotes, [pollId]: optionId };
@@ -59,197 +67,163 @@ export function CommunityVotingBoard() {
   };
 
   return (
-    <>
-      {/* Mode 1: Public Voting — Pure Interactive Typographic Tallies (Zero Option Boxes / Progress Lines) */}
-      <section className="bg-section py-20 md:py-28">
-        <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
-          <RevealBlock className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                {publicSection.eyebrow}
-              </p>
-              <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
-                {publicSection.title}
-              </h2>
-            </div>
+    <section className="bg-section py-20 md:py-28">
+      <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
+        <RevealBlock className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+              {publicSection.eyebrow}
+            </p>
+            <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
+              {publicSection.title}
+            </h2>
+          </div>
 
-            <p className="font-body text-sm leading-relaxed text-text sm:text-base lg:col-span-5 lg:col-start-8">
+          <div className="space-y-4 lg:col-span-5 lg:col-start-8">
+            <p className="font-body text-sm leading-relaxed text-text sm:text-base">
               {publicSection.subtitle}
             </p>
-          </RevealBlock>
-
-          <div className="mt-16 grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-20">
-            {publicSection.polls.map((poll, pollIdx) => {
-              const userChoice = selectedVotes[poll.id] ?? null;
-              const totalVotes = poll.options.reduce(
-                (sum, opt) => sum + opt.votes + (userChoice === opt.id ? 1 : 0),
-                0,
-              );
-
-              return (
-                <RevealBlock key={poll.id} delay={pollIdx * 0.06}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
-                      {poll.topic}
-                    </p>
-                    <span className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-text">
-                      {totalVotes} total votes • Tap to vote
-                    </span>
-                  </div>
-
-                  <h3 className="mt-3 font-heading text-2xl font-extrabold leading-snug text-heading sm:text-3xl">
-                    {poll.question}
-                  </h3>
-
-                  <div className="mt-8 space-y-6">
-                    {poll.options.map((option, optIdx) => {
-                      const isChosen = userChoice === option.id;
-                      const count = option.votes + (isChosen ? 1 : 0);
-                      const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
-
-                      return (
-                        <button
-                          key={option.id}
-                          type="button"
-                          onClick={() => castPublicVote(poll.id, option.id)}
-                          aria-pressed={isChosen}
-                          className="group flex w-full cursor-pointer items-baseline justify-between gap-6 py-1 text-left transition-opacity focus:outline-none"
-                        >
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-baseline gap-3">
-                              <span
-                                className={cn(
-                                  "font-sports text-xl leading-none tracking-wider",
-                                  isChosen
-                                    ? "text-primary"
-                                    : "text-text/60 group-hover:text-primary",
-                                )}
-                              >
-                                {String(optIdx + 1).padStart(2, "0")}
-                              </span>
-                              <span
-                                className={cn(
-                                  "font-heading text-lg font-bold leading-snug transition-colors sm:text-xl",
-                                  isChosen
-                                    ? "text-primary"
-                                    : "text-heading group-hover:text-primary",
-                                )}
-                              >
-                                {option.label}
-                              </span>
-                            </div>
-
-                            <div className="mt-1.5 flex items-center gap-3 pl-8 font-body text-xs text-text">
-                              <span>{count} supporter votes</span>
-                              {isChosen ? (
-                                <span className="inline-flex items-center gap-1 font-bold uppercase tracking-[0.14em] text-primary">
-                                  <Check size={12} strokeWidth={2.5} aria-hidden="true" />
-                                  Your Vote
-                                </span>
-                              ) : null}
-                            </div>
-                          </div>
-
-                          <span
-                            className={cn(
-                              "shrink-0 font-sports text-4xl leading-none tracking-wide tabular-nums transition-colors sm:text-5xl",
-                              isChosen
-                                ? "text-primary"
-                                : "text-heading/45 group-hover:text-primary",
-                            )}
-                          >
-                            {pct}%
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </RevealBlock>
-              );
-            })}
+            <p className="inline-flex items-center rounded-[6px] bg-background px-3.5 py-2 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary tabular-nums">
+              {votedPollCount} of {publicSection.polls.length} Open Polls Voted
+            </p>
           </div>
-        </div>
-      </section>
+        </RevealBlock>
 
-      {/* Mode 2: Private Voting (Secret Ballot Gated by Membership Tier) — Asymmetric 12-Col Open Layout */}
-      <section className="bg-surface py-20 md:py-28">
-        <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
-          <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* Left Sticky Explanation + Lock Status (Zero Box Wrapper) */}
-            <div className="lg:sticky lg:top-28 lg:col-span-5">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                {privateSection.eyebrow}
-              </p>
-              <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
-                {privateSection.title}
-              </h2>
-              <p className="mt-5 font-body text-sm leading-relaxed text-text sm:text-base">
-                {privateSection.subtitle}
-              </p>
+        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
+          {publicSection.polls.map((poll, pollIdx) => {
+            const userChoice = selectedVotes[poll.id] ?? null;
+            const totalVotes = poll.options.reduce(
+              (sum, opt) => sum + opt.votes + (userChoice === opt.id ? 1 : 0),
+              0,
+            );
 
-              <div className="mt-8 space-y-2">
-                <div className="flex items-center gap-2 text-primary">
-                  <Lock size={15} aria-hidden="true" />
-                  <span className="font-body text-[11px] font-bold uppercase tracking-[0.18em]">
-                    {privateSection.gateStatus.label}
-                  </span>
-                </div>
-                <p className="font-body text-sm leading-relaxed text-heading/85">
-                  {privateSection.gateStatus.detail}
-                </p>
-              </div>
-
-              <div className="mt-10">
-                <Link
-                  href={ROUTES.JOIN}
-                  className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90"
-                >
-                  <span>Join</span>
-                  <ArrowRight size={15} className="text-accent" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Open 2×2 Tier Eligibility Typography Grid (Zero Horizontal Bars / Card Boxes) */}
-            <div className="grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
-              {privateSection.eligibilityTiers.map((row) => (
-                <div key={row.tier}>
-                  <p className="font-sports text-4xl leading-none tracking-wide text-primary sm:text-5xl">
-                    {row.cost}
-                  </p>
-                  <h3 className="mt-3 font-heading text-2xl font-extrabold text-heading">
-                    {row.tier}
-                  </h3>
-
-                  <dl className="mt-4 space-y-3">
-                    <div>
-                      <dt className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text">
-                        Private Ballot
-                      </dt>
-                      <dd
+            return (
+              <RevealBlock key={poll.id} delay={pollIdx * 0.05} className="h-full">
+                <article className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 sm:p-8">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                        {poll.topic}
+                      </p>
+                      <span
                         className={cn(
-                          "mt-0.5 font-body text-sm font-semibold",
-                          row.eligible ? "text-primary" : "text-heading/75",
+                          "rounded-[6px] px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.14em]",
+                          userChoice ? "bg-primary text-on-primary" : "bg-section text-heading/80",
                         )}
                       >
-                        {row.voteAccess}
-                      </dd>
+                        {userChoice ? "Voted" : poll.statusLabel}
+                      </span>
                     </div>
-                    <div>
-                      <dt className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text">
-                        Election Standing
-                      </dt>
-                      <dd className="mt-0.5 font-body text-sm leading-snug text-heading">
-                        {row.electionAccess}
-                      </dd>
+
+                    <h3 className="mt-4 font-heading text-2xl font-extrabold leading-snug text-heading sm:text-[1.7rem]">
+                      {poll.question}
+                    </h3>
+
+                    {poll.context ? (
+                      <p className="mt-2 font-body text-sm leading-relaxed text-text">
+                        {poll.context}
+                      </p>
+                    ) : null}
+
+                    <div className="mt-7 space-y-3">
+                      {poll.options.map((option, optIdx) => {
+                        const isChosen = userChoice === option.id;
+                        const count = option.votes + (isChosen ? 1 : 0);
+                        const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+
+                        return (
+                          <button
+                            key={option.id}
+                            type="button"
+                            onClick={() => castPublicVote(poll.id, option.id)}
+                            aria-pressed={isChosen}
+                            className={cn(
+                              "group relative flex w-full cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-[6px] p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-5 sm:py-4",
+                              isChosen
+                                ? "bg-surface text-heading"
+                                : "bg-section/70 text-heading hover:bg-surface/60",
+                            )}
+                          >
+                            <span
+                              aria-hidden="true"
+                              style={{ width: `${pct}%` }}
+                              className={cn(
+                                "pointer-events-none absolute inset-y-0 left-0 transition-all duration-500 ease-out",
+                                isChosen ? "bg-accent/35" : "bg-surface/55",
+                              )}
+                            />
+
+                            <div className="relative z-10 flex min-w-0 flex-1 items-start gap-3.5">
+                              <span
+                                className={cn(
+                                  "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] font-sports text-base leading-none tracking-wider transition-colors",
+                                  isChosen
+                                    ? "bg-primary text-on-primary"
+                                    : "bg-background text-heading/75 group-hover:text-primary",
+                                )}
+                              >
+                                {isChosen ? (
+                                  <Check size={14} strokeWidth={2.5} aria-hidden="true" />
+                                ) : (
+                                  String(optIdx + 1).padStart(2, "0")
+                                )}
+                              </span>
+
+                              <div className="min-w-0 flex-1">
+                                <span
+                                  className={cn(
+                                    "block font-heading text-base font-bold leading-snug transition-colors sm:text-lg",
+                                    isChosen
+                                      ? "text-primary"
+                                      : "text-heading group-hover:text-primary",
+                                  )}
+                                >
+                                  {option.label}
+                                </span>
+
+                                <div className="mt-1.5 flex flex-wrap items-center gap-2 font-body text-xs text-text">
+                                  <span className="tabular-nums">{count} supporter votes</span>
+                                  {isChosen ? (
+                                    <span className="inline-flex items-center rounded-[6px] bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
+                                      Your Vote
+                                    </span>
+                                  ) : null}
+                                </div>
+                              </div>
+                            </div>
+
+                            <span
+                              className={cn(
+                                "relative z-10 shrink-0 pl-2 text-right font-sports text-3xl leading-none tracking-wide tabular-nums transition-colors sm:text-4xl",
+                                isChosen
+                                  ? "text-primary"
+                                  : "text-heading/55 group-hover:text-primary",
+                              )}
+                            >
+                              {pct}%
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
-                  </dl>
-                </div>
-              ))}
-            </div>
-          </RevealBlock>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-2 pt-1 font-body text-xs text-text">
+                    <span>
+                      {userChoice
+                        ? "Tap another option anytime to switch your tally."
+                        : "Tap any option card to record your live vote."}
+                    </span>
+                    <span className="font-semibold uppercase tracking-[0.12em] text-heading/85 tabular-nums">
+                      {totalVotes} total votes
+                    </span>
+                  </div>
+                </article>
+              </RevealBlock>
+            );
+          })}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

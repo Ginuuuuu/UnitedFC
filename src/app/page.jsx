@@ -1,5 +1,4 @@
 import {
-  AboutSection,
   ClubVoicesSection,
   HeroSection,
   JourneySection,
@@ -26,9 +25,8 @@ export default function HomePage() {
       <QuoteBannerSection />
       <StatsSection />
       <SquadShowcaseSection />
-      <AboutSection />
-      <JourneySection />
       <ClubVoicesSection />
+      <JourneySection />
       <SponsorMarqueeSection />
     </main>
   );

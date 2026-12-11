@@ -5,21 +5,21 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { EnomotiaText } from "@/components/ui/EnomotiaText";
 import { RevealBlock } from "@/components/ui/MotionPrimitives";
-import { FOUNDING_TEAM_DATA } from "@/data/clubPages";
+import { FOUNDING_TEAM_DATA } from "@/data/foundingTeam";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 
 function FounderDossierContent({ member }) {
   return (
     <div>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="font-body text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
           SEAT {member.index} / 07
         </span>
         <span
           className={cn(
-            "font-body text-[11px] font-semibold uppercase tracking-[0.16em]",
-            member.isTba ? "text-primary" : "text-text",
+            "rounded-[6px] px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.16em]",
+            member.isTba ? "bg-background/80 text-text" : "bg-primary text-on-primary",
           )}
         >
           {member.wing ?? member.category}
@@ -34,8 +34,32 @@ function FounderDossierContent({ member }) {
         <EnomotiaText text={member.role} />
       </p>
 
-      <div className="mt-6 pt-2">
-        <p className="font-body text-[11px] font-bold uppercase tracking-[0.16em] text-heading/80">
+      {member.desk || member.status ? (
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {member.desk ? (
+            <div className="rounded-[6px] bg-background/80 px-3.5 py-2.5">
+              <p className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+                Desk Scope
+              </p>
+              <p className="mt-1 font-body text-xs font-semibold text-heading">{member.desk}</p>
+            </div>
+          ) : null}
+          {member.status ? (
+            <div className="rounded-[6px] bg-background/80 px-3.5 py-2.5">
+              <p className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+                Seat Status
+              </p>
+              <p className="mt-1 font-body text-xs font-semibold text-heading">
+                {member.status}
+                {member.tenure ? ` • ${member.tenure}` : ""}
+              </p>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="mt-6">
+        <p className="font-body text-[11px] font-bold uppercase tracking-[0.16em] text-heading/85">
           {member.focus}
         </p>
         <p className="mt-3 font-body text-sm leading-relaxed text-text sm:text-base">
@@ -44,7 +68,7 @@ function FounderDossierContent({ member }) {
       </div>
 
       {member.mandates?.length ? (
-        <div className="mt-6 pt-2">
+        <div className="mt-6">
           <p className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
             Core Ownership
           </p>
@@ -56,6 +80,26 @@ function FounderDossierContent({ member }) {
                 </span>
                 <span>
                   <EnomotiaText text={mandate} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {member.deliverables?.length ? (
+        <div className="mt-6 rounded-[6px] bg-background/80 p-4">
+          <p className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+            Operational Deliverables
+          </p>
+          <ul className="mt-3 space-y-2 font-body text-xs leading-relaxed text-heading/90">
+            {member.deliverables.map((deliverable) => (
+              <li key={deliverable} className="flex items-start gap-2.5">
+                <span className="font-bold text-primary" aria-hidden="true">
+                  +
+                </span>
+                <span>
+                  <EnomotiaText text={deliverable} />
                 </span>
               </li>
             ))}
@@ -80,7 +124,9 @@ export function FoundingBoardShowcase() {
   const currentMember =
     visibleMembers.find((member) => member.index === activeIndex) ?? visibleMembers[0];
 
-  const currentPos = visibleMembers.findIndex((member) => member.index === currentMember.index);
+  const currentPos = currentMember
+    ? visibleMembers.findIndex((member) => member.index === currentMember.index)
+    : 0;
 
   const handleCategoryChange = (category) => {
     setActiveCategory(category);
@@ -99,11 +145,15 @@ export function FoundingBoardShowcase() {
     setActiveIndex(visibleMembers[nextPos].index);
   };
 
+  if (!currentMember) {
+    return null;
+  }
+
   return (
     <section id="founders-board" className="scroll-mt-24 bg-background py-24 md:py-32">
       <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
-        {/* Header + Filter Bar */}
-        <RevealBlock className="flex flex-col justify-between gap-8 pb-8 lg:flex-row lg:items-end">
+        {/* Header + Crisp Category Filter Tabs */}
+        <RevealBlock className="flex flex-col justify-between gap-8 pb-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
               {leaders.eyebrow}
@@ -118,7 +168,7 @@ export function FoundingBoardShowcase() {
 
           <div
             role="tablist"
-            aria-label="Filter founding team by wing"
+            aria-label="Filter founding team by seat status"
             className="flex flex-wrap items-center gap-2"
           >
             {leaders.categories.map((category) => {
@@ -131,10 +181,10 @@ export function FoundingBoardShowcase() {
                   aria-selected={isSelected}
                   onClick={() => handleCategoryChange(category)}
                   className={cn(
-                    "cursor-pointer rounded-full px-4 py-2 font-body text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none",
+                    "cursor-pointer whitespace-nowrap rounded-full px-4 py-2 font-body text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none",
                     isSelected
                       ? "bg-primary text-on-primary"
-                      : "bg-section/65 text-text hover:text-heading",
+                      : "bg-section text-text hover:bg-surface/75 hover:text-heading",
                   )}
                 >
                   {category}
@@ -145,9 +195,9 @@ export function FoundingBoardShowcase() {
         </RevealBlock>
 
         {/* Master-Detail Asymmetric 12-Column Split */}
-        <div className="mt-4 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left Rail: Interactive 8-Founder Ledger */}
-          <div className="space-y-2 lg:col-span-7">
+        <div className="mt-2 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left Rail: Clickable 7-Seat Cards */}
+          <div className="space-y-3 lg:col-span-7">
             {visibleMembers.map((member) => {
               const isSelected = currentMember.index === member.index;
 
@@ -158,8 +208,8 @@ export function FoundingBoardShowcase() {
                     onClick={() => setActiveIndex(member.index)}
                     aria-expanded={isSelected}
                     className={cn(
-                      "group flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-5 text-left transition-colors focus:outline-none",
-                      isSelected ? "bg-surface/55" : "bg-transparent hover:bg-surface/30",
+                      "group flex w-full cursor-pointer items-center justify-between gap-4 rounded-[6px] px-5 py-5 text-left transition-colors focus:outline-none",
+                      isSelected ? "bg-surface" : "bg-section hover:bg-surface/65",
                     )}
                   >
                     <div className="grid flex-1 grid-cols-[2.75rem_1fr] items-baseline gap-4 sm:grid-cols-[3.5rem_1fr]">
@@ -173,11 +223,11 @@ export function FoundingBoardShowcase() {
                       </span>
 
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <div className="flex flex-wrap items-center gap-2.5">
                           <h3
                             className={cn(
                               "font-heading text-xl font-bold sm:text-2xl",
-                              member.isTba ? "text-heading/65" : "text-heading",
+                              member.isTba ? "text-heading/70" : "text-heading",
                             )}
                           >
                             {member.name}
@@ -185,18 +235,26 @@ export function FoundingBoardShowcase() {
                           {member.badge ? (
                             <span
                               className={cn(
-                                "font-body text-[11px] font-bold uppercase tracking-[0.16em]",
-                                member.isTba ? "text-text" : "text-primary",
+                                "rounded-[6px] px-2.5 py-0.5 font-body text-[10px] font-bold uppercase tracking-[0.14em]",
+                                member.isTba
+                                  ? "bg-background/80 text-text"
+                                  : "bg-primary text-on-primary",
                               )}
                             >
-                              • {member.badge}
+                              {member.badge}
                             </span>
                           ) : null}
                         </div>
 
-                        <p className="mt-1 font-body text-xs font-semibold uppercase tracking-[0.14em] text-text">
+                        <p className="mt-1.5 font-body text-xs font-semibold uppercase tracking-[0.14em] text-text">
                           {member.role}
                         </p>
+
+                        {member.desk ? (
+                          <p className="mt-1.5 font-body text-xs text-heading/80">
+                            {member.wing} • {member.desk}
+                          </p>
+                        ) : null}
                       </div>
                     </div>
 
@@ -208,7 +266,7 @@ export function FoundingBoardShowcase() {
                           "hidden transition-transform duration-200 lg:block",
                           isSelected
                             ? "translate-x-0 opacity-100"
-                            : "-translate-x-1 opacity-40 group-hover:translate-x-0 group-hover:opacity-100",
+                            : "-translate-x-1 opacity-45 group-hover:translate-x-0 group-hover:opacity-100",
                         )}
                       />
                       <ChevronDown
@@ -222,9 +280,9 @@ export function FoundingBoardShowcase() {
                     </span>
                   </button>
 
-                  {/* Mobile / Tablet Inline Disclosure */}
+                  {/* Mobile / Tablet Inline Disclosure Card */}
                   {isSelected ? (
-                    <div className="bg-surface/40 px-4 py-5 lg:hidden">
+                    <div className="mt-2 rounded-[6px] bg-surface/75 p-5 lg:hidden">
                       <FounderDossierContent member={member} />
                     </div>
                   ) : null}
@@ -233,15 +291,15 @@ export function FoundingBoardShowcase() {
             })}
           </div>
 
-          {/* Right Rail: Sticky Active Founder Dossier (Desktop) */}
+          {/* Right Rail: Sticky Active Founder Dossier Card (Desktop) */}
           <aside
             aria-live="polite"
-            className="hidden pt-2 lg:sticky lg:top-28 lg:col-span-5 lg:block"
+            className="hidden rounded-[6px] bg-surface p-7 lg:sticky lg:top-28 lg:col-span-5 lg:block lg:max-h-[calc(100svh-8.5rem)] lg:overflow-y-auto xl:p-8"
           >
             {prefersReducedMotion ? (
               <FounderDossierContent member={currentMember} />
             ) : (
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={currentMember.index}
                   initial={{ opacity: 0, y: 12 }}
@@ -255,17 +313,18 @@ export function FoundingBoardShowcase() {
             )}
 
             {/* Sequential Founder Navigation */}
-            <div className="mt-8 flex items-center justify-between pt-4">
+            <div className="mt-7 flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => handleStep(-1)}
-                className="inline-flex cursor-pointer items-center gap-2 font-body text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:text-primary focus:outline-none"
+                aria-label="Previous founding seat"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-[6px] bg-background px-4 py-2.5 font-body text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <ArrowLeft size={14} aria-hidden="true" />
-                <span>Previous</span>
+                <span>Prev</span>
               </button>
 
-              <span className="font-sports text-xl tracking-wider text-text">
+              <span className="font-sports text-xl tracking-wider text-heading tabular-nums">
                 {String(currentPos + 1).padStart(2, "0")} /{" "}
                 {String(visibleMembers.length).padStart(2, "0")}
               </span>
@@ -273,7 +332,8 @@ export function FoundingBoardShowcase() {
               <button
                 type="button"
                 onClick={() => handleStep(1)}
-                className="inline-flex cursor-pointer items-center gap-2 font-body text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:text-primary focus:outline-none"
+                aria-label="Next founding seat"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-[6px] bg-background px-4 py-2.5 font-body text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <span>Next</span>
                 <ArrowRight size={14} aria-hidden="true" />

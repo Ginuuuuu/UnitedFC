@@ -3,7 +3,7 @@
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { CONTACT_DATA } from "@/data/clubPages";
+import { CONTACT_DATA } from "@/data/contact";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
@@ -18,6 +18,10 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
   const nameInputRef = useRef(null);
+
+  const activeDesk =
+    CONTACT_DATA.desks.items.find((item) => item.routeValue === track) ??
+    CONTACT_DATA.desks.items[0];
 
   useEffect(() => {
     const handleTrackSelect = (event) => {
@@ -37,6 +41,11 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
 
       setSubmitted(false);
       setTrack("Membership");
+      window.dispatchEvent(
+        new CustomEvent("unitedfc:track-changed", {
+          detail: { track: "Membership" },
+        }),
+      );
       setSelectedMembership({
         name: detail.name,
         priceLabel: detail.priceLabel,
@@ -116,7 +125,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
 
   if (submitted) {
     return (
-      <div className="pt-4">
+      <div className="rounded-[6px] bg-background p-6 sm:p-8">
         <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary">
           <Check size={18} aria-hidden="true" />
         </div>
@@ -127,19 +136,32 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
           Received, {name.trim()}. Respect.
         </h3>
         <p className="mt-3 max-w-xl font-body text-sm leading-relaxed text-text sm:text-base">
-          Your <span className="text-heading">{track}</span>
+          Your <span className="font-semibold text-heading">{track}</span>
           {selectedMembership && track === "Membership" ? (
-            <span className="text-primary"> ({selectedMembership.name})</span>
+            <span className="font-semibold text-primary"> ({selectedMembership.name})</span>
           ) : null}{" "}
-          note has been queued for our role-based {track.toLowerCase()} desk ({email.trim()}).
+          note has been queued for our role-based {track.toLowerCase()} desk ({activeDesk?.email})
+          with reply contact {email.trim()}.
         </p>
+
+        {activeDesk ? (
+          <div className="mt-5 rounded-[6px] bg-section px-4 py-3">
+            <p className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+              Desk Target &amp; SLA
+            </p>
+            <p className="mt-1 font-body text-xs font-semibold text-heading">
+              {activeDesk.deskName} &bull; {activeDesk.sla}
+            </p>
+          </div>
+        ) : null}
+
         <button
           type="button"
           onClick={() => {
             setSubmitted(false);
             setMessage("");
           }}
-          className="mt-7 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
+          className="mt-7 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Reset
         </button>
@@ -148,17 +170,22 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="pt-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-6">
-        <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-heading">
-          Direct Dispatch Form
-        </p>
-        <p className="font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-text">
-          Response SLA • 24–48 HRS
+    <form onSubmit={handleSubmit} noValidate className="rounded-[6px] bg-background p-6 sm:p-8">
+      <div className="flex flex-wrap items-start justify-between gap-3 pb-6">
+        <div>
+          <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-heading">
+            Direct Dispatch Form
+          </p>
+          {activeDesk ? (
+            <p className="mt-1 font-body text-xs font-medium text-primary">{activeDesk.email}</p>
+          ) : null}
+        </div>
+        <p className="rounded-[6px] bg-section px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
+          SLA &bull; {activeDesk?.sla ?? "24–48 HRS"}
         </p>
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-5">
         {/* Custom Dedicated UI-Flowing Track Selector */}
         <div ref={dropdownRef} className="relative">
           <label
@@ -174,8 +201,8 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
             aria-haspopup="listbox"
             aria-expanded={dropdownOpen}
             onClick={() => setDropdownOpen((prev) => !prev)}
-            className={`mt-2 flex w-full cursor-pointer items-center justify-between rounded-md px-4 py-3 text-left font-body text-sm text-heading transition-colors focus:outline-none ${
-              dropdownOpen ? "bg-background" : "bg-background/85 hover:bg-background"
+            className={`mt-2 flex w-full cursor-pointer items-center justify-between rounded-[6px] px-4 py-3 text-left font-body text-sm text-heading transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+              dropdownOpen ? "bg-surface/75" : "bg-section hover:bg-surface/60"
             }`}
           >
             <span id="contact-track-value">{track}</span>
@@ -197,7 +224,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute left-0 right-0 top-full z-30 mt-1.5 rounded-md bg-background py-1 shadow-[0_20px_50px_rgba(34,30,30,0.16)]"
+                className="absolute left-0 right-0 top-full z-30 mt-1.5 rounded-[6px] bg-background py-1 shadow-[0_20px_50px_rgba(34,30,30,0.16)]"
               >
                 {CONTACT_DATA.tracks.map((option) => {
                   const selected = option === track;
@@ -217,7 +244,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
                         className={`flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left font-body text-sm transition-colors focus:outline-none ${
                           selected
                             ? "bg-surface font-semibold text-primary"
-                            : "text-heading/90 hover:bg-surface/70 hover:text-heading"
+                            : "text-heading/90 hover:bg-section hover:text-heading"
                         }`}
                       >
                         <span>{option}</span>
@@ -233,7 +260,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
           </AnimatePresence>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label
               htmlFor="contact-name"
@@ -248,7 +275,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder="Full Name"
-              className="mt-2 w-full rounded-md bg-background/85 px-4 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-background focus:outline-none"
+              className="mt-2 w-full rounded-[6px] bg-section px-4 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-surface/65 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             />
           </div>
 
@@ -265,13 +292,13 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="you@domain.com"
-              className="mt-2 w-full rounded-md bg-background/85 px-4 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-background focus:outline-none"
+              className="mt-2 w-full rounded-[6px] bg-section px-4 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-surface/65 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             />
           </div>
         </div>
 
         {selectedMembership && track === "Membership" ? (
-          <div className="flex items-center justify-between gap-4 rounded-md bg-background/70 px-4 py-3">
+          <div className="flex items-center justify-between gap-4 rounded-[6px] bg-section px-4 py-3">
             <div>
               <p className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
                 Selected Membership Tier
@@ -303,7 +330,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             placeholder="Tell us your position, volunteer track, fixture dates, or partnership brief..."
-            className="mt-2 w-full resize-none rounded-md bg-background/85 px-4 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-background focus:outline-none"
+            className="mt-2 w-full resize-none rounded-[6px] bg-section px-4 py-3 font-body text-sm text-heading placeholder:text-text/60 transition-colors focus:bg-surface/65 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           />
         </div>
 
@@ -316,14 +343,14 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
           <button
             type="submit"
-            className="inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+            className="inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-sm"
           >
             <span>Submit</span>
             <ArrowRight size={15} className="text-accent" aria-hidden="true" />
           </button>
 
           <p className="font-body text-xs text-text">
-            Routed directly to club front-office operations.
+            {activeDesk?.routingNote ?? "Routed directly to club front-office operations."}
           </p>
         </div>
       </div>

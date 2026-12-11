@@ -11,14 +11,14 @@ import {
   DIVUP_STRUCTURE,
 } from "@/data/divup";
 import { DivupGovernanceTabs } from "./DivupGovernanceTabs";
-import { DivupLedgerNote, DivupSectionHeader } from "./DivupPrimitives";
+import { DivupLedgerNote, DivupNumberedCard, DivupSectionHeader } from "./DivupPrimitives";
 
 const CONTAINER_CLASSES =
   "mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]";
 
 function DivupConceptSection() {
   return (
-    <section id={DIVUP_CONCEPT.id} className="bg-surface py-20 md:py-28">
+    <section id={DIVUP_CONCEPT.id} className="scroll-mt-24 bg-surface py-20 md:py-28">
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
@@ -32,25 +32,21 @@ function DivupConceptSection() {
               <DivupLedgerNote
                 label={DIVUP_CONCEPT.callout.label}
                 text={DIVUP_CONCEPT.callout.text}
+                tone="section"
               />
             </div>
           </div>
 
-          <div className="space-y-8 lg:col-span-6 lg:col-start-7">
+          <div className="space-y-4 lg:col-span-6 lg:col-start-7">
             {DIVUP_CONCEPT.items.map((item) => (
-              <div key={item.number} className="grid grid-cols-[3rem_1fr] items-baseline gap-4">
-                <span className="font-sports text-3xl leading-none tracking-wider text-primary">
-                  {item.number}
-                </span>
-                <div>
-                  <h3 className="font-heading text-xl font-bold text-heading sm:text-2xl">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 font-body text-sm leading-relaxed text-text sm:text-base">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
+              <DivupNumberedCard
+                key={item.number}
+                number={item.number}
+                title={item.title}
+                description={item.description}
+                tone="background"
+                layout="inline"
+              />
             ))}
           </div>
         </RevealBlock>
@@ -60,11 +56,12 @@ function DivupConceptSection() {
 }
 
 function DivupStructureSection() {
+  const lastStepIndex = DIVUP_STRUCTURE.progressionPath.length - 1;
+
   return (
     <section id={DIVUP_STRUCTURE.id} className="scroll-mt-24 bg-background py-20 md:py-28">
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Sticky Summary Column — Open Typographic Trail (Zero Boxed Callout) */}
           <div className="lg:sticky lg:top-28 lg:col-span-5">
             <DivupSectionHeader
               eyebrow={DIVUP_STRUCTURE.eyebrow}
@@ -72,37 +69,39 @@ function DivupStructureSection() {
               subtitle={DIVUP_STRUCTURE.subtitle}
             />
 
-            <div className="mt-10">
+            <div className="mt-8 rounded-[6px] bg-section p-6">
               <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-primary">
                 {DIVUP_STRUCTURE.progressionLabel}
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-2 font-heading text-sm font-bold text-heading sm:text-base">
-                {DIVUP_STRUCTURE.progressionPath.map((step, index) => (
-                  <span key={step} className="inline-flex items-center gap-2.5">
-                    <span
-                      className={
-                        index === 0 || index === DIVUP_STRUCTURE.progressionPath.length - 1
-                          ? "text-primary"
-                          : ""
-                      }
-                    >
-                      {step}
+              <div className="mt-4 flex flex-wrap items-center gap-2 font-heading text-xs font-bold sm:text-sm">
+                {DIVUP_STRUCTURE.progressionPath.map((step, index) => {
+                  const isEndpoint = index === 0 || index === lastStepIndex;
+                  return (
+                    <span key={step} className="inline-flex items-center gap-2">
+                      <span
+                        className={`rounded-[6px] px-2.5 py-1 ${
+                          isEndpoint ? "bg-primary text-on-primary" : "bg-background text-heading"
+                        }`}
+                      >
+                        {step}
+                      </span>
+                      {index < lastStepIndex ? (
+                        <ArrowRight size={14} className="text-primary" aria-hidden="true" />
+                      ) : null}
                     </span>
-                    {index < DIVUP_STRUCTURE.progressionPath.length - 1 ? (
-                      <ArrowRight size={14} className="text-primary" aria-hidden="true" />
-                    ) : null}
-                  </span>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
 
-          {/* Right Open 5-Tier Ladder — Zero Stacked Tinted Rectangles */}
-          <div className="space-y-7 lg:col-span-6 lg:col-start-7">
+          <div className="space-y-3 lg:col-span-6 lg:col-start-7">
             {DIVUP_STRUCTURE.divisions.map((tier) => (
               <div
                 key={tier.name}
-                className="grid grid-cols-1 items-baseline gap-2 sm:grid-cols-[1fr_auto_auto] sm:gap-6"
+                className={`grid grid-cols-1 items-center gap-3 rounded-[6px] p-5 sm:grid-cols-[1fr_auto_auto] sm:gap-6 sm:px-6 sm:py-5 ${
+                  tier.isStart ? "bg-surface" : "bg-section"
+                }`}
               >
                 <div className="flex flex-wrap items-baseline gap-2.5">
                   <span
@@ -152,7 +151,7 @@ function DivupPointsSection() {
               subtitle={DIVUP_POINTS.subtitle}
             />
 
-            <div className="mt-8">
+            <div className="mt-8 rounded-[6px] bg-background p-6">
               <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-primary">
                 {DIVUP_POINTS.matchPoints.label}
               </p>
@@ -165,48 +164,50 @@ function DivupPointsSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 lg:col-start-7">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[460px] border-collapse text-left">
-                <thead>
-                  <tr>
-                    {DIVUP_POINTS.tableHeaders.map((header) => (
-                      <th
-                        key={header}
-                        className="pb-4 pr-4 font-body text-xs font-bold uppercase tracking-[0.18em] text-primary"
-                      >
-                        {header}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {DIVUP_POINTS.rows.map((row) => (
-                    <tr key={row.division}>
-                      <td className="py-3.5 pr-4 font-heading text-lg font-bold text-heading">
-                        {row.division}
-                      </td>
-                      <td className="py-3.5 pr-4 font-body text-sm font-semibold tabular-nums text-primary">
-                        {row.promotion}
-                      </td>
-                      <td className="py-3.5 pr-4 font-body text-sm tabular-nums text-heading">
-                        {row.retention}
-                      </td>
-                      <td className="py-3.5 font-body text-sm tabular-nums text-text">
-                        {row.relegation}
-                      </td>
+          <div className="space-y-4 lg:col-span-6 lg:col-start-7">
+            <div className="rounded-[6px] bg-background p-6 sm:p-7">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[460px] text-left" aria-label={DIVUP_POINTS.title}>
+                  <thead>
+                    <tr>
+                      {DIVUP_POINTS.tableHeaders.map((header) => (
+                        <th
+                          key={header}
+                          scope="col"
+                          className="pb-4 pr-4 font-body text-xs font-bold uppercase tracking-[0.18em] text-primary last:pr-0"
+                        >
+                          {header}
+                        </th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {DIVUP_POINTS.rows.map((row) => (
+                      <tr key={row.division}>
+                        <td className="py-3.5 pr-4 font-heading text-lg font-bold text-heading">
+                          {row.division}
+                        </td>
+                        <td className="py-3.5 pr-4 font-body text-sm font-semibold tabular-nums text-primary">
+                          {row.promotion}
+                        </td>
+                        <td className="py-3.5 pr-4 font-body text-sm tabular-nums text-heading">
+                          {row.retention}
+                        </td>
+                        <td className="py-3.5 font-body text-sm tabular-nums text-text">
+                          {row.relegation}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
-            <div className="mt-8">
-              <DivupLedgerNote
-                label={DIVUP_POINTS.completionCallout.label}
-                text={DIVUP_POINTS.completionCallout.text}
-              />
-            </div>
+            <DivupLedgerNote
+              label={DIVUP_POINTS.completionCallout.label}
+              text={DIVUP_POINTS.completionCallout.text}
+              tone="surface"
+            />
           </div>
         </RevealBlock>
       </div>
@@ -231,7 +232,6 @@ function DivupRecordsSection() {
     <section id={DIVUP_SEASON_RECORDS.id} className="scroll-mt-24 bg-section py-20 md:py-28">
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Column: Header + 2×3 Open Scorecard Metrics + Ledger Note */}
           <div className="lg:col-span-5">
             <DivupSectionHeader
               eyebrow={DIVUP_SEASON_RECORDS.eyebrow}
@@ -239,62 +239,68 @@ function DivupRecordsSection() {
               subtitle={DIVUP_SEASON_RECORDS.subtitle}
             />
 
-            <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-7">
+            <div className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-4">
               {DIVUP_SEASON_RECORDS.scorecardStats.map((stat) => (
-                <div key={stat.label}>
+                <div key={stat.label} className="rounded-[6px] bg-background p-5">
                   <p className="font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
                     {stat.label}
                   </p>
-                  <p className="mt-1.5 font-sports text-4xl leading-none tracking-wide text-heading">
+                  <p className="mt-2 font-sports text-4xl leading-none tracking-wide text-heading">
                     {stat.value}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8">
+            <div className="mt-4">
               <DivupLedgerNote
                 label={DIVUP_SEASON_RECORDS.callout.label}
                 text={DIVUP_SEASON_RECORDS.callout.text}
+                tone="surface"
               />
             </div>
           </div>
 
-          {/* Right Column: Compact Scannable 10-Match Log (Zero Zebra Box Stripes) */}
           <div className="lg:col-span-6 lg:col-start-7">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[400px] border-collapse text-left">
-                <thead>
-                  <tr>
-                    {DIVUP_SEASON_RECORDS.tableHeaders.map((header) => (
-                      <th
-                        key={header}
-                        className="pb-4 pr-5 font-body text-xs font-bold uppercase tracking-[0.18em] text-primary last:pr-0 last:text-right"
-                      >
-                        {header}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {DIVUP_SEASON_RECORDS.fixtures.map((fixture) => (
-                    <tr key={fixture.md}>
-                      <td className="py-3 pr-5 font-sports text-xl tracking-wider text-primary">
-                        {fixture.md}
-                      </td>
-                      <td className="py-3 pr-5 font-body text-sm font-medium text-heading">
-                        {fixture.opponent}
-                      </td>
-                      <td className="py-3 pr-5 font-body text-sm tabular-nums text-text">
-                        {fixture.result}
-                      </td>
-                      <td className="py-3 text-right font-body text-sm font-semibold tabular-nums text-heading">
-                        {fixture.points}
-                      </td>
+            <div className="rounded-[6px] bg-background p-6 sm:p-7">
+              <div className="overflow-x-auto">
+                <table
+                  className="w-full min-w-[400px] text-left"
+                  aria-label={DIVUP_SEASON_RECORDS.title}
+                >
+                  <thead>
+                    <tr>
+                      {DIVUP_SEASON_RECORDS.tableHeaders.map((header) => (
+                        <th
+                          key={header}
+                          scope="col"
+                          className="pb-4 pr-5 font-body text-xs font-bold uppercase tracking-[0.18em] text-primary last:pr-0 last:text-right"
+                        >
+                          {header}
+                        </th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {DIVUP_SEASON_RECORDS.fixtures.map((fixture) => (
+                      <tr key={fixture.md}>
+                        <td className="py-3 pr-5 font-sports text-xl tracking-wider text-primary">
+                          {fixture.md}
+                        </td>
+                        <td className="py-3 pr-5 font-body text-sm font-medium text-heading">
+                          {fixture.opponent}
+                        </td>
+                        <td className="py-3 pr-5 font-body text-sm tabular-nums text-text">
+                          {fixture.result}
+                        </td>
+                        <td className="py-3 text-right font-body text-sm font-semibold tabular-nums text-heading">
+                          {fixture.points}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </RevealBlock>
@@ -304,62 +310,60 @@ function DivupRecordsSection() {
 }
 
 function DivupRoadToCfaSection() {
+  const lastLadderIndex = DIVUP_ROAD_TO_CFA.ladder.length - 1;
+
   return (
     <section id={DIVUP_ROAD_TO_CFA.id} className="scroll-mt-24 bg-primary py-20 md:py-28">
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-accent">
-              {DIVUP_ROAD_TO_CFA.eyebrow}
-            </p>
-            <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.08] text-on-primary sm:text-5xl">
-              {DIVUP_ROAD_TO_CFA.title}
-            </h2>
-            <p className="mt-4 font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
-              {DIVUP_ROAD_TO_CFA.subtitle}
-            </p>
+            <DivupSectionHeader
+              eyebrow={DIVUP_ROAD_TO_CFA.eyebrow}
+              title={DIVUP_ROAD_TO_CFA.title}
+              subtitle={DIVUP_ROAD_TO_CFA.subtitle}
+              inverted
+            />
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
-              {DIVUP_ROAD_TO_CFA.ladder.map((step, index) => (
-                <span key={step.name} className="inline-flex items-center gap-3">
-                  <span
-                    className={`font-heading text-base font-extrabold tracking-tight sm:text-lg ${
-                      step.active ? "text-accent" : "text-on-primary/80"
-                    }`}
-                  >
-                    {step.name}
+            <div className="mt-8 rounded-[6px] bg-section p-6">
+              <div className="flex flex-wrap items-center gap-2">
+                {DIVUP_ROAD_TO_CFA.ladder.map((step, index) => (
+                  <span key={step.name} className="inline-flex items-center gap-2">
+                    <span
+                      className={`rounded-[6px] px-3 py-1.5 font-heading text-sm font-extrabold tracking-tight sm:text-base ${
+                        step.active ? "bg-primary text-on-primary" : "bg-background text-heading"
+                      }`}
+                    >
+                      {step.name}
+                    </span>
+                    {index < lastLadderIndex ? (
+                      <ArrowRight size={14} className="text-primary" aria-hidden="true" />
+                    ) : null}
                   </span>
-                  {index < DIVUP_ROAD_TO_CFA.ladder.length - 1 ? (
-                    <ArrowRight size={14} className="text-accent" aria-hidden="true" />
-                  ) : null}
-                </span>
-              ))}
-            </div>
+                ))}
+              </div>
 
-            <p className="mt-3 font-body text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
-              {DIVUP_ROAD_TO_CFA.gateTitle} • {DIVUP_ROAD_TO_CFA.gateSubtitle}
-            </p>
+              <p className="mt-4 font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                {DIVUP_ROAD_TO_CFA.gateTitle} • {DIVUP_ROAD_TO_CFA.gateSubtitle}
+              </p>
+            </div>
           </div>
 
-          <div className="space-y-8 lg:col-span-6 lg:col-start-7">
+          <div className="space-y-4 lg:col-span-6 lg:col-start-7">
             {DIVUP_ROAD_TO_CFA.items.map((item) => (
-              <div key={item.number} className="grid grid-cols-[3rem_1fr] items-baseline gap-4">
-                <span className="font-sports text-3xl leading-none tracking-wider text-accent">
-                  {item.number}
-                </span>
-                <div>
-                  <h3 className="font-heading text-xl font-bold text-on-primary">{item.title}</h3>
-                  <p className="mt-2 font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
+              <DivupNumberedCard
+                key={item.number}
+                number={item.number}
+                title={item.title}
+                description={item.description}
+                tone="background"
+                layout="inline"
+              />
             ))}
 
             <DivupLedgerNote
               label={DIVUP_ROAD_TO_CFA.callout.label}
               text={DIVUP_ROAD_TO_CFA.callout.text}
-              inverted
+              tone="surface"
             />
           </div>
         </RevealBlock>
@@ -384,18 +388,18 @@ function DivupStatusSummarySection() {
               <DivupLedgerNote
                 label={DIVUP_ONE_PAGE_SUMMARY.callout.label}
                 text={DIVUP_ONE_PAGE_SUMMARY.callout.text}
+                tone="surface"
               />
             </div>
           </div>
 
-          {/* Open 2-Column Typographic Reference Index — Zero Tinted Boxes */}
-          <dl className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
             {DIVUP_ONE_PAGE_SUMMARY.rows.map((row) => (
-              <div key={row.label}>
+              <div key={row.label} className="rounded-[6px] bg-section p-5 sm:p-6">
                 <dt className="font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
                   {row.label}
                 </dt>
-                <dd className="mt-1.5 font-heading text-base font-bold leading-snug text-heading sm:text-lg">
+                <dd className="mt-2 font-heading text-base font-bold leading-snug text-heading sm:text-lg">
                   {row.value}
                 </dd>
               </div>

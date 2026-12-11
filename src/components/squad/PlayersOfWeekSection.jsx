@@ -170,7 +170,7 @@ export function PlayersOfWeekSection() {
                     key={player.id ?? `${activeTier}-${plainNumber}-${index}`}
                     className="group relative flex flex-col"
                   >
-                    {/* Transparent PNG Cutout + Huge Jersey Number Behind — Zero Box/Card */}
+                    {/* Transparent PNG Cutout + Huge Jersey Number Behind */}
                     <motion.div
                       animate={
                         prefersReducedMotion
@@ -198,7 +198,7 @@ export function PlayersOfWeekSection() {
                             href={playerHref}
                             tabIndex={-1}
                             aria-label={`View ${player.name} — #${plainNumber} ${player.role}`}
-                            className="absolute inset-0 z-10 block overflow-hidden focus:outline-none"
+                            className="absolute inset-x-2 bottom-0 top-3 z-10 block focus:outline-none"
                             style={PORTRAIT_EDGE_MASK_STYLE}
                           >
                             {player.image ? (
@@ -218,7 +218,7 @@ export function PlayersOfWeekSection() {
                           </Link>
                         ) : (
                           <div
-                            className="absolute inset-0 z-10 overflow-hidden"
+                            className="absolute inset-x-2 bottom-0 top-3 z-10"
                             style={PORTRAIT_EDGE_MASK_STYLE}
                           >
                             {player.image ? (

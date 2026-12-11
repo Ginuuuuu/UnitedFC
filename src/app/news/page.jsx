@@ -4,6 +4,7 @@ import Link from "next/link";
 import { EditorialPageHero } from "@/components/layout/EditorialPageHero";
 import { SectionTransitionPair } from "@/components/layout/SectionTransition";
 import { NewsFeed } from "@/components/news/NewsFeed";
+import { EnomotiaText } from "@/components/ui/EnomotiaText";
 import { RevealBlock } from "@/components/ui/MotionPrimitives";
 import { NEWS_PAGE_DATA } from "@/data/news";
 
@@ -29,52 +30,74 @@ export default function NewsPage() {
         secondSection={
           <section className="bg-section py-20 md:py-28">
             <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
-              <RevealBlock className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-                <div className="lg:col-span-6">
-                  <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                    {featured.eyebrow}
-                  </p>
-                  <h2 className="mt-4 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
-                    {featured.title}
-                  </h2>
-                  <p className="mt-5 font-body text-base leading-relaxed text-text sm:text-lg">
-                    {featured.summary}
-                  </p>
+              <RevealBlock className="rounded-[6px] bg-surface p-6 sm:p-10 lg:p-12">
+                <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                  <div className="lg:col-span-6">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                        {featured.eyebrow}
+                      </p>
+                      <span className="font-body text-xs font-semibold uppercase tracking-[0.14em] text-heading/75">
+                        {featured.date} • {featured.readTime}
+                      </span>
+                    </div>
 
-                  <div className="mt-8">
-                    <Link
-                      href={featured.ctaHref}
-                      className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
-                    >
-                      <span>{featured.ctaLabel}</span>
-                      <ArrowRight size={15} className="text-accent" aria-hidden="true" />
-                    </Link>
+                    <h2 className="mt-4 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
+                      {featured.title}
+                    </h2>
+                    <p className="mt-5 font-body text-base leading-relaxed text-text sm:text-lg">
+                      <EnomotiaText text={featured.summary} />
+                    </p>
+
+                    {featured.briefingNote ? (
+                      <p className="mt-5 rounded-[6px] bg-background p-4 font-body text-sm leading-relaxed text-heading/85">
+                        <EnomotiaText text={featured.briefingNote} />
+                      </p>
+                    ) : null}
+
+                    <div className="mt-8">
+                      <Link
+                        href={featured.ctaHref}
+                        className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+                      >
+                        <span>{featured.ctaLabel}</span>
+                        <ArrowRight size={15} className="text-accent" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
 
-                <div className="lg:col-span-6">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
-                    <Image
-                      src={featured.image}
-                      alt={featured.imageAlt}
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 92vw, 50vw"
-                      className="object-cover"
-                    />
+                  <div className="lg:col-span-6">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-section">
+                      <Image
+                        src={featured.image}
+                        alt={featured.imageAlt}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 92vw, 50vw"
+                        className="object-cover"
+                      />
+                    </div>
                   </div>
                 </div>
               </RevealBlock>
 
-              <RevealBlock delay={0.1} className="mt-14 grid grid-cols-2 gap-8 pt-4 md:grid-cols-4">
+              <RevealBlock
+                delay={0.1}
+                className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6"
+              >
                 {featured.metrics.map((metric) => (
-                  <div key={metric.label}>
-                    <p className="font-sports text-4xl tracking-wide text-primary sm:text-5xl">
+                  <div key={metric.label} className="rounded-[6px] bg-surface p-5 sm:p-6">
+                    <p className="font-sports text-4xl leading-none tracking-wide text-primary sm:text-5xl">
                       {metric.value}
                     </p>
-                    <p className="mt-2 font-body text-xs font-semibold uppercase tracking-[0.14em] text-heading">
+                    <p className="mt-3 font-body text-xs font-semibold uppercase tracking-[0.14em] text-heading">
                       {metric.label}
                     </p>
+                    {metric.note ? (
+                      <p className="mt-1.5 font-body text-xs leading-relaxed text-text">
+                        {metric.note}
+                      </p>
+                    ) : null}
                   </div>
                 ))}
               </RevealBlock>

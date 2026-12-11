@@ -206,18 +206,18 @@ export const MATCHES_PAGE_DATA = {
     splitScore: MATCH_SUMMARY.splitScore,
     scoreAriaLabel: `${MATCH_SUMMARY.splitScore.leftLabel} ${MATCH_SUMMARY.splitScore.leftScore} vs ${MATCH_SUMMARY.splitScore.rightLabel} ${MATCH_SUMMARY.splitScore.rightScore}`,
     description:
-      "First-team matchday statistics, past results, and upcoming fixtures powered by our shared match ledger.",
+      "First-team matchday statistics, minute-by-minute events, tactical notes, and upcoming fixtures powered by our shared match ledger.",
     bullets: [
-      "Goals scored & scorer ledger",
-      "Yellow & red card discipline",
-      "Past-game & next-game display",
+      "Goals, scorers & discipline ledger",
+      "Key match events & tactical notes",
+      "Past result & next fixture briefing",
     ],
   },
   stats: {
     eyebrow: "SEASON STATS",
     title: "Matchday Stats",
     emptyStatus:
-      "Showing demo matchday stats from the shared Matches dataset — goals, scorers, discipline, past game, and next fixture.",
+      "Matchday numbers derived directly from the shared Matches dataset — goals, scorers, discipline, past result, and next fixture.",
     summaryFields: [
       { key: "goalsScored", label: "Goals Scored" },
       { key: "yellowCards", label: "Yellow Cards" },
@@ -227,10 +227,170 @@ export const MATCHES_PAGE_DATA = {
     scorers: MATCH_SUMMARY.scorers,
     cards: MATCH_SUMMARY.cards,
   },
+  matchTimeline: {
+    eyebrow: "MATCHDAY 01 BREAKDOWN",
+    title: "Key Match Events",
+    subtitle:
+      "Minute-by-minute goals, assists, cautions, and turning points from the opening DIVUP5 victory over Madras Sporting Club.",
+    matchTag: "UTFC 2 - 1 MSC • Dec 06, 2026",
+    events: [
+      {
+        minute: "18'",
+        type: "Turning Point",
+        team: "UTFC",
+        title: "High press forces early territorial pin",
+        detail:
+          "Deepak Varma and Vikramaditya S. trap Madras Sporting Club inside their own third, forcing back-to-back corners from the left half-space.",
+      },
+      {
+        minute: "34'",
+        type: "Goal",
+        team: "UTFC",
+        title: "Vikramaditya S. opens the scoring (1 - 0)",
+        detail:
+          "Assist by Kavin Arasu. A crisp diagonal split pass through the right interior pocket releases Vikramaditya S. for a composed first-time finish.",
+      },
+      {
+        minute: "49'",
+        type: "Yellow Card",
+        team: "UTFC",
+        title: "Mithun Chakravarthy cautioned",
+        detail:
+          "Club captain steps out to halt a central counter-attack near halfway as Madras Sporting Club commit numbers forward after the break.",
+      },
+      {
+        minute: "58'",
+        type: "Goal",
+        team: "MSC",
+        title: "Madras Sporting Club equalize (1 - 1)",
+        detail:
+          "Visitors level the match off a quick touchline throw-in routine, turning a low cut-back across the six-yard corridor past the near post.",
+      },
+      {
+        minute: "67'",
+        type: "Yellow Card",
+        team: "UTFC",
+        title: "Kavin Arasu booked in midfield transition",
+        detail:
+          "Cautioned for a tactical challenge on the opposing pivot while contesting second-ball possession around the center circle.",
+      },
+      {
+        minute: "78'",
+        type: "Goal",
+        team: "UTFC",
+        title: "Roshan Dev restores the lead (2 - 1)",
+        detail:
+          "Assist by Yuvan Shankar. Driving inside from the right wing, Yuvan finds Roshan Dev on the half-turn at the arc to curl home the match-winner.",
+      },
+      {
+        minute: "89'",
+        type: "Turning Point",
+        team: "UTFC",
+        title: "Stoppage-time defensive lock",
+        detail:
+          "Surya Prakash and Mithun Chakravarthy clear consecutive late set pieces to seal a full three-point start in DIVUP5.",
+      },
+    ],
+  },
+  matchdayNotes: {
+    eyebrow: "TECHNICAL DESK",
+    title: "Tactical Breakdown & Notes",
+    subtitle:
+      "Post-match review covering pressing shape, squad discipline, and pitch operations at Chennai Grassroots Complex.",
+    items: [
+      {
+        code: "01",
+        category: "Tactical Takeaways",
+        metric: "4-3-3 Press",
+        title: "Half-space rotations unlocked the final third",
+        detail:
+          "United Thamizhagam FC created their clearest chances when Roshan Dev and Kavin Arasu arrived in staggered interior pockets behind the Madras Sporting Club midfield.",
+        highlights: [
+          "Vertical counter-press forced 6 high-zone turnovers inside the opening 35 minutes",
+          "Quick wide-to-central switches through Yuvan Shankar set up the 78' winner",
+        ],
+      },
+      {
+        code: "02",
+        category: "Squad Discipline",
+        metric: "2Y • 0R",
+        title: "Controlled intensity with zero dissent cautions",
+        detail:
+          "Both yellow cards came from tactical transition fouls rather than dead-ball disputes, keeping the entire matchday squad disciplined through stoppage time.",
+        highlights: [
+          "Mithun Chakravarthy (49') & Kavin Arasu (67') remain available for Matchday 02",
+          "Zero red cards and zero late-game set-piece penalties conceded",
+        ],
+      },
+      {
+        code: "03",
+        category: "Venue & Pitch Notes",
+        metric: "Chennai Turf",
+        title: "Consistent ground surface favored crisp buildup",
+        detail:
+          "Chennai Grassroots Complex offered even ball pace under late-afternoon coastal breeze, rewarding one-touch midfield combinations over long aerial clearances.",
+        highlights: [
+          "Structured hydration breaks timed cleanly around the 25' and 70' marks",
+          "Volunteer match-ops desk logged verified scorer & card times live on touchline",
+        ],
+      },
+    ],
+  },
   fixtures: {
     eyebrow: "MATCHDAY DISPLAY",
     title: "Past & Next Game",
+    pastSection: {
+      eyebrow: "PAST MATCH • MATCHDAY 01",
+      title: "Past Match Result",
+      subtitle:
+        "Complete full-time summary from our opening DIVUP5 victory over Madras Sporting Club — goals scored, caution log, and venue record.",
+      badge: "FT • 90' • Win (+3 Pts)",
+    },
+    nextSection: {
+      eyebrow: "NEXT MATCH • MATCHDAY 02",
+      title: "Next Match Fixture",
+      subtitle:
+        "Scheduled home fixture details, stadium entry gates, supporter timings, and matchday preparation ahead of Mylapore Rangers FC.",
+      badge: "MD02 • Dec 20, 2026 • 16:30 IST",
+    },
     pastGame: MATCH_SUMMARY.pastGame,
     nextGame: MATCH_SUMMARY.nextGame,
+  },
+  upcomingChecklist: {
+    eyebrow: "NEXT FIXTURE BRIEFING",
+    title: "Matchday 02 Preparation & Checklist",
+    subtitle:
+      "Confirmed kickoff timings, supporter access, and tactical priorities ahead of United Thamizhagam FC vs Mylapore Rangers FC.",
+    fixtureBadge: "MD02 • Dec 20, 2026 • 16:30 IST",
+    items: [
+      {
+        step: "01",
+        label: "Kickoff & Arrival",
+        value: "16:30 IST",
+        detail:
+          "Touchline gates open at 15:30 IST, first-team pitch warm-ups begin at 15:50 IST, and verified matchday lineups post at 16:05 IST.",
+      },
+      {
+        step: "02",
+        label: "Venue Entry",
+        value: "South Gate",
+        detail:
+          "Hosted at Chennai Grassroots Complex. Supporters enter via the South Gate volunteer checkpoint with direct access to the viewing touchline.",
+      },
+      {
+        step: "03",
+        label: "Supporter Guidelines",
+        value: "Fan-Owned Code",
+        detail:
+          "Wear club colours, bring refillable bottles for hydration stations, keep technical touchline zones clear, and stay for the post-match circle.",
+      },
+      {
+        step: "04",
+        label: "Match Focus",
+        value: "Mylapore Rangers FC",
+        detail:
+          "Training focus centers on tracking Mylapore Rangers' rapid wide transitions and tightening zonal marking on second-phase corners.",
+      },
+    ],
   },
 };

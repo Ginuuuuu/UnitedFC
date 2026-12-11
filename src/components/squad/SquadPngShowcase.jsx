@@ -60,11 +60,15 @@ export function SquadPngShowcase() {
                   "transition-transform duration-300 ease-out hover:-translate-y-1 focus-visible:-translate-y-1",
               )}
             >
-              <div
-                className="relative aspect-[4/5] w-full shrink-0 overflow-hidden"
-                style={PORTRAIT_EDGE_MASK_STYLE}
-              >
-                <div className="absolute inset-x-2 bottom-0 top-2">
+              <div className="relative aspect-[4/5] w-full shrink-0">
+                <div
+                  className={cn(
+                    "absolute inset-x-2 bottom-0 top-3 origin-bottom",
+                    !prefersReducedMotion &&
+                      "transition-transform duration-500 ease-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04]",
+                  )}
+                  style={PORTRAIT_EDGE_MASK_STYLE}
+                >
                   {player.image ? (
                     <Image
                       src={player.image}
@@ -72,11 +76,7 @@ export function SquadPngShowcase() {
                       fill
                       unoptimized
                       sizes="(max-width: 640px) 44vw, (max-width: 1024px) 28vw, 22vw"
-                      className={cn(
-                        "origin-bottom object-contain object-bottom",
-                        !prefersReducedMotion &&
-                          "transition-transform duration-500 ease-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04]",
-                      )}
+                      className="object-contain object-bottom"
                     />
                   ) : null}
                 </div>

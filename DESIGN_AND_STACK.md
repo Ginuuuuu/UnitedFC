@@ -6,22 +6,21 @@ Reference specification for **United Thamizhagam FC (UnitedFC)**. All pages, lay
 
 ## 1. Colour Palette
 
-Only the seven colours listed below may be used across the website:
+Only the approved brand colours (and their tonal surface steps defined in `src/app/globals.css`) may be used across the website:
 
-| Element            | Hex       | CSS Variable         | Tailwind Token                   |
-| ------------------ | --------- | -------------------- | -------------------------------- |
-| Main background    | `#0B0B0C` | `--color-background` | `bg-background`                  |
-| Section background | `#151518` | `--color-section`    | `bg-section` / `bg-navbar`       |
-| Cards / Surface    | `#1E1E22` | `--color-surface`    | `bg-surface` / `--color-divider` |
-| Primary text       | `#FFFFFF` | `--color-heading`    | `text-heading`                   |
-| Secondary text     | `#A6A1A3` | `--color-text`       | `text-text`                      |
-| Brand buttons      | `#5A0008` | `--color-primary`    | `bg-primary`                     |
-| Premium accents    | `#C79A72` | `--color-accent`     | `text-accent`                    |
+| Element            | Colour         | Hex       | CSS Variable         | Tailwind Token             |
+| ------------------ | -------------- | --------- | -------------------- | -------------------------- |
+| Main background    | Warm Ivory     | `#FBF7F6` | `--color-background` | `bg-background`            |
+| Section background | Soft Blush     | `#F3EBE7` | `--color-section`    | `bg-section` / `bg-navbar` |
+| Cards / Surface    | Warm Linen     | `#E8DAD2` | `--color-surface`    | `bg-surface`               |
+| Secondary / Text   | Charcoal Ink   | `#221E1E` | `--color-secondary`  | `text-heading` / `text-text` |
+| Brand buttons      | Deep Maroon    | `#66142A` | `--color-primary`    | `bg-primary`               |
+| Premium accents    | Champagne Sand | `#CCAE9B` | `--color-accent`     | `text-accent`              |
 
 ### Usage Notes
 
-- **Navigation Bar**: Uses `#0B0B0C` black fading cleanly to `transparent` (and `#0B0B0C` for mobile drawer), never maroon.
-- **Zero Cards, Outlines & Divider Lines**: Strictly avoid boxed cards, card frames, border outlines, rings, horizontal/vertical divider rules (`border-*`, `divide-*`, `<hr>`), and accent indicator bars across UI elements. Separate sections and items cleanly via whitespace, typography, and tonal surface contrast.
+- **Navigation Bar**: Uses Warm Ivory (`#FBF7F6`) fading cleanly to `transparent` (and solid Warm Ivory for mobile drawer), never maroon.
+- **Card Radius & Dividers**: Use `6px` corner radius (`rounded-[6px]`) for all cards across inner editorial/governance pages, Matches, and global consent banners (excluding Home, Story, and Squad). Avoid horizontal/vertical divider rules (`border-*`, `divide-*`, `<hr>`) and accent indicator bars across UI elements; separate content cleanly via whitespace, typography, and tonal card surfaces.
 
 ---
 
