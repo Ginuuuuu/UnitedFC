@@ -3,6 +3,7 @@
 import { Check } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { RevealBlock } from "@/components/ui/MotionPrimitives";
+import { getEditorialTheme } from "@/constants/editorialPalette";
 import { COMMUNITY_VOTING_DATA } from "@/data/community";
 import { cn } from "@/lib/utils";
 
@@ -67,11 +68,11 @@ export function CommunityVotingBoard() {
   };
 
   return (
-    <section className="bg-section py-20 md:py-28">
+    <section className="bg-[#EAF0EE] py-20 md:py-28">
       <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
         <RevealBlock className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
+            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#1E4D45]">
               {publicSection.eyebrow}
             </p>
             <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -83,7 +84,7 @@ export function CommunityVotingBoard() {
             <p className="font-body text-sm leading-relaxed text-text sm:text-base">
               {publicSection.subtitle}
             </p>
-            <p className="inline-flex items-center rounded-[6px] bg-background px-3.5 py-2 font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-primary tabular-nums">
+            <p className="inline-flex items-center rounded-[6px] bg-[#D3E6E0] px-3.5 py-2 font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-[#163832] tabular-nums">
               {votedPollCount} of {publicSection.polls.length} Open Polls Voted
             </p>
           </div>
@@ -91,6 +92,7 @@ export function CommunityVotingBoard() {
 
         <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
           {publicSection.polls.map((poll, pollIdx) => {
+            const pollTheme = getEditorialTheme(pollIdx);
             const userChoice = selectedVotes[poll.id] ?? null;
             const totalVotes = poll.options.reduce(
               (sum, opt) => sum + opt.votes + (userChoice === opt.id ? 1 : 0),
@@ -102,13 +104,18 @@ export function CommunityVotingBoard() {
                 <article className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 sm:p-8">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                      <p
+                        className={cn(
+                          "font-subheading text-[11px] font-bold uppercase tracking-[0.18em]",
+                          pollTheme.accentText,
+                        )}
+                      >
                         {poll.topic}
                       </p>
                       <span
                         className={cn(
                           "rounded-[6px] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em]",
-                          userChoice ? "bg-primary text-on-primary" : "bg-section text-heading/80",
+                          userChoice ? pollTheme.badge : pollTheme.softBadge,
                         )}
                       >
                         {userChoice ? "Voted" : poll.statusLabel}
@@ -140,8 +147,8 @@ export function CommunityVotingBoard() {
                             className={cn(
                               "group relative flex w-full cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-[6px] p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-5 sm:py-4",
                               isChosen
-                                ? "bg-surface text-heading"
-                                : "bg-section/70 text-heading hover:bg-surface/60",
+                                ? pollTheme.mediumBg
+                                : cn(pollTheme.softBg, pollTheme.softBgHover),
                             )}
                           >
                             <span
@@ -149,7 +156,7 @@ export function CommunityVotingBoard() {
                               style={{ width: `${pct}%` }}
                               className={cn(
                                 "pointer-events-none absolute inset-y-0 left-0 transition-all duration-500 ease-out",
-                                isChosen ? "bg-accent/35" : "bg-surface/55",
+                                pollTheme.barFill,
                               )}
                             />
 
@@ -158,8 +165,8 @@ export function CommunityVotingBoard() {
                                 className={cn(
                                   "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] font-sports text-base leading-none tracking-wider transition-colors",
                                   isChosen
-                                    ? "bg-primary text-on-primary"
-                                    : "bg-background text-heading/75 group-hover:text-primary",
+                                    ? pollTheme.solidBg
+                                    : cn("bg-background", pollTheme.accentText),
                                 )}
                               >
                                 {isChosen ? (
@@ -173,9 +180,7 @@ export function CommunityVotingBoard() {
                                 <span
                                   className={cn(
                                     "block font-subheading text-base font-bold leading-snug transition-colors sm:text-lg",
-                                    isChosen
-                                      ? "text-primary"
-                                      : "text-heading group-hover:text-primary",
+                                    isChosen ? pollTheme.deepText : "text-heading",
                                   )}
                                 >
                                   {option.label}
@@ -184,7 +189,12 @@ export function CommunityVotingBoard() {
                                 <div className="mt-1.5 flex flex-wrap items-center gap-2 font-body text-xs text-text">
                                   <span className="tabular-nums">{count} supporter votes</span>
                                   {isChosen ? (
-                                    <span className="inline-flex items-center rounded-[6px] bg-primary/10 px-2 py-0.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
+                                    <span
+                                      className={cn(
+                                        "inline-flex items-center rounded-[6px] px-2 py-0.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em]",
+                                        pollTheme.badge,
+                                      )}
+                                    >
                                       Your Vote
                                     </span>
                                   ) : null}
@@ -195,9 +205,7 @@ export function CommunityVotingBoard() {
                             <span
                               className={cn(
                                 "relative z-10 shrink-0 pl-2 text-right font-sports text-3xl leading-none tracking-wide tabular-nums transition-colors sm:text-4xl",
-                                isChosen
-                                  ? "text-primary"
-                                  : "text-heading/55 group-hover:text-primary",
+                                isChosen ? pollTheme.accentText : "text-heading/65",
                               )}
                             >
                               {pct}%
