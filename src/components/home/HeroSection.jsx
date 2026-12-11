@@ -39,7 +39,7 @@ export function HeroSection() {
     <section
       ref={heroRef}
       aria-label="United Thamizhagam FC home hero"
-      className={`relative -mt-[var(--navbar-height)] w-full bg-background ${
+      className={`hero-original-typography relative -mt-[var(--navbar-height)] w-full bg-background ${
         prefersReducedMotion ? "min-h-[100svh]" : "lg:h-[260svh]"
       }`}
     >

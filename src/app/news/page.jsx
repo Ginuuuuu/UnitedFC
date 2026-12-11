@@ -34,10 +34,10 @@ export default function NewsPage() {
                 <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
                   <div className="lg:col-span-6">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                      <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                         {featured.eyebrow}
                       </p>
-                      <span className="font-body text-xs font-semibold uppercase tracking-[0.14em] text-heading/75">
+                      <span className="font-subheading text-xs font-semibold uppercase tracking-[0.14em] text-heading/75">
                         {featured.date} • {featured.readTime}
                       </span>
                     </div>
@@ -58,7 +58,7 @@ export default function NewsPage() {
                     <div className="mt-8">
                       <Link
                         href={featured.ctaHref}
-                        className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+                        className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
                       >
                         <span>{featured.ctaLabel}</span>
                         <ArrowRight size={15} className="text-accent" aria-hidden="true" />
@@ -90,7 +90,7 @@ export default function NewsPage() {
                     <p className="font-sports text-4xl leading-none tracking-wide text-primary sm:text-5xl">
                       {metric.value}
                     </p>
-                    <p className="mt-3 font-body text-xs font-semibold uppercase tracking-[0.14em] text-heading">
+                    <p className="mt-3 font-subheading text-xs font-semibold uppercase tracking-[0.14em] text-heading">
                       {metric.label}
                     </p>
                     {metric.note ? (

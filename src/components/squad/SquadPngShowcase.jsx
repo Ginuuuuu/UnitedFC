@@ -33,7 +33,7 @@ export function SquadPngShowcase() {
       <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
         {/* Gallery Header */}
         <div className="max-w-3xl">
-          <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+          <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
             {showcase.eyebrow}
           </p>
           <h2
@@ -86,7 +86,7 @@ export function SquadPngShowcase() {
                 <span className="font-sports text-xl leading-none tracking-wider text-primary sm:text-2xl">
                   #{player.number}
                 </span>
-                <span className="font-heading text-base font-extrabold leading-tight tracking-tight text-heading transition-colors group-hover:text-primary group-focus-visible:text-primary sm:text-lg">
+                <span className="font-subheading text-base font-extrabold leading-tight tracking-tight text-heading transition-colors group-hover:text-primary group-focus-visible:text-primary sm:text-lg">
                   {player.fullName}
                 </span>
               </div>

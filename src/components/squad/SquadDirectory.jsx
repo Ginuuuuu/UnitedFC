@@ -112,7 +112,7 @@ export function SquadDirectory() {
               onClick={() => setSelectedTier(tier)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
               className={cn(
-                "cursor-pointer bg-transparent p-0 pb-2 font-heading text-base tracking-tight transition-colors duration-200 focus:outline-none focus-visible:text-primary sm:text-lg",
+                "cursor-pointer bg-transparent p-0 pb-2 font-subheading text-base tracking-tight transition-colors duration-200 focus:outline-none focus-visible:text-primary sm:text-lg",
                 isSelected
                   ? "font-extrabold text-heading underline decoration-primary decoration-2 underline-offset-8"
                   : "font-bold text-text/65 no-underline hover:text-heading",
@@ -186,11 +186,11 @@ export function SquadDirectory() {
                       <span className="shrink-0 font-sports text-sm leading-none tracking-wider text-primary sm:text-base">
                         {displayNumber}
                       </span>
-                      <h3 className="min-w-0 truncate font-heading text-xs font-bold leading-tight text-heading transition-colors duration-200 group-hover:text-primary group-focus-visible:text-primary sm:text-sm">
+                      <h3 className="min-w-0 truncate font-subheading text-xs font-bold leading-tight text-heading transition-colors duration-200 group-hover:text-primary group-focus-visible:text-primary sm:text-sm">
                         {player.name}
                       </h3>
                     </div>
-                    <p className="mt-0.5 truncate font-body text-[10px] font-medium uppercase tracking-[0.12em] text-text">
+                    <p className="mt-0.5 truncate font-subheading text-[10px] font-medium uppercase tracking-[0.12em] text-text">
                       {player.role}
                     </p>
                   </div>

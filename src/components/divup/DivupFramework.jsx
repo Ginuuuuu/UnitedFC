@@ -70,10 +70,10 @@ function DivupStructureSection() {
             />
 
             <div className="mt-8 rounded-[6px] bg-section p-6">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
                 {DIVUP_STRUCTURE.progressionLabel}
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-2 font-heading text-xs font-bold sm:text-sm">
+              <div className="mt-4 flex flex-wrap items-center gap-2 font-subheading text-xs font-bold sm:text-sm">
                 {DIVUP_STRUCTURE.progressionPath.map((step, index) => {
                   const isEndpoint = index === 0 || index === lastStepIndex;
                   return (
@@ -105,20 +105,20 @@ function DivupStructureSection() {
               >
                 <div className="flex flex-wrap items-baseline gap-2.5">
                   <span
-                    className={`font-heading text-2xl font-extrabold tracking-tight sm:text-3xl ${
+                    className={`font-subheading text-2xl font-extrabold tracking-tight sm:text-3xl ${
                       tier.isStart ? "text-primary" : "text-heading"
                     }`}
                   >
                     {tier.name}
                   </span>
                   {tier.isStart ? (
-                    <span className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+                    <span className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
                       • Active Entry
                     </span>
                   ) : null}
                 </div>
 
-                <p className="whitespace-nowrap font-body text-xs font-semibold uppercase tracking-[0.14em] text-text">
+                <p className="whitespace-nowrap font-subheading text-xs font-semibold uppercase tracking-[0.14em] text-text">
                   {tier.meta}
                 </p>
 
@@ -126,7 +126,7 @@ function DivupStructureSection() {
                   <p className="font-sports text-3xl leading-none tracking-wide text-primary">
                     {tier.threshold}
                   </p>
-                  <p className="mt-1 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-heading/75">
+                  <p className="mt-1 font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-heading/75">
                     Target • {tier.outcome}
                   </p>
                 </div>
@@ -152,10 +152,10 @@ function DivupPointsSection() {
             />
 
             <div className="mt-8 rounded-[6px] bg-background p-6">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
                 {DIVUP_POINTS.matchPoints.label}
               </p>
-              <p className="mt-2 font-heading text-xl font-bold text-heading">
+              <p className="mt-2 font-subheading text-xl font-bold text-heading">
                 {DIVUP_POINTS.matchPoints.summary}
               </p>
               <p className="mt-2 font-body text-sm leading-relaxed text-text">
@@ -174,7 +174,7 @@ function DivupPointsSection() {
                         <th
                           key={header}
                           scope="col"
-                          className="pb-4 pr-4 font-body text-xs font-bold uppercase tracking-[0.18em] text-primary last:pr-0"
+                          className="pb-4 pr-4 font-subheading text-xs font-bold uppercase tracking-[0.18em] text-primary last:pr-0"
                         >
                           {header}
                         </th>
@@ -184,7 +184,7 @@ function DivupPointsSection() {
                   <tbody>
                     {DIVUP_POINTS.rows.map((row) => (
                       <tr key={row.division}>
-                        <td className="py-3.5 pr-4 font-heading text-lg font-bold text-heading">
+                        <td className="py-3.5 pr-4 font-body text-lg font-bold text-heading">
                           {row.division}
                         </td>
                         <td className="py-3.5 pr-4 font-body text-sm font-semibold tabular-nums text-primary">
@@ -242,7 +242,7 @@ function DivupRecordsSection() {
             <div className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-4">
               {DIVUP_SEASON_RECORDS.scorecardStats.map((stat) => (
                 <div key={stat.label} className="rounded-[6px] bg-background p-5">
-                  <p className="font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+                  <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
                     {stat.label}
                   </p>
                   <p className="mt-2 font-sports text-4xl leading-none tracking-wide text-heading">
@@ -274,7 +274,7 @@ function DivupRecordsSection() {
                         <th
                           key={header}
                           scope="col"
-                          className="pb-4 pr-5 font-body text-xs font-bold uppercase tracking-[0.18em] text-primary last:pr-0 last:text-right"
+                          className="pb-4 pr-5 font-subheading text-xs font-bold uppercase tracking-[0.18em] text-primary last:pr-0 last:text-right"
                         >
                           {header}
                         </th>
@@ -329,7 +329,7 @@ function DivupRoadToCfaSection() {
                 {DIVUP_ROAD_TO_CFA.ladder.map((step, index) => (
                   <span key={step.name} className="inline-flex items-center gap-2">
                     <span
-                      className={`rounded-[6px] px-3 py-1.5 font-heading text-sm font-extrabold tracking-tight sm:text-base ${
+                      className={`rounded-[6px] px-3 py-1.5 font-subheading text-sm font-extrabold tracking-tight sm:text-base ${
                         step.active ? "bg-primary text-on-primary" : "bg-background text-heading"
                       }`}
                     >
@@ -342,7 +342,7 @@ function DivupRoadToCfaSection() {
                 ))}
               </div>
 
-              <p className="mt-4 font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+              <p className="mt-4 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
                 {DIVUP_ROAD_TO_CFA.gateTitle} • {DIVUP_ROAD_TO_CFA.gateSubtitle}
               </p>
             </div>
@@ -396,10 +396,10 @@ function DivupStatusSummarySection() {
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
             {DIVUP_ONE_PAGE_SUMMARY.rows.map((row) => (
               <div key={row.label} className="rounded-[6px] bg-section p-5 sm:p-6">
-                <dt className="font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+                <dt className="font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
                   {row.label}
                 </dt>
-                <dd className="mt-2 font-heading text-base font-bold leading-snug text-heading sm:text-lg">
+                <dd className="mt-2 font-body text-base font-bold leading-snug text-heading sm:text-lg">
                   {row.value}
                 </dd>
               </div>
@@ -412,6 +412,10 @@ function DivupStatusSummarySection() {
 }
 
 export function DivupFramework() {
+  const currentDivisionStatus =
+    DIVUP_SEASON_RECORDS.scorecardStats.find((stat) => stat.label === "Current Division")?.value ??
+    "DIVUP5";
+
   return (
     <main className="bg-background">
       <SectionTransitionPair
@@ -424,6 +428,8 @@ export function DivupFramework() {
               "Shared Matches data & empty 0/10 ledger",
               "Club readiness path toward CFA entry",
             ]}
+            bottomCenterLabel={currentDivisionStatus}
+            bottomCenterAriaLabel={`Current DIVUP status: ${currentDivisionStatus}`}
           />
         }
         secondSection={<DivupConceptSection />}

@@ -8,7 +8,7 @@ export function PageScaffoldPair({ eyebrow, title, subtitle, secondHeading, seco
           <section className="flex h-[100svh] items-center bg-background pt-[var(--navbar-height)]">
             <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)] py-[var(--section-padding-y)]">
               <FirstSectionFadeUp>
-                <p className="font-body text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+                <p className="font-subheading text-xs font-semibold uppercase tracking-[0.22em] text-accent">
                   {eyebrow}
                 </p>
                 <h1 className="mt-4 font-heading text-[var(--hero-title-size)] font-extrabold uppercase leading-[0.94] tracking-tight text-heading">

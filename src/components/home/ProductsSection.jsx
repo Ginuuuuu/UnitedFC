@@ -114,7 +114,7 @@ export function ProductsSection() {
       <button
         type="button"
         onClick={() => setModalOpen(true)}
-        className="mt-4 cursor-pointer bg-transparent text-center font-heading text-2xl font-extrabold tracking-tight text-heading transition-colors hover:text-primary focus:outline-none sm:text-3xl"
+        className="mt-4 cursor-pointer bg-transparent text-center font-subheading text-2xl font-extrabold tracking-tight text-heading transition-colors hover:text-primary focus:outline-none sm:text-3xl"
       >
         {current.name}
       </button>

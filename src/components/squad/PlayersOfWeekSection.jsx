@@ -91,7 +91,7 @@ export function PlayersOfWeekSection() {
         {/* Editorial Header + Tier Switcher (Main Team, U19, U16) */}
         <RevealBlock className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
               {playersOfTheWeek.eyebrow}
             </p>
             <h2
@@ -130,7 +130,7 @@ export function PlayersOfWeekSection() {
                   onClick={() => handleTierChange(tier)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                   className={cn(
-                    "cursor-pointer whitespace-nowrap rounded-full px-5 py-2.5 font-heading text-xs font-extrabold uppercase tracking-[0.16em] transition-colors duration-300 focus:outline-none sm:text-sm",
+                    "cursor-pointer whitespace-nowrap rounded-full px-5 py-2.5 font-subheading text-xs font-extrabold uppercase tracking-[0.16em] transition-colors duration-300 focus:outline-none sm:text-sm",
                     isSelected
                       ? "bg-primary text-on-primary focus-visible:opacity-90"
                       : "text-text hover:text-heading focus-visible:text-primary",
@@ -243,7 +243,7 @@ export function PlayersOfWeekSection() {
                         isFocused ? "opacity-100" : "opacity-75 group-hover:opacity-100",
                       )}
                     >
-                      <h3 className="font-heading text-2xl font-extrabold leading-tight tracking-tight text-heading sm:text-3xl">
+                      <h3 className="font-subheading text-2xl font-extrabold leading-tight tracking-tight text-heading sm:text-3xl">
                         {playerHref ? (
                           <Link
                             href={playerHref}
@@ -256,13 +256,13 @@ export function PlayersOfWeekSection() {
                         )}
                       </h3>
 
-                      <p className="mt-1 font-body text-xs font-bold uppercase tracking-[0.15em] text-text">
+                      <p className="mt-1 font-subheading text-xs font-bold uppercase tracking-[0.15em] text-text">
                         {player.role}
                       </p>
 
                       <dl className="mt-5 grid grid-cols-2 gap-4">
                         <div>
-                          <dt className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text">
+                          <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text">
                             Total Goals
                           </dt>
                           <dd className="mt-1 font-sports text-4xl leading-none tracking-wide text-primary">
@@ -271,7 +271,7 @@ export function PlayersOfWeekSection() {
                         </div>
 
                         <div>
-                          <dt className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text">
+                          <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text">
                             Best Match
                           </dt>
                           <dd className="mt-1.5 font-body text-xs font-bold leading-snug text-heading sm:text-sm">
@@ -303,10 +303,10 @@ export function PlayersOfWeekSection() {
                       <span className="font-sports text-2xl leading-none tracking-wider text-primary">
                         {formatJerseyNumber(focusedPlayer.number)}
                       </span>
-                      <span className="font-heading text-lg font-extrabold text-heading">
+                      <span className="font-subheading text-lg font-extrabold text-heading">
                         {focusedPlayer.name}
                       </span>
-                      <span className="font-body text-xs font-bold uppercase tracking-[0.16em] text-text">
+                      <span className="font-subheading text-xs font-bold uppercase tracking-[0.16em] text-text">
                         {focusedPlayer.bestMatch}
                       </span>
                     </motion.div>
@@ -319,7 +319,7 @@ export function PlayersOfWeekSection() {
                   <button
                     type="button"
                     onClick={() => handleCyclePlayer(-1)}
-                    className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap font-body text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:text-primary focus:outline-none focus-visible:text-primary"
+                    className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap font-subheading text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:text-primary focus:outline-none focus-visible:text-primary"
                   >
                     <ArrowLeft size={14} aria-hidden="true" />
                     <span>Prev</span>
@@ -333,7 +333,7 @@ export function PlayersOfWeekSection() {
                   <button
                     type="button"
                     onClick={() => handleCyclePlayer(1)}
-                    className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap font-body text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:text-primary focus:outline-none focus-visible:text-primary"
+                    className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap font-subheading text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:text-primary focus:outline-none focus-visible:text-primary"
                   >
                     <span>Next</span>
                     <ArrowRight size={14} aria-hidden="true" />

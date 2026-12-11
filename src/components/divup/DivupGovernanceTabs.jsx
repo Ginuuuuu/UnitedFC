@@ -46,7 +46,7 @@ export function DivupGovernanceTabs() {
   return (
     <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
       <div className="lg:col-span-4">
-        <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+        <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
           {current.data.eyebrow}
         </p>
         <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl">
@@ -78,7 +78,7 @@ export function DivupGovernanceTabs() {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setActiveKey(track.key)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={`flex w-full cursor-pointer items-center justify-between rounded-[6px] px-5 py-4 text-left font-heading text-sm font-bold uppercase tracking-[0.14em] transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                className={`flex w-full cursor-pointer items-center justify-between rounded-[6px] px-5 py-4 text-left font-subheading text-sm font-bold uppercase tracking-[0.14em] transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   isSelected
                     ? "bg-primary text-on-primary"
                     : "bg-section text-heading hover:bg-surface"
@@ -86,7 +86,7 @@ export function DivupGovernanceTabs() {
               >
                 <span>{track.tabLabel}</span>
                 <span
-                  className={`font-body text-[11px] tracking-[0.16em] ${
+                  className={`font-subheading text-[11px] tracking-[0.16em] ${
                     isSelected ? "text-accent" : "text-text"
                   }`}
                 >

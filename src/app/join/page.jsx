@@ -37,7 +37,7 @@ export default function JoinPage() {
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 PRE-LAUNCH ONBOARDING
               </p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -61,12 +61,12 @@ export default function JoinPage() {
                       <span className="font-sports text-4xl leading-none tracking-wider text-primary">
                         {step.number}
                       </span>
-                      <span className="rounded-[6px] bg-background px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.14em] text-heading/85">
+                      <span className="rounded-[6px] bg-background px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading/85">
                         {step.phase}
                       </span>
                     </div>
 
-                    <h3 className="mt-5 font-heading text-xl font-extrabold leading-snug text-heading sm:text-2xl">
+                    <h3 className="mt-5 font-subheading text-xl font-extrabold leading-snug text-heading sm:text-2xl">
                       {step.title}
                     </h3>
                     <p className="mt-3 font-body text-sm leading-relaxed text-text">
@@ -88,7 +88,7 @@ export default function JoinPage() {
       <section id="join-registration" className="scroll-mt-24 bg-surface py-20 md:py-28">
         <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-14">
           <RevealBlock className="lg:col-span-5">
-            <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
               PRE-LAUNCH SIGN-UP UI
             </p>
             <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -102,7 +102,7 @@ export default function JoinPage() {
             </p>
 
             <div className="mt-8 rounded-[6px] bg-background p-5 shadow-[0_10px_28px_rgba(34,30,30,0.06)] sm:p-6">
-              <p className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+              <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
                 ZERO PRE-GATEWAY BILLING
               </p>
               <p className="mt-2 font-body text-xs leading-relaxed text-heading/85 sm:text-sm">
@@ -127,7 +127,7 @@ export default function JoinPage() {
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 MEMBERSHIP GOVERNANCE FAQ
               </p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -150,12 +150,12 @@ export default function JoinPage() {
                       <span className="font-sports text-3xl leading-none tracking-wider text-primary">
                         {faq.number}
                       </span>
-                      <span className="rounded-[6px] bg-background px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
+                      <span className="rounded-[6px] bg-background px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
                         {faq.topic}
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-heading text-xl font-extrabold leading-snug text-heading sm:text-2xl">
+                    <h3 className="mt-4 font-subheading text-xl font-extrabold leading-snug text-heading sm:text-2xl">
                       {faq.question}
                     </h3>
                     <p className="mt-3 font-body text-sm leading-relaxed text-text sm:text-base">

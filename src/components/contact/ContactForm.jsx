@@ -129,10 +129,10 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
         <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary">
           <Check size={18} aria-hidden="true" />
         </div>
-        <p className="mt-5 font-body text-xs font-bold uppercase tracking-[0.2em] text-primary">
+        <p className="mt-5 font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
           DISPATCH LOGGED
         </p>
-        <h3 className="mt-2 font-heading text-2xl font-bold text-heading sm:text-3xl">
+        <h3 className="mt-2 font-subheading text-2xl font-bold text-heading sm:text-3xl">
           Received, {name.trim()}. Respect.
         </h3>
         <p className="mt-3 max-w-xl font-body text-sm leading-relaxed text-text sm:text-base">
@@ -146,7 +146,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
 
         {activeDesk ? (
           <div className="mt-5 rounded-[6px] bg-section px-4 py-3">
-            <p className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+            <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
               Desk Target &amp; SLA
             </p>
             <p className="mt-1 font-body text-xs font-semibold text-heading">
@@ -161,7 +161,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
             setSubmitted(false);
             setMessage("");
           }}
-          className="mt-7 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="mt-7 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Reset
         </button>
@@ -173,14 +173,14 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
     <form onSubmit={handleSubmit} noValidate className="rounded-[6px] bg-background p-6 sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-3 pb-6">
         <div>
-          <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-heading">
+          <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-heading">
             Direct Dispatch Form
           </p>
           {activeDesk ? (
             <p className="mt-1 font-body text-xs font-medium text-primary">{activeDesk.email}</p>
           ) : null}
         </div>
-        <p className="rounded-[6px] bg-section px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
+        <p className="rounded-[6px] bg-section px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
           SLA &bull; {activeDesk?.sla ?? "24–48 HRS"}
         </p>
       </div>
@@ -190,7 +190,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
         <div ref={dropdownRef} className="relative">
           <label
             id="contact-track-label"
-            className="block font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
+            className="block font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
           >
             Inquiry Track
           </label>
@@ -264,7 +264,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
           <div>
             <label
               htmlFor="contact-name"
-              className="block font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
+              className="block font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
             >
               Your Name
             </label>
@@ -282,7 +282,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
           <div>
             <label
               htmlFor="contact-email"
-              className="block font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
+              className="block font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
             >
               Email Address
             </label>
@@ -300,7 +300,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
         {selectedMembership && track === "Membership" ? (
           <div className="flex items-center justify-between gap-4 rounded-[6px] bg-section px-4 py-3">
             <div>
-              <p className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+              <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
                 Selected Membership Tier
               </p>
               <p className="mt-0.5 font-body text-sm font-semibold text-heading">
@@ -310,7 +310,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
             <button
               type="button"
               onClick={() => setSelectedMembership(null)}
-              className="cursor-pointer font-body text-xs font-semibold uppercase tracking-[0.14em] text-text transition-colors hover:text-primary focus:outline-none"
+              className="cursor-pointer font-subheading text-xs font-semibold uppercase tracking-[0.14em] text-text transition-colors hover:text-primary focus:outline-none"
             >
               Clear
             </button>
@@ -320,7 +320,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
         <div>
           <label
             htmlFor="contact-message"
-            className="block font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
+            className="block font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
           >
             Details
           </label>
@@ -343,7 +343,7 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
           <button
             type="submit"
-            className="inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-sm"
+            className="inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-sm"
           >
             <span>Submit</span>
             <ArrowRight size={15} className="text-accent" aria-hidden="true" />

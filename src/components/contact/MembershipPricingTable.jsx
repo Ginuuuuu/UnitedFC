@@ -155,25 +155,25 @@ function PricingDeckCard({
       {isPopular ? (
         <div className="absolute top-0 right-0 flex items-center gap-1 rounded-tr-[6px] rounded-bl-[6px] bg-primary px-2.5 py-1 text-on-primary">
           <Star className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-          <span className="font-body text-[10px] font-bold uppercase tracking-[0.14em]">
+          <span className="font-subheading text-[10px] font-bold uppercase tracking-[0.14em]">
             Popular
           </span>
         </div>
       ) : isSelected ? (
         <div className="absolute top-0 right-0 flex items-center gap-1 rounded-tr-[6px] rounded-bl-[6px] bg-surface px-2.5 py-1 text-primary">
           <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
-          <span className="font-body text-[10px] font-bold uppercase tracking-[0.14em]">
+          <span className="font-subheading text-[10px] font-bold uppercase tracking-[0.14em]">
             Selected
           </span>
         </div>
       ) : null}
 
       <div className="flex flex-1 flex-col">
-        <p className="font-body text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+        <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
           {plan.tierLabel}
         </p>
 
-        <h3 className="mt-2 font-heading text-2xl font-extrabold tracking-tight text-heading">
+        <h3 className="mt-2 font-subheading text-2xl font-extrabold tracking-tight text-heading">
           {plan.name}
         </h3>
 
@@ -205,7 +205,7 @@ function PricingDeckCard({
 
         <div className="mt-auto pt-6">
           <div className="mb-4 rounded-[6px] bg-section px-3 py-2">
-            <p className="font-body text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+            <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
               Rights: {plan.rightsSummary}
             </p>
           </div>
@@ -217,7 +217,7 @@ function PricingDeckCard({
               onRegister(plan);
             }}
             className={cn(
-              "inline-flex w-full cursor-pointer items-center justify-center rounded-[6px] px-5 py-3 font-body text-xs font-bold uppercase tracking-[0.16em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+              "inline-flex w-full cursor-pointer items-center justify-center rounded-[6px] px-5 py-3 font-subheading text-xs font-bold uppercase tracking-[0.16em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
               isPopular || isSelected
                 ? "bg-primary text-on-primary hover:opacity-90"
                 : "bg-section text-heading hover:bg-primary hover:text-on-primary",
@@ -298,7 +298,7 @@ export function PricingTable({
       <div className="mb-12 flex flex-wrap items-center justify-center gap-3">
         <span
           className={cn(
-            "font-body text-xs font-bold uppercase tracking-[0.14em] transition-colors",
+            "font-subheading text-xs font-bold uppercase tracking-[0.14em] transition-colors",
             !showAnnualView ? "text-heading" : "text-text/75",
           )}
         >
@@ -326,7 +326,7 @@ export function PricingTable({
 
         <span
           className={cn(
-            "font-body text-xs font-bold uppercase tracking-[0.14em] transition-colors",
+            "font-subheading text-xs font-bold uppercase tracking-[0.14em] transition-colors",
             showAnnualView ? "text-heading" : "text-text/75",
           )}
         >
@@ -365,7 +365,7 @@ export function PricingTable({
               <Clock size={18} aria-hidden="true" />
             </div>
             <div>
-              <p className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+              <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
                 {dependencyNotice.label}
               </p>
               <p className="mt-1.5 font-body text-xs leading-relaxed text-heading/85 sm:text-sm">
@@ -374,7 +374,7 @@ export function PricingTable({
             </div>
           </div>
 
-          <span className="inline-flex w-fit shrink-0 items-center rounded-[6px] bg-surface px-3 py-1.5 font-body text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+          <span className="inline-flex w-fit shrink-0 items-center rounded-[6px] bg-surface px-3 py-1.5 font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
             Checkout Off • Intent Only
           </span>
         </div>
@@ -390,7 +390,7 @@ export function MembershipPricingSection() {
     <section id={id} className="scroll-mt-24 bg-surface py-24 md:py-32">
       <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
         <RevealBlock className="mx-auto mb-10 max-w-3xl text-center">
-          <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+          <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
             {eyebrow}
           </p>
           <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight tracking-tight text-heading sm:text-5xl">

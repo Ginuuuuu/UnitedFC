@@ -15,7 +15,7 @@ function splitTeamNameTwoLines(name = "") {
 
 export function EditorialPageHero({
   word,
-  description,
+  description = "",
   bullets = [],
   backgroundNumber = null,
   splitScore = null,
@@ -23,6 +23,8 @@ export function EditorialPageHero({
   backgroundNumberAriaLabel = "",
   wordClassName = "text-text/80",
   hideWord = false,
+  bottomCenterLabel = "",
+  bottomCenterAriaLabel = "",
 }) {
   const factor = word.length <= 5 ? word.length * 0.62 : word.length * 0.54;
   const displayWidthStyle = {
@@ -32,7 +34,7 @@ export function EditorialPageHero({
   const [rightTeamLine1, rightTeamLine2] = splitTeamNameTwoLines(splitScore?.rightLabel);
 
   return (
-    <section className="flex h-[100svh] w-full flex-col overflow-hidden bg-background pt-[var(--navbar-height)]">
+    <section className="hero-original-typography flex h-[100svh] w-full flex-col overflow-hidden bg-background pt-[var(--navbar-height)]">
       <div className="mx-auto flex h-full w-full max-w-[var(--container-max)] flex-col justify-between px-[var(--section-padding-x)] pb-8 pt-4 sm:pb-10">
         {splitScore && scorePlacement === "below" ? (
           hideWord ? (
@@ -220,24 +222,69 @@ export function EditorialPageHero({
           </div>
         )}
 
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <p className="max-w-md font-body text-base font-medium leading-snug text-heading sm:text-lg">
-            {description}
-          </p>
+        {bottomCenterLabel ? (
+          description || bullets.length > 0 ? (
+            <div className="grid w-full grid-cols-1 items-end gap-6 md:grid-cols-[1fr_auto_1fr]">
+              <p className="max-w-sm font-body text-base font-medium leading-snug text-heading sm:text-lg lg:max-w-md">
+                {description}
+              </p>
 
-          {bullets.length > 0 ? (
-            <ul className="space-y-1.5 font-body text-xs font-medium text-text sm:text-sm">
-              {bullets.map((bullet) => (
-                <li key={bullet} className="flex items-center gap-2.5">
-                  <span className="font-bold text-primary" aria-hidden="true">
-                    +
-                  </span>
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
+              <div className="flex items-end justify-center">
+                <p
+                  aria-label={bottomCenterAriaLabel || bottomCenterLabel}
+                  className="text-center font-heading font-extrabold uppercase leading-none tracking-[0.06em] text-primary"
+                  style={{ fontSize: "clamp(2.25rem, 4.5vw, 4rem)" }}
+                >
+                  {bottomCenterLabel}
+                </p>
+              </div>
+
+              {bullets.length > 0 ? (
+                <ul className="space-y-1.5 font-body text-xs font-medium text-text sm:text-sm md:justify-self-end">
+                  {bullets.map((bullet) => (
+                    <li key={bullet} className="flex items-center gap-2.5">
+                      <span className="font-bold text-primary" aria-hidden="true">
+                        +
+                      </span>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div aria-hidden="true" />
+              )}
+            </div>
+          ) : (
+            <div className="flex w-full items-center justify-center">
+              <p
+                aria-label={bottomCenterAriaLabel || bottomCenterLabel}
+                className="text-center font-heading font-extrabold uppercase leading-none tracking-[0.06em] text-primary"
+                style={{ fontSize: "clamp(2.5rem, 5.5vw, 4.75rem)" }}
+              >
+                {bottomCenterLabel}
+              </p>
+            </div>
+          )
+        ) : (
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <p className="max-w-md font-body text-base font-medium leading-snug text-heading sm:text-lg">
+              {description}
+            </p>
+
+            {bullets.length > 0 ? (
+              <ul className="space-y-1.5 font-body text-xs font-medium text-text sm:text-sm">
+                {bullets.map((bullet) => (
+                  <li key={bullet} className="flex items-center gap-2.5">
+                    <span className="font-bold text-primary" aria-hidden="true">
+                      +
+                    </span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        )}
       </div>
     </section>
   );

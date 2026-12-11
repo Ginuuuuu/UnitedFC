@@ -11,7 +11,7 @@ export default function NotFoundPage() {
   return (
     <main className="flex min-h-[100svh] items-center bg-background pt-[var(--navbar-height)]">
       <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)] py-20">
-        <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+        <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
           STATUS 404 • VAR CHECK COMPLETE
         </p>
 
@@ -27,7 +27,7 @@ export default function NotFoundPage() {
         <div className="mt-10 flex flex-wrap items-center gap-6">
           <Link
             href={ROUTES.HOME}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
           >
             <span>Back to Home</span>
             <ArrowRight size={15} className="text-accent" aria-hidden="true" />
@@ -35,7 +35,7 @@ export default function NotFoundPage() {
 
           <Link
             href={ROUTES.DIVUP}
-            className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-primary transition-opacity hover:opacity-80 focus:outline-none"
+            className="font-subheading text-sm font-bold uppercase tracking-[0.14em] text-primary transition-opacity hover:opacity-80 focus:outline-none"
           >
             View DIVUP →
           </Link>

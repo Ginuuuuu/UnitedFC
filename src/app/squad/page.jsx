@@ -39,7 +39,7 @@ export default function SquadPage() {
       <section className="bg-surface py-20 md:py-28">
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock>
-            <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
               {system.eyebrow}
             </p>
             <h2 className="mt-4 max-w-4xl font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -55,7 +55,7 @@ export default function SquadPage() {
                   <p className="font-sports text-4xl tracking-wide text-primary sm:text-5xl">
                     {spec.value}
                   </p>
-                  <p className="mt-2 font-body text-xs font-semibold uppercase tracking-[0.14em] text-heading">
+                  <p className="mt-2 font-subheading text-xs font-semibold uppercase tracking-[0.14em] text-heading">
                     {spec.label}
                   </p>
                 </div>
@@ -69,7 +69,7 @@ export default function SquadPage() {
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 {roster.eyebrow}
               </p>
               <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl xl:text-[3.5rem]">
@@ -93,7 +93,7 @@ export default function SquadPage() {
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.24em] text-accent sm:text-sm">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.24em] text-accent sm:text-sm">
                 {trialsBanner.eyebrow} &bull; DIVUP CYCLE
               </p>
               <h2 className="mt-5 font-heading text-4xl font-extrabold leading-[0.95] tracking-tight text-on-primary sm:text-6xl xl:text-[4.5rem]">
@@ -106,7 +106,7 @@ export default function SquadPage() {
               <div className="mt-10 flex flex-wrap items-center gap-6">
                 <Link
                   href={trialsBanner.ctaHref}
-                  className="inline-flex shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-background px-9 py-4 font-body text-xs font-bold uppercase tracking-[0.18em] text-heading transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+                  className="inline-flex shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-background px-9 py-4 font-subheading text-xs font-bold uppercase tracking-[0.18em] text-heading transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
                 >
                   <span>{trialsBanner.ctaLabel}</span>
                   <ArrowRight size={16} className="text-primary" aria-hidden="true" />
@@ -114,7 +114,7 @@ export default function SquadPage() {
 
                 <a
                   href="#roster"
-                  className="inline-flex items-center gap-2 whitespace-nowrap font-body text-xs font-bold uppercase tracking-[0.18em] text-accent transition-opacity hover:opacity-80 focus:outline-none sm:text-sm"
+                  className="inline-flex items-center gap-2 whitespace-nowrap font-subheading text-xs font-bold uppercase tracking-[0.18em] text-accent transition-opacity hover:opacity-80 focus:outline-none sm:text-sm"
                 >
                   <span>Roster</span>
                 </a>
@@ -129,10 +129,10 @@ export default function SquadPage() {
                 { label: "Home Complex", value: "Chennai Grassroots Ground" },
               ].map((item) => (
                 <div key={item.label} className="flex items-baseline justify-between gap-6 py-2">
-                  <span className="shrink-0 font-body text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+                  <span className="shrink-0 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
                     {item.label}
                   </span>
-                  <span className="text-right font-heading text-lg font-bold text-on-primary sm:text-xl">
+                  <span className="text-right font-subheading text-lg font-bold text-on-primary sm:text-xl">
                     {item.value}
                   </span>
                 </div>

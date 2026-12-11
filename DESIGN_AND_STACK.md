@@ -28,12 +28,12 @@ Only the approved brand colours (and their tonal surface steps defined in `src/a
 
 All typography is loaded centrally via `next/font/google` in `src/app/layout.jsx` and mapped to CSS custom properties:
 
-| Role              | Font Family      | Weights                    | CSS Variable     | Fallback Stack                         |
-| ----------------- | ---------------- | -------------------------- | ---------------- | -------------------------------------- |
-| Main Headings     | `League Spartan` | `600`, `700`, `800`        | `--font-heading` | `ui-sans-serif, system-ui, sans-serif` |
-| Body & UI Copy    | `DM Sans`        | `400`, `500`, `600`, `700` | `--font-body`    | `ui-sans-serif, system-ui, sans-serif` |
-| Sports Statistics | `Bebas Neue`     | `400`                      | `--font-sports`  | `ui-sans-serif, system-ui, sans-serif` |
-| Cursive Accent    | `Parisienne`     | `400`                      | `--font-accent`  | `cursive`                              |
+| Role                                     | Font Family     | Weights                    | CSS Variable / Utility                      |
+| ---------------------------------------- | --------------- | -------------------------- | ------------------------------------------- |
+| Headings and display type                | `Space Grotesk` | `500`, `600`, `700`        | `--font-heading` / `font-heading`           |
+| Sub-headings, UI labels, emphasis        | `Manrope`       | `500`, `600`, `700`, `800` | `--font-subheading` / `font-subheading`     |
+| Body copy, tables, forms, documentation  | `Inter`         | `400`, `500`, `600`, `700` | `--font-body` / `font-body`                 |
+| First-section hero & navbar preservation | `League Spartan`, `DM Sans`, `Bebas Neue`, `Parisienne` | Original hero weights | `.hero-original-typography` |
 
 ---
 

@@ -36,7 +36,7 @@ export default function CommunityPage() {
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 {communityRoutine.eyebrow}
               </p>
               <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -58,12 +58,12 @@ export default function CommunityPage() {
                       <span className="font-sports text-4xl leading-none tracking-wider text-primary">
                         {item.step}
                       </span>
-                      <span className="rounded-[6px] bg-background px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.14em] text-heading/80">
+                      <span className="rounded-[6px] bg-background px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading/80">
                         {item.phase}
                       </span>
                     </div>
 
-                    <h3 className="mt-5 font-heading text-xl font-extrabold leading-snug text-heading sm:text-2xl">
+                    <h3 className="mt-5 font-subheading text-xl font-extrabold leading-snug text-heading sm:text-2xl">
                       {item.title}
                     </h3>
                     <p className="mt-3 font-body text-sm leading-relaxed text-text sm:text-base">
@@ -71,7 +71,7 @@ export default function CommunityPage() {
                     </p>
                   </div>
 
-                  <p className="mt-6 inline-flex w-fit rounded-[6px] bg-background px-3 py-1.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+                  <p className="mt-6 inline-flex w-fit rounded-[6px] bg-background px-3 py-1.5 font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
                     {item.standard}
                   </p>
                 </article>
@@ -81,10 +81,10 @@ export default function CommunityPage() {
 
           <RevealBlock className="mt-20 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-4">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 {seasonalSchedule.eyebrow}
               </p>
-              <h3 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-4xl">
+              <h3 className="mt-3 font-subheading text-3xl font-extrabold leading-tight text-heading sm:text-4xl">
                 {seasonalSchedule.title}
               </h3>
               <p className="mt-4 font-body text-sm leading-relaxed text-text sm:text-base">
@@ -100,15 +100,15 @@ export default function CommunityPage() {
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                      <span className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
                         {windowItem.code}
                       </span>
-                      <span className="rounded-[6px] bg-background px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.14em] text-heading/85">
+                      <span className="rounded-[6px] bg-background px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading/85">
                         {windowItem.cadence}
                       </span>
                     </div>
 
-                    <h4 className="mt-4 font-heading text-lg font-extrabold leading-snug text-heading sm:text-xl">
+                    <h4 className="mt-4 font-subheading text-lg font-extrabold leading-snug text-heading sm:text-xl">
                       {windowItem.title}
                     </h4>
                     <p className="mt-2.5 font-body text-sm leading-relaxed text-text">
@@ -128,7 +128,7 @@ export default function CommunityPage() {
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:sticky lg:top-28 lg:col-span-5">
               <RevealBlock>
-                <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                   {privateSection.eyebrow}
                 </p>
                 <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -139,12 +139,12 @@ export default function CommunityPage() {
                 </p>
 
                 <div className="mt-8 rounded-[6px] bg-background p-6">
-                  <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-primary/10 px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+                  <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-primary/10 px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
                     <Lock size={13} aria-hidden="true" />
                     <span>{privateSection.gateStatus.badge}</span>
                   </span>
 
-                  <p className="mt-3 font-heading text-base font-extrabold leading-snug text-heading">
+                  <p className="mt-3 font-subheading text-base font-extrabold leading-snug text-heading">
                     {privateSection.gateStatus.label}
                   </p>
                   <p className="mt-2 font-body text-sm leading-relaxed text-text">
@@ -155,7 +155,7 @@ export default function CommunityPage() {
                 <div className="mt-8">
                   <Link
                     href={ROUTES.JOIN}
-                    className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90"
+                    className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90"
                   >
                     <span>Join</span>
                     <ArrowRight size={15} className="text-accent" aria-hidden="true" />
@@ -177,12 +177,12 @@ export default function CommunityPage() {
                     >
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h3 className="font-heading text-2xl font-extrabold text-heading">
+                          <h3 className="font-subheading text-2xl font-extrabold text-heading">
                             {row.tier}
                           </h3>
                           <span
                             className={cn(
-                              "rounded-[6px] px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.14em]",
+                              "rounded-[6px] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em]",
                               row.eligible
                                 ? "bg-primary/10 text-primary"
                                 : "bg-surface text-heading/75",
@@ -199,7 +199,7 @@ export default function CommunityPage() {
 
                       <dl className="mt-6 space-y-3">
                         <div>
-                          <dt className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text">
+                          <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text">
                             Private Ballot
                           </dt>
                           <dd
@@ -212,7 +212,7 @@ export default function CommunityPage() {
                           </dd>
                         </div>
                         <div>
-                          <dt className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text">
+                          <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text">
                             Election Standing
                           </dt>
                           <dd className="mt-0.5 font-body text-sm leading-snug text-heading">
@@ -226,10 +226,10 @@ export default function CommunityPage() {
               </RevealBlock>
 
               <RevealBlock delay={0.08} className="mt-10">
-                <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-primary">
+                <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
                   {privateSection.governanceRulesEyebrow}
                 </p>
-                <h3 className="mt-2 font-heading text-2xl font-extrabold text-heading sm:text-3xl">
+                <h3 className="mt-2 font-subheading text-2xl font-extrabold text-heading sm:text-3xl">
                   {privateSection.governanceRulesTitle}
                 </h3>
 
@@ -239,7 +239,7 @@ export default function CommunityPage() {
                       <span className="font-sports text-2xl leading-none tracking-wider text-primary">
                         {rule.code}
                       </span>
-                      <h4 className="mt-2.5 font-heading text-lg font-bold text-heading">
+                      <h4 className="mt-2.5 font-subheading text-lg font-bold text-heading">
                         {rule.title}
                       </h4>
                       <p className="mt-2 font-body text-sm leading-relaxed text-text">

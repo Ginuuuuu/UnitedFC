@@ -75,7 +75,7 @@ export function Navbar({ items = mainNavigation }) {
       };
 
   return (
-    <header className={styles.navbarWrapper} ref={navRef}>
+    <header className={`${styles.navbarWrapper} hero-original-typography`} ref={navRef}>
       <motion.nav
         className={styles.island}
         data-site-nav-inner=""

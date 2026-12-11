@@ -128,6 +128,129 @@ const UNIT_KEY_STATS = {
   ],
 };
 
+const OPPONENT_SHORT_CODES = [
+  ["madras sporting", "MSC"],
+  ["madras youth", "MYU"],
+  ["madras colts", "MDC"],
+  ["madras fc", "MFC"],
+  ["royapettah", "ROY"],
+  ["mylapore", "MYL"],
+  ["velachery", "VEL"],
+  ["triplicane", "TRI"],
+  ["adyar", "ADY"],
+  ["coastal strikers", "CST"],
+  ["coastal fc", "CFC"],
+  ["strikers", "STR"],
+  ["chennai united", "CHU"],
+  ["chennai colts", "CHC"],
+  ["guindy", "GUI"],
+  ["besant nagar", "BSN"],
+  ["marina", "MAR"],
+  ["tambaram", "TAM"],
+  ["kilpauk", "KIL"],
+  ["colts", "CLT"],
+  ["rangers", "RNG"],
+  ["rovers", "RVR"],
+];
+
+function getOpponentShortCode(name) {
+  const cleaned = String(name ?? "").trim();
+  if (!cleaned) {
+    return "OPP";
+  }
+
+  const normalized = cleaned.toLowerCase();
+  for (const [pattern, code] of OPPONENT_SHORT_CODES) {
+    if (normalized.includes(pattern)) {
+      return code;
+    }
+  }
+
+  const words = cleaned
+    .replace(/\b(u\d+|fc|sc|xi|club|united|athletic|sporting)\b/gi, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  if (words.length >= 3) {
+    return words
+      .slice(0, 3)
+      .map((word) => word[0])
+      .join("")
+      .toUpperCase();
+  }
+
+  const alphaOnly = (words.join("") || cleaned).replace(/[^a-zA-Z]/g, "").toUpperCase();
+  return alphaOnly.slice(0, 3).padEnd(3, "X");
+}
+
+const UNIT_BASE_ATTRIBUTES = {
+  FORWARDS: { pac: 82, sho: 79, pas: 72, def: 55, phy: 72 },
+  MIDFIELDERS: { pac: 75, sho: 71, pas: 81, def: 67, phy: 72 },
+  DEFENDERS: { pac: 73, sho: 58, pas: 70, def: 82, phy: 81 },
+  GOALKEEPERS: { pac: 58, sho: 55, pas: 72, def: 81, phy: 80 },
+};
+
+function clampAttribute(value) {
+  return Math.min(95, Math.max(52, Math.round(value)));
+}
+
+function buildPlayerAttributes({
+  seed = 1,
+  unit = "MIDFIELDERS",
+  tier = "Team",
+  totalGoals = 0,
+  assists = 0,
+}) {
+  const base = UNIT_BASE_ATTRIBUTES[unit] ?? UNIT_BASE_ATTRIBUTES.MIDFIELDERS;
+  const tierOffset =
+    tier === "Main Team"
+      ? 3
+      : tier === "Under19" || tier === "U19"
+        ? -4
+        : tier === "Under16" || tier === "U16"
+          ? -7
+          : 0;
+
+  const goalsNum = Math.max(0, Number(totalGoals) || 0);
+  const assistsNum = Math.max(0, Number(assists) || 0);
+
+  const goalBoost = Math.min(10, Math.round(goalsNum * 0.7));
+  const assistBoost = Math.min(10, Math.round(assistsNum * 0.85));
+
+  const pacVar = ((seed * 7) % 9) - 4;
+  const shoVar = ((seed * 11) % 7) - 3;
+  const pasVar = ((seed * 13) % 7) - 3;
+  const defVar = ((seed * 17) % 9) - 4;
+  const phyVar = ((seed * 19) % 9) - 4;
+
+  return {
+    pac: clampAttribute(
+      base.pac +
+        tierOffset +
+        Math.round(goalBoost * 0.35) +
+        Math.round(assistBoost * 0.25) +
+        pacVar,
+    ),
+    sho: clampAttribute(
+      base.sho +
+        tierOffset +
+        (unit === "GOALKEEPERS" ? 0 : goalBoost) +
+        Math.round(assistBoost * 0.2) +
+        shoVar,
+    ),
+    pas: clampAttribute(
+      base.pas + tierOffset + assistBoost + Math.round(goalBoost * 0.15) + pasVar,
+    ),
+    def: clampAttribute(
+      base.def + tierOffset + (unit === "DEFENDERS" || unit === "GOALKEEPERS" ? 3 : 0) + defVar,
+    ),
+    phy: clampAttribute(
+      base.phy + tierOffset + (unit === "DEFENDERS" || unit === "GOALKEEPERS" ? 2 : 0) + phyVar,
+    ),
+  };
+}
+
 function parseBestMatch(bestMatch, unit) {
   const [metricsPart = "", opponentPart = "Chennai United"] = String(bestMatch).split(" vs ");
   const opponent = opponentPart.trim() || "Chennai United";
@@ -219,17 +342,25 @@ function buildPerformanceProfile({
             : 8.4;
   const bestRating = bestRatingNum.toFixed(1);
 
-  const scorePool =
-    parsed.bestGoals >= 3
-      ? ["4-1 W", "4-0 W", "3-1 W"]
-      : parsed.bestGoals >= 2
-        ? ["3-1 W", "3-0 W", "4-1 W"]
-        : parsed.bestGoals === 1
-          ? ["2-0 W", "2-1 W", "3-1 W"]
-          : ["2-0 W", "1-0 W", "3-0 W"];
-  const bestScore = scorePool[seed % scorePool.length];
-
   const hasCleanSheet = /clean sheet/i.test(parsed.metricsPart);
+  const minBestTeamGoals = Math.max(1, contributions);
+  const scorePool = hasCleanSheet
+    ? [
+        `${Math.max(2, minBestTeamGoals)}-0 W`,
+        `${Math.max(1, minBestTeamGoals)}-0 W`,
+        `${Math.max(3, minBestTeamGoals)}-0 W`,
+      ]
+    : minBestTeamGoals >= 4
+      ? [`${minBestTeamGoals}-1 W`, `${minBestTeamGoals}-0 W`, `${minBestTeamGoals + 1}-1 W`]
+      : minBestTeamGoals === 3
+        ? ["3-1 W", "3-0 W", "4-1 W"]
+        : minBestTeamGoals === 2
+          ? ["2-1 W", "2-0 W", "3-1 W"]
+          : ["2-0 W", "2-1 W", "1-0 W"];
+  const bestScore = scorePool[seed % scorePool.length];
+  const bestScoreMatch = bestScore.match(/(\d+)\s*-\s*(\d+)/);
+  const bestRowScore = bestScoreMatch ? `${bestScoreMatch[1]} : ${bestScoreMatch[2]}` : "2 : 0";
+
   const hasPassStat = /pass/i.test(parsed.metricsPart);
   const highlightAddon = {
     GOALKEEPERS: hasCleanSheet ? "5 Saves • 91% Dist." : "Clean Sheet • 91% Dist.",
@@ -271,7 +402,10 @@ function buildPerformanceProfile({
       return {
         md,
         opponent: parsed.opponent,
+        opponentShort: getOpponentShortCode(parsed.opponent),
+        competition: "DIVUP5",
         venue,
+        score: bestRowScore,
         minutes: parsed.minutes,
         goals: parsed.bestGoals,
         assists: parsed.bestAssists,
@@ -296,6 +430,16 @@ function buildPerformanceProfile({
         : 0;
     remainingAssists -= rowAssists;
 
+    const keyStat = unitStats[(index + seed) % unitStats.length];
+    const rowHasCleanSheet = /\bCS\b|clean sheet/i.test(keyStat);
+    const minTeamGoals = Math.max(1, rowGoals + rowAssists);
+    const extraGoals = rowGoals === 0 && rowAssists === 0 ? (index + seed) % 3 : (index + seed) % 2;
+    const utfGoals = Math.min(4, minTeamGoals + extraGoals);
+    const drawBias =
+      !rowHasCleanSheet && utfGoals >= 1 && (index + seed) % 4 === 0 ? 0 : 1 + ((index + seed) % 2);
+    const oppGoals = rowHasCleanSheet ? 0 : Math.max(0, Math.min(utfGoals, utfGoals - drawBias));
+    const score = `${utfGoals} : ${oppGoals}`;
+
     const minutes = unit === "GOALKEEPERS" ? 90 : [90, 84, 90, 76, 88, 72][(index + seed) % 6];
     const baseRating = 7.0 + ((index * 3 + seed) % 7) * 0.1 + rowGoals * 0.35 + rowAssists * 0.25;
     const clampedRating = Math.min(bestRatingNum - 0.3, Math.max(6.8, baseRating));
@@ -303,11 +447,14 @@ function buildPerformanceProfile({
     return {
       md,
       opponent,
+      opponentShort: getOpponentShortCode(opponent),
+      competition: "DIVUP5",
       venue,
+      score,
       minutes,
       goals: rowGoals,
       assists: rowAssists,
-      keyStat: unitStats[(index + seed) % unitStats.length],
+      keyStat,
       rating: clampedRating.toFixed(1),
     };
   });
@@ -373,6 +520,13 @@ function buildSquadPlayer(spec, seed) {
     unit: spec.unit,
     tier: spec.tier,
   });
+  const attributes = buildPlayerAttributes({
+    seed,
+    unit: spec.unit,
+    tier: spec.tier,
+    totalGoals: Number(profile.totalGoals) || 0,
+    assists: profile.goalBreakdown?.assists ?? 0,
+  });
 
   return {
     id: spec.id,
@@ -391,6 +545,7 @@ function buildSquadPlayer(spec, seed) {
     age: spec.age ?? bio.age,
     quote: spec.quote,
     image: spec.image,
+    attributes,
     ...profile,
   };
 }

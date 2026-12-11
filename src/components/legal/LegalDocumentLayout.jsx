@@ -99,7 +99,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                       {sidebar.cursiveEyebrow}
                     </p>
                     {metadata?.code ? (
-                      <span className="rounded-[6px] bg-section px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text">
+                      <span className="rounded-[6px] bg-section px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text">
                         {metadata.code}
                       </span>
                     ) : null}
@@ -130,7 +130,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                           type="button"
                           onClick={() => scrollToClause(idx)}
                           aria-current={isActive ? "location" : undefined}
-                          className={`group flex w-full cursor-pointer items-center gap-3 rounded-[6px] px-2.5 py-1.5 text-left font-body text-xs uppercase tracking-[0.13em] transition-colors duration-200 focus:outline-none ${
+                          className={`group flex w-full cursor-pointer items-center gap-3 rounded-[6px] px-2.5 py-1.5 text-left font-subheading text-xs uppercase tracking-[0.13em] transition-colors duration-200 focus:outline-none ${
                             isActive
                               ? "bg-surface font-bold text-heading"
                               : "bg-transparent font-medium text-text/70 hover:bg-section hover:text-heading"
@@ -154,7 +154,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                   <div className="rounded-[6px] bg-section p-3.5 sm:p-4">
                     <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5">
                       <div>
-                        <dt className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text/75">
+                        <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text/75">
                           UPDATED
                         </dt>
                         <dd className="mt-0.5 font-body text-xs font-bold uppercase tracking-[0.08em] text-heading">
@@ -163,7 +163,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                       </div>
 
                       <div>
-                        <dt className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text/75">
+                        <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text/75">
                           SECTIONS
                         </dt>
                         <dd className="mt-0.5 font-body text-xs font-bold uppercase tracking-[0.08em] text-heading tabular-nums">
@@ -173,7 +173,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
 
                       {metadata?.jurisdiction ? (
                         <div>
-                          <dt className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text/75">
+                          <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text/75">
                             JURISDICTION
                           </dt>
                           <dd className="mt-0.5 font-body text-xs font-semibold text-heading">
@@ -184,7 +184,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
 
                       {metadata?.deskEmail ? (
                         <div>
-                          <dt className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text/75">
+                          <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text/75">
                             DATA DESK
                           </dt>
                           <dd className="mt-0.5 truncate font-body text-xs font-semibold text-primary">
@@ -204,7 +204,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                     <button
                       type="button"
                       onClick={openCookiePreferences}
-                      className="mt-3.5 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-2.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
+                      className="mt-3.5 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-2.5 font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
                     >
                       <span>Preferences</span>
                       <ArrowRight size={13} className="text-accent" aria-hidden="true" />
@@ -216,7 +216,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                       <Link
                         key={link.href}
                         href={link.href}
-                        className="inline-flex items-center gap-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-text transition-colors hover:text-primary"
+                        className="inline-flex items-center gap-1.5 font-subheading text-[11px] font-semibold uppercase tracking-[0.12em] text-text transition-colors hover:text-primary"
                       >
                         <span>{link.label}</span>
                         <ArrowRight size={12} className="text-primary" aria-hidden="true" />
@@ -255,7 +255,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                         </div>
 
                         {section.tag ? (
-                          <span className="shrink-0 rounded-[6px] bg-section px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.16em] text-text">
+                          <span className="shrink-0 rounded-[6px] bg-section px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text">
                             {section.tag}
                           </span>
                         ) : null}

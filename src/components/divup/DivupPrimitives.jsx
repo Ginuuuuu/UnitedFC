@@ -9,7 +9,7 @@ export function DivupSectionHeader({ eyebrow, title, subtitle, inverted = false 
   return (
     <div className="max-w-3xl">
       <p
-        className={`font-body text-xs font-bold uppercase tracking-[0.22em] ${
+        className={`font-subheading text-xs font-bold uppercase tracking-[0.22em] ${
           inverted ? "text-accent" : "text-primary"
         }`}
       >
@@ -43,7 +43,7 @@ export function DivupLedgerNote({ label, text, inverted = false, tone }) {
   return (
     <div className={`rounded-[6px] p-6 ${surfaceClass}`}>
       <p
-        className={`font-body text-xs font-bold uppercase tracking-[0.2em] ${
+        className={`font-subheading text-xs font-bold uppercase tracking-[0.2em] ${
           isPrimarySurface ? "text-accent" : "text-primary"
         }`}
       >
@@ -72,7 +72,7 @@ export function DivupNumberedCard({
   const numberClass = `font-sports text-3xl leading-none tracking-wider ${
     isPrimarySurface ? "text-accent" : "text-primary"
   }`;
-  const titleClass = `font-heading text-xl font-bold ${
+  const titleClass = `font-subheading text-xl font-bold ${
     isPrimarySurface ? "text-on-primary" : "text-heading"
   }`;
 

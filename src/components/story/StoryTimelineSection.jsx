@@ -28,7 +28,7 @@ export function StoryTimelineSection() {
         {/* Clean Editorial Header + Year Chapter Selector */}
         <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
               {JOURNEY_TIMELINE_HEADER.eyebrow}
             </p>
             <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight tracking-tight text-heading sm:text-5xl">
@@ -49,7 +49,7 @@ export function StoryTimelineSection() {
               role="tab"
               aria-selected={selectedYear === "ALL"}
               onClick={() => setSelectedYear("ALL")}
-              className={`cursor-pointer rounded-full px-4 py-2 font-body text-xs font-bold uppercase tracking-[0.14em] transition-colors focus:outline-none ${
+              className={`cursor-pointer rounded-full px-4 py-2 font-subheading text-xs font-bold uppercase tracking-[0.14em] transition-colors focus:outline-none ${
                 selectedYear === "ALL"
                   ? "bg-primary text-on-primary"
                   : "bg-surface text-text hover:text-heading"
@@ -67,7 +67,7 @@ export function StoryTimelineSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedYear(yearKey)}
-                  className={`cursor-pointer rounded-full px-4 py-2 font-body text-xs font-bold uppercase tracking-[0.14em] tabular-nums transition-colors focus:outline-none ${
+                  className={`cursor-pointer rounded-full px-4 py-2 font-subheading text-xs font-bold uppercase tracking-[0.14em] tabular-nums transition-colors focus:outline-none ${
                     active
                       ? "bg-primary text-on-primary"
                       : "bg-surface text-text hover:text-heading"
@@ -105,7 +105,7 @@ export function StoryTimelineSection() {
                     <span className="font-sports text-6xl leading-none tracking-wide text-primary sm:text-7xl">
                       {chapter.year}
                     </span>
-                    <span className="font-body text-xs font-bold uppercase tracking-[0.2em] text-text">
+                    <span className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-text">
                       Season {chapter.age}
                     </span>
                   </div>
@@ -124,7 +124,7 @@ export function StoryTimelineSection() {
                     <button
                       type="button"
                       onClick={() => setLightboxPhoto({ ...photo, year: chapter.year })}
-                      className="mt-6 inline-flex cursor-pointer items-center gap-1.5 font-body text-xs font-bold uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80 focus:outline-none"
+                      className="mt-6 inline-flex cursor-pointer items-center gap-1.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80 focus:outline-none"
                     >
                       <span>View Chapter Frame</span>
                       <ArrowUpRight size={14} aria-hidden="true" />

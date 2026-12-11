@@ -33,7 +33,7 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
 
   return (
     <div>
-      <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+      <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
         {desks.eyebrow}
       </p>
       <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-4xl lg:text-5xl">
@@ -75,7 +75,7 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
 
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-[6px] px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.14em]",
+                      "inline-flex items-center gap-1 rounded-[6px] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em]",
                       isActive ? "bg-background/15 text-accent" : "bg-section text-primary",
                     )}
                   >
@@ -92,7 +92,7 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
 
                 <h3
                   className={cn(
-                    "mt-4 font-heading text-xl font-extrabold transition-colors sm:text-2xl",
+                    "mt-4 font-subheading text-xl font-extrabold transition-colors sm:text-2xl",
                     isActive ? "text-on-primary" : "text-heading group-hover:text-primary",
                   )}
                 >
@@ -127,7 +127,7 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
                 <div>
                   <dt
                     className={cn(
-                      "font-body text-[10px] font-bold uppercase tracking-[0.16em]",
+                      "font-subheading text-[10px] font-bold uppercase tracking-[0.16em]",
                       isActive ? "text-accent" : "text-primary",
                     )}
                   >
@@ -146,7 +146,7 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
                 <div>
                   <dt
                     className={cn(
-                      "font-body text-[10px] font-bold uppercase tracking-[0.16em]",
+                      "font-subheading text-[10px] font-bold uppercase tracking-[0.16em]",
                       isActive ? "text-accent" : "text-primary",
                     )}
                   >
@@ -170,7 +170,7 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
         <Link
           href={ROUTES.JOIN}
-          className="inline-flex items-center gap-2 font-body text-xs font-bold uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80"
+          className="inline-flex items-center gap-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80"
         >
           <span>Membership</span>
           <ArrowUpRight size={15} aria-hidden="true" />

@@ -30,7 +30,7 @@ export default function OfflinePage() {
   );
 
   return (
-    <main className="flex min-h-[100svh] items-center bg-background pt-[var(--navbar-height)]">
+    <main className="hero-original-typography flex min-h-[100svh] items-center bg-background pt-[var(--navbar-height)]">
       <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)] py-20">
         <div className="inline-flex items-center gap-2 text-primary">
           {isOnline ? (

@@ -19,6 +19,18 @@
   --color-text: rgba(34, 30, 30, 0.74);
   --color-divider: #e4d5cd;
 
+  --app-font-heading: var(--font-gf-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --app-font-subheading: var(--font-gf-manrope), ui-sans-serif, system-ui, sans-serif;
+  --app-font-body: var(--font-gf-inter), ui-sans-serif, system-ui, sans-serif;
+  --app-font-sports: var(--font-gf-manrope), ui-sans-serif, system-ui, sans-serif;
+  --app-font-accent: var(--font-gf-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--app-font-heading);
+  --font-subheading: var(--app-font-subheading);
+  --font-body: var(--app-font-body);
+  --font-sports: var(--app-font-sports);
+  --font-accent: var(--app-font-accent);
+  --font-sans: var(--app-font-body);
+
   --container-max: 100%;
   --section-padding-x: clamp(1rem, 2vw, 2rem);
   --editorial-container-max: 100%;
@@ -54,36 +66,56 @@
   --color-text: var(--color-text);
   --color-divider: var(--color-divider);
 
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-sports: var(--font-sports), ui-sans-serif, system-ui, sans-serif;
-  --font-accent: var(--font-accent), cursive;
+  --font-sans: var(--app-font-body);
+  --font-heading: var(--app-font-heading);
+  --font-subheading: var(--app-font-subheading);
+  --font-body: var(--app-font-body);
+  --font-sports: var(--app-font-sports);
+  --font-accent: var(--app-font-accent);
+}
+
+.hero-original-typography {
+  --app-font-heading: var(--font-gf-league-spartan), ui-sans-serif, system-ui, sans-serif;
+  --app-font-subheading: var(--font-gf-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --app-font-body: var(--font-gf-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --app-font-sports: var(--font-gf-bebas-neue), ui-sans-serif, system-ui, sans-serif;
+  --app-font-accent: var(--font-gf-parisienne), cursive;
+  --font-heading: var(--app-font-heading);
+  --font-subheading: var(--app-font-subheading);
+  --font-body: var(--app-font-body);
+  --font-sports: var(--app-font-sports);
+  --font-accent: var(--app-font-accent);
+  --font-sans: var(--app-font-body);
+  font-family: var(--app-font-body);
 }
 
 @layer base {
   html {
     background-color: var(--color-background);
     color: var(--color-text);
-    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--app-font-body);
     font-size: 16px;
   }
 
   body {
     background-color: var(--color-background);
     color: var(--color-text);
-    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--app-font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1,
-  h2,
+  h2 {
+    font-family: var(--app-font-heading);
+    color: var(--color-heading);
+  }
+
   h3,
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--app-font-subheading);
     color: var(--color-heading);
   }
 }

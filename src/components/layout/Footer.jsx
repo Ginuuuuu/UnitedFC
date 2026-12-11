@@ -144,7 +144,7 @@ export function Footer() {
                 ) : null}
                 <button
                   type="submit"
-                  className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 font-body text-xs font-bold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
+                  className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
                 >
                   <span>Join Our Newsletter</span>
                   <ArrowRight size={14} className="text-accent" aria-hidden="true" />
@@ -178,7 +178,7 @@ export function Footer() {
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className={`group inline-flex font-body text-xs font-semibold uppercase tracking-[0.12em] text-heading focus:outline-none ${styles.footerLinkUnderline}`}
+                      className={`group inline-flex font-subheading text-xs font-semibold uppercase tracking-[0.12em] text-heading focus:outline-none ${styles.footerLinkUnderline}`}
                     >
                       <FlipText text={item.label} />
                     </Link>
@@ -191,7 +191,7 @@ export function Footer() {
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className={`group inline-flex font-body text-xs font-semibold uppercase tracking-[0.12em] text-heading focus:outline-none ${styles.footerLinkUnderline}`}
+                      className={`group inline-flex font-subheading text-xs font-semibold uppercase tracking-[0.12em] text-heading focus:outline-none ${styles.footerLinkUnderline}`}
                     >
                       <FlipText text={item.label} />
                     </Link>
@@ -213,7 +213,7 @@ export function Footer() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`group inline-flex font-heading text-xs font-bold uppercase tracking-[0.1em] text-primary focus:outline-none sm:text-sm ${styles.footerLinkUnderline}`}
+                      className={`group inline-flex font-subheading text-xs font-bold uppercase tracking-[0.1em] text-primary focus:outline-none sm:text-sm ${styles.footerLinkUnderline}`}
                     >
                       <FlipText text={social.label} accentOnHover={false} />
                     </a>
@@ -221,7 +221,7 @@ export function Footer() {
                     <Link
                       key={social.label}
                       href={social.href}
-                      className={`group inline-flex font-heading text-xs font-bold uppercase tracking-[0.1em] text-primary focus:outline-none sm:text-sm ${styles.footerLinkUnderline}`}
+                      className={`group inline-flex font-subheading text-xs font-bold uppercase tracking-[0.1em] text-primary focus:outline-none sm:text-sm ${styles.footerLinkUnderline}`}
                     >
                       <FlipText text={social.label} accentOnHover={false} />
                     </Link>
@@ -287,7 +287,7 @@ export function Footer() {
           <div className="flex flex-col justify-between gap-10 lg:col-span-5 lg:col-start-8">
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
               <div className="pt-1">
-                <p className="font-body text-[10px] font-bold uppercase tracking-[0.18em] text-text/75">
+                <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.18em] text-text/75">
                   Ground
                 </p>
                 <div className="mt-3 space-y-0.5 font-body text-xs leading-relaxed text-heading/90 sm:text-sm">
@@ -298,7 +298,7 @@ export function Footer() {
               </div>
 
               <div className="pt-1">
-                <p className="font-body text-[10px] font-bold uppercase tracking-[0.18em] text-text/75">
+                <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.18em] text-text/75">
                   Online
                 </p>
                 <p className="mt-3">
@@ -314,10 +314,10 @@ export function Footer() {
 
             <div className="flex items-end justify-between gap-6">
               <div className="w-full max-w-xs pt-1">
-                <p className="font-body text-[10px] font-bold uppercase tracking-[0.18em] text-text/75">
+                <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.18em] text-text/75">
                   Club Desk
                 </p>
-                <p className="mt-3 font-heading text-2xl font-bold tracking-tight text-text sm:text-3xl">
+                <p className="mt-3 font-subheading text-2xl font-bold tracking-tight text-text sm:text-3xl">
                   +91 (44) 2047-011
                 </p>
               </div>

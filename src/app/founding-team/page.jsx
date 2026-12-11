@@ -34,7 +34,7 @@ export default function FoundingTeamPage() {
               <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
                 {/* Left Column: Operating Thesis + Strategic Backing Callout Card */}
                 <div className="lg:col-span-6">
-                  <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                  <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                     {thesis.eyebrow}
                   </p>
                   <h2 className="mt-4 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl">
@@ -45,7 +45,7 @@ export default function FoundingTeamPage() {
                   </p>
 
                   <div className="mt-8 rounded-[6px] bg-background p-6 sm:p-7">
-                    <p className="font-body text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
+                    <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
                       {thesis.anchorNote.label}
                     </p>
                     <p className="mt-2.5 font-body text-sm leading-relaxed text-heading/90 sm:text-base">
@@ -70,7 +70,7 @@ export default function FoundingTeamPage() {
 
                   <a
                     href="#founders-board"
-                    className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-3.5 font-body text-xs font-bold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90"
+                    className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90"
                   >
                     <span>{thesis.ctaLabel}</span>
                     <ArrowDown size={15} className="text-accent" aria-hidden="true" />
@@ -89,7 +89,7 @@ export default function FoundingTeamPage() {
                           {metric.value}
                         </p>
                         <div className="mt-5">
-                          <p className="font-body text-xs font-bold uppercase tracking-[0.14em] text-heading sm:text-sm">
+                          <p className="font-subheading text-xs font-bold uppercase tracking-[0.14em] text-heading sm:text-sm">
                             {metric.label}
                           </p>
                           {metric.detail ? (
@@ -117,7 +117,7 @@ export default function FoundingTeamPage() {
           {/* Operating Wings Header */}
           <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 {pillars.eyebrow}
               </p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -140,21 +140,21 @@ export default function FoundingTeamPage() {
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="font-body text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                      <span className="font-subheading text-xs font-bold uppercase tracking-[0.18em] text-primary">
                         {wing.code}
                       </span>
                       {wing.status ? (
-                        <span className="rounded-[6px] bg-surface px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.14em] text-heading">
+                        <span className="rounded-[6px] bg-surface px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading">
                           {wing.status}
                         </span>
                       ) : null}
                     </div>
 
-                    <h3 className="mt-4 font-heading text-2xl font-bold leading-snug text-heading">
+                    <h3 className="mt-4 font-subheading text-2xl font-bold leading-snug text-heading">
                       {wing.title}
                     </h3>
 
-                    <p className="mt-2 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+                    <p className="mt-2 font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
                       <EnomotiaText text={wing.seats} />
                     </p>
 
@@ -165,7 +165,7 @@ export default function FoundingTeamPage() {
 
                   {wing.deliverables?.length ? (
                     <div className="mt-6 rounded-[6px] bg-section/80 p-4">
-                      <p className="font-body text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
+                      <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
                         Wing Deliverables
                       </p>
                       <ul className="mt-3 space-y-2 font-body text-xs leading-relaxed text-heading/90">
@@ -190,7 +190,7 @@ export default function FoundingTeamPage() {
           {/* Non-Negotiable Standards: 4 Standard Cards */}
           <RevealBlock className="mt-24 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 {principles.eyebrow}
               </p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-4xl">
@@ -213,7 +213,7 @@ export default function FoundingTeamPage() {
                     <span className="font-sports text-3xl leading-none tracking-wider text-primary">
                       {item.code}
                     </span>
-                    <h3 className="mt-3 font-heading text-xl font-bold text-heading sm:text-2xl">
+                    <h3 className="mt-3 font-subheading text-xl font-bold text-heading sm:text-2xl">
                       {item.title}
                     </h3>
                     <p className="mt-2.5 font-body text-sm leading-relaxed text-text">
@@ -223,7 +223,7 @@ export default function FoundingTeamPage() {
 
                   {item.enforcement ? (
                     <div className="mt-5 rounded-[6px] bg-section/80 px-4 py-3">
-                      <p className="font-body text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
+                      <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
                         Enforcement
                       </p>
                       <p className="mt-1 font-body text-xs font-medium leading-relaxed text-heading/90">
@@ -243,7 +243,7 @@ export default function FoundingTeamPage() {
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-primary">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 {milestones.eyebrow}
               </p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -266,14 +266,14 @@ export default function FoundingTeamPage() {
                         <span className="font-sports text-3xl leading-none tracking-wider text-primary">
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <span className="font-body text-[11px] font-bold uppercase tracking-[0.16em] text-text">
+                        <span className="font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-text">
                           {item.seats}
                         </span>
                       </div>
 
                       <span
                         className={cn(
-                          "rounded-[6px] px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-[0.14em]",
+                          "rounded-[6px] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em]",
                           item.isActive ? "bg-primary text-on-primary" : "bg-surface text-heading",
                         )}
                       >
@@ -281,7 +281,7 @@ export default function FoundingTeamPage() {
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-heading text-2xl font-extrabold leading-snug text-heading">
+                    <h3 className="mt-4 font-subheading text-2xl font-extrabold leading-snug text-heading">
                       {item.title}
                     </h3>
                     <p className="mt-3 font-body text-sm leading-relaxed text-text sm:text-base">
@@ -291,7 +291,7 @@ export default function FoundingTeamPage() {
 
                   {item.deliverables?.length ? (
                     <div className="mt-6 rounded-[6px] bg-background/80 p-4 sm:p-5">
-                      <p className="font-body text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
+                      <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
                         Phase Deliverables
                       </p>
                       <ul className="mt-3 space-y-2 font-body text-xs leading-relaxed text-heading/90 sm:text-sm">
@@ -320,7 +320,7 @@ export default function FoundingTeamPage() {
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <p className="font-body text-xs font-bold uppercase tracking-[0.22em] text-accent">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
                 {closing.eyebrow}
               </p>
               <h2 className="mt-4 font-heading text-3xl font-extrabold leading-tight text-on-primary sm:text-5xl">
@@ -337,7 +337,7 @@ export default function FoundingTeamPage() {
                       <p className="font-sports text-3xl leading-none tracking-wide text-accent">
                         {highlight.value}
                       </p>
-                      <p className="mt-2 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-on-primary/90">
+                      <p className="mt-2 font-subheading text-[11px] font-semibold uppercase tracking-[0.14em] text-on-primary/90">
                         {highlight.label}
                       </p>
                     </div>
@@ -348,7 +348,7 @@ export default function FoundingTeamPage() {
 
             <div className="lg:col-span-5">
               <div className="rounded-[6px] bg-background p-7 text-heading sm:p-8">
-                <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-primary">
+                <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
                   {closing.cardTitle}
                 </p>
                 <p className="mt-3 font-body text-sm leading-relaxed text-text sm:text-base">
@@ -358,7 +358,7 @@ export default function FoundingTeamPage() {
                 <div className="mt-7 flex flex-wrap items-center gap-4">
                   <Link
                     href={closing.primaryCta.href}
-                    className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-body text-xs font-bold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90"
+                    className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90"
                   >
                     <span>{closing.primaryCta.label}</span>
                     <ArrowRight size={15} className="text-accent" aria-hidden="true" />
@@ -366,7 +366,7 @@ export default function FoundingTeamPage() {
 
                   <Link
                     href={closing.secondaryCta.href}
-                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-[6px] bg-section px-5 py-3.5 font-body text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:bg-surface"
+                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-[6px] bg-section px-5 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:bg-surface"
                   >
                     <span>{closing.secondaryCta.label}</span>
                     <ArrowRight size={14} className="text-primary" aria-hidden="true" />

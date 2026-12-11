@@ -19,21 +19,20 @@ The colours below are the **only** permitted brand colours in the project:
 
 - Always reference colours through centralized CSS variables or their mapped Tailwind theme tokens (`bg-background`, `bg-navbar` / `bg-section`, `bg-surface`, `bg-primary`, `bg-secondary`, `text-on-primary`, `text-accent`, `text-heading`, `text-text`).
 - The top navigation bar (`Navbar`) uses only warm ivory (`#FBF7F6`) fading cleanly to transparent (never maroon).
-- **Card Radius Rules**: Use `rounded-[6px]` (`6px` corner radius) across all cards (`Matches`, `DIVUP`, `Founding Team`, `Fan-Owned`, `Community`, `Join`, `News`, `Contact`, Legal pages, and global consent cards). Keep `Home` (`/`), `Story` (`/story`), and `Squad` (`/squad` & `/squad/[slug]`) open and unboxed.
+- **Card Radius Rules**: Use `rounded-[6px]` (`6px` corner radius) across all cards (`Matches`, `DIVUP`, `Founding Team`, `Fan-Owned`, `Community`, `Join`, `News`, `Contact`, Legal pages, Player Profile Section 2 performance dashboard, and global consent cards). Keep `Home` (`/`), `Story` (`/story`), and the main `Squad` (`/squad` & player hero) open and unboxed.
 - **Strictly do not use divider lines, horizontal or vertical hairline rules (`border-t`, `border-b`, `border-y`, `border-l`, `border-r`, `divide-y`, `divide-x`, `<hr>`), or accent indicator bars (`h-[2px]`, `h-[3px]`, `border-l-2`, `border-t-2`) anywhere on the website.** Separate content cleanly through whitespace, grid rhythm, typography, and subtle tonal surface cards/washes.
 - Never introduce additional brand colours, arbitrary Tailwind colour values, or inline hex values in components.
 
 ### Approved Typography System
 
-The four Google Font families below are the **only** approved fonts in the project, loaded centrally via `next/font/google` in `src/app/layout.jsx`:
+All typography is loaded centrally via `next/font/google` in `src/app/layout.jsx`:
 
-| Role              | Font Family    | Weights            | CSS Variable     |
-| ----------------- | -------------- | ------------------ | ---------------- |
-| Main Headings     | League Spartan | 600, 700, 800      | `--font-heading` |
-| Body & UI         | DM Sans        | 400, 500, 600, 700 | `--font-body`    |
-| Sports Statistics | Bebas Neue     | 400                | `--font-sports`  |
-| Cursive Accent    | Parisienne     | 400                | `--font-accent`  |
-
+- **Sitewide Content (Sections 2+, Tables, Forms, Cards, Footer)**:
+  - `Space Grotesk` — Headings and display type (`font-heading`, `--font-heading`)
+  - `Manrope` — Sub-headings, UI labels, metrics, emphasis (`font-subheading` / `font-sports`, `--font-subheading`)
+  - `Inter` — Body copy, tables, forms, documentation (`font-body` / `font-sans`, `--font-body`)
+- **First Sections & Navigation Bar (`.hero-original-typography`)**:
+  - Preserves original `League Spartan`, `DM Sans`, `Bebas Neue`, and `Parisienne` inside page first sections (`HeroSection`, `EditorialPageHero`, Player Card Section 1, `OfflinePage`) and `Navbar`.
 - Do not load fonts independently inside individual components.
 - Do not introduce additional font families without explicit approval.
 

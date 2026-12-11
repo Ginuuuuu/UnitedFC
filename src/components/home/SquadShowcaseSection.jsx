@@ -59,10 +59,10 @@ function SquadPlayerFigure({ player, row, isHovered, isFaded, onActivate, onDeac
           <p className="font-sports text-xl leading-none tracking-wider text-primary sm:text-2xl">
             #{player.number}
           </p>
-          <p className="font-heading text-xs font-extrabold leading-tight text-heading sm:text-sm">
+          <p className="font-subheading text-xs font-extrabold leading-tight text-heading sm:text-sm">
             {player.name}
           </p>
-          <p className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
+          <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
             {player.position}
           </p>
         </div>
@@ -132,7 +132,7 @@ export function SquadShowcaseSection() {
       <div className="mx-auto flex w-full max-w-[var(--container-max)] justify-end">
         <Link
           href={ctaHref}
-          className="font-body text-xs font-bold uppercase tracking-[0.18em] text-primary transition-opacity hover:opacity-75 focus:outline-none sm:text-sm"
+          className="font-subheading text-xs font-bold uppercase tracking-[0.18em] text-primary transition-opacity hover:opacity-75 focus:outline-none sm:text-sm"
         >
           {ctaLabel}
         </Link>
