@@ -171,8 +171,23 @@ export default function MatchesPage() {
         secondSection={
           <div className="relative bg-background">
             {/* Section 2: Dedicated Past Match Result Section */}
-            <section id="past-match" className="scroll-mt-24 bg-section py-20 md:py-28">
-              <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
+            <section
+              id="past-match"
+              className="relative overflow-hidden scroll-mt-24 bg-section py-20 md:py-28"
+            >
+              <div className="pointer-events-none absolute inset-0 select-none" aria-hidden="true">
+                <Image
+                  src="/images/matches-lineup-bg.jpg"
+                  alt=""
+                  fill
+                  unoptimized
+                  sizes="100vw"
+                  className="object-cover object-[50%_48%] opacity-58"
+                />
+                <div className="absolute inset-0 bg-linear-to-b from-section/74 via-section/18 to-section/84" />
+              </div>
+
+              <div className="relative z-10 mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
                 <RevealBlock className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                   <div className="max-w-2xl">
                     <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">

@@ -2,6 +2,7 @@
 
 import { Check, Clock, Star } from "lucide-react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { EnomotiaText } from "@/components/ui/EnomotiaText";
 import { RevealBlock } from "@/components/ui/MotionPrimitives";
@@ -295,43 +296,45 @@ export function PricingTable({
   return (
     <div className={cn("w-full", containerClassName, className)} {...props}>
       {/* Centered Cycle View Switch */}
-      <div className="mb-12 flex flex-wrap items-center justify-center gap-3">
-        <span
-          className={cn(
-            "font-subheading text-xs font-bold uppercase tracking-[0.14em] transition-colors",
-            !showAnnualView ? "text-heading" : "text-text/75",
-          )}
-        >
-          Installment Cycle
-        </span>
-
-        <button
-          type="button"
-          role="switch"
-          aria-checked={showAnnualView}
-          aria-label="Toggle between installment cycle and annual total pricing view"
-          onClick={() => setShowAnnualView((prev) => !prev)}
-          className={cn(
-            "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-            showAnnualView ? "bg-primary" : "bg-background",
-          )}
-        >
+      <div className="mb-12 flex justify-center">
+        <div className="inline-flex flex-wrap items-center justify-center gap-3 rounded-full bg-surface/75 px-5 py-2.5 backdrop-blur-[2px]">
           <span
             className={cn(
-              "inline-block h-4 w-4 rounded-full transition-transform duration-200",
-              showAnnualView ? "translate-x-6 bg-on-primary" : "translate-x-1 bg-primary",
+              "font-subheading text-xs font-bold uppercase tracking-[0.14em] transition-colors",
+              !showAnnualView ? "text-heading" : "text-text/75",
             )}
-          />
-        </button>
+          >
+            Installment Cycle
+          </span>
 
-        <span
-          className={cn(
-            "font-subheading text-xs font-bold uppercase tracking-[0.14em] transition-colors",
-            showAnnualView ? "text-heading" : "text-text/75",
-          )}
-        >
-          Annual Total <span className="text-primary">(Member 2× Cycle)</span>
-        </span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={showAnnualView}
+            aria-label="Toggle between installment cycle and annual total pricing view"
+            onClick={() => setShowAnnualView((prev) => !prev)}
+            className={cn(
+              "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+              showAnnualView ? "bg-primary" : "bg-background",
+            )}
+          >
+            <span
+              className={cn(
+                "inline-block h-4 w-4 rounded-full transition-transform duration-200",
+                showAnnualView ? "translate-x-6 bg-on-primary" : "translate-x-1 bg-primary",
+              )}
+            />
+          </button>
+
+          <span
+            className={cn(
+              "font-subheading text-xs font-bold uppercase tracking-[0.14em] transition-colors",
+              showAnnualView ? "text-heading" : "text-text/75",
+            )}
+          >
+            Annual Total <span className="text-primary">(Member 2× Cycle)</span>
+          </span>
+        </div>
       </div>
 
       {/* 4-Card Scroll-Driven 3D Layered Perspective Deck */}
@@ -387,16 +390,31 @@ export function MembershipPricingSection() {
   const { id, eyebrow, title, subtitle, dependencyNotice, plans } = JOIN_MEMBERSHIP_DATA;
 
   return (
-    <section id={id} className="scroll-mt-24 bg-surface py-24 md:py-32">
-      <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
-        <RevealBlock className="mx-auto mb-10 max-w-3xl text-center">
+    <section id={id} className="relative overflow-hidden scroll-mt-24 bg-surface py-24 md:py-32">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[min(100%,860px)] select-none"
+        aria-hidden="true"
+      >
+        <Image
+          src="/images/join-lineup-bg.jpg"
+          alt=""
+          fill
+          unoptimized
+          sizes="100vw"
+          className="object-cover object-[50%_46%] opacity-58"
+        />
+        <div className="absolute inset-0 bg-linear-to-b from-surface/76 via-surface/20 to-surface" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
+        <RevealBlock className="relative mx-auto mb-10 max-w-3xl rounded-[6px] bg-surface/55 px-6 py-5 text-center backdrop-blur-[2px]">
           <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
             {eyebrow}
           </p>
           <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight tracking-tight text-heading sm:text-5xl">
             {title}
           </h2>
-          <p className="mt-4 font-body text-sm leading-relaxed text-text sm:text-base">
+          <p className="mt-4 font-body text-sm leading-relaxed text-heading/85 sm:text-base">
             <EnomotiaText text={subtitle} />
           </p>
         </RevealBlock>
