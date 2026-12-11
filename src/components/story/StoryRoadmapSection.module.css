@@ -2,8 +2,8 @@
   position: relative;
   width: 100%;
   height: clamp(4600px, 310vw, 6000px);
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
+  background-color: var(--color-background);
+  color: var(--color-heading);
 }
 
 .stickyStage {
@@ -13,7 +13,7 @@
   height: 100svh;
   min-height: 600px;
   max-height: 1080px;
-  background-color: var(--color-primary);
+  background-color: var(--color-background);
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -29,12 +29,8 @@
   align-items: center;
   text-align: center;
   padding: clamp(4.5rem, 8vh, 6.5rem) 1.5rem 2rem;
-  background: radial-gradient(
-    circle at 50% 45%,
-    var(--color-primary) 0%,
-    var(--color-secondary) 82%
-  );
-  color: var(--color-on-primary);
+  background-color: var(--color-background);
+  color: var(--color-heading);
   z-index: 20;
   box-sizing: border-box;
   opacity: 1;
@@ -57,14 +53,14 @@
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.03em;
-  color: var(--color-on-primary);
+  color: var(--color-heading);
   margin: 0;
   white-space: pre-line;
 }
 
 .introArrow {
   font-size: 1.5rem;
-  color: var(--color-accent);
+  color: var(--color-primary);
   margin-top: clamp(1.75rem, 4vh, 2.75rem);
   display: inline-block;
   animation: floatArrow 2.2s ease-in-out infinite;
@@ -115,7 +111,7 @@
 
 .pathBase {
   fill: none;
-  stroke: rgba(251, 247, 246, 0.24);
+  stroke: var(--color-divider);
   stroke-width: 2.5;
   stroke-dasharray: 6 6;
   stroke-linecap: square;
@@ -124,7 +120,7 @@
 
 .pathActive {
   fill: none;
-  stroke: var(--color-accent);
+  stroke: var(--color-primary);
   stroke-width: 3.5;
   stroke-linecap: square;
   stroke-linejoin: miter;
@@ -202,7 +198,7 @@
 
 .stemLine {
   position: absolute;
-  background-color: var(--color-accent);
+  background-color: var(--color-primary);
   will-change: transform;
 }
 
@@ -243,10 +239,10 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background-color: var(--color-accent);
+  background-color: var(--color-primary);
   box-shadow:
-    0 0 0 2px var(--color-primary),
-    0 0 12px rgba(204, 174, 155, 0.55);
+    0 0 0 2px var(--color-background),
+    0 0 10px rgba(102, 20, 42, 0.45);
   will-change: transform;
 }
 
@@ -311,7 +307,7 @@
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  color: var(--color-on-primary);
+  color: var(--color-heading);
   margin: 0 0 0.4rem 0;
 }
 
@@ -321,7 +317,7 @@
   font-weight: 600;
   font-style: italic;
   line-height: 1.35;
-  color: var(--color-accent);
+  color: var(--color-primary);
   margin-bottom: 0.35rem;
 }
 
@@ -329,7 +325,7 @@
   font-family: var(--font-body), sans-serif;
   font-size: 0.9375rem;
   line-height: 1.5;
-  color: rgba(251, 247, 246, 0.84);
+  color: var(--color-text);
   margin: 0;
 }
 
@@ -357,8 +353,7 @@
     width: 100%;
     padding: clamp(3.5rem, 8vh, 5rem) 1.25rem 3.5rem;
     box-sizing: border-box;
-    background: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-primary) 34%);
-    color: var(--color-on-primary);
+    background-color: var(--color-background);
   }
 
   .mobileIntro {
@@ -372,14 +367,14 @@
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: -0.03em;
-    color: var(--color-on-primary);
+    color: var(--color-heading);
     margin: 0;
     white-space: pre-line;
   }
 
   .mobileArrow {
     font-size: 1.5rem;
-    color: var(--color-accent);
+    color: var(--color-primary);
     margin-top: 1rem;
     animation: floatArrow 2.2s ease-in-out infinite;
   }
@@ -466,9 +461,9 @@
     width: 2px;
     background: linear-gradient(
       180deg,
-      var(--color-accent) 0%,
-      var(--color-accent) 85%,
-      rgba(251, 247, 246, 0.24) 100%
+      var(--color-primary) 0%,
+      var(--color-primary) 85%,
+      var(--color-divider) 100%
     );
   }
 
@@ -484,10 +479,10 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background-color: var(--color-accent);
+    background-color: var(--color-primary);
     box-shadow:
-      0 0 0 2px var(--color-primary),
-      0 0 10px rgba(204, 174, 155, 0.5);
+      0 0 0 2px var(--color-background),
+      0 0 10px rgba(102, 20, 42, 0.45);
     transform: translateX(1px);
     z-index: 2;
   }
@@ -509,7 +504,7 @@
     font-family: var(--font-heading), sans-serif;
     font-size: 1.45rem;
     font-weight: 800;
-    color: var(--color-on-primary);
+    color: var(--color-heading);
     line-height: 1;
   }
 
@@ -519,14 +514,14 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-accent);
+    color: var(--color-primary);
   }
 
   .mobileMilestoneTitle {
     font-family: var(--font-heading), sans-serif;
     font-size: 1.05rem;
     font-weight: 700;
-    color: var(--color-on-primary);
+    color: var(--color-heading);
     margin: 0.1rem 0;
     line-height: 1.25;
   }
@@ -537,14 +532,14 @@
     font-weight: 600;
     font-style: italic;
     line-height: 1.35;
-    color: var(--color-accent);
+    color: var(--color-primary);
   }
 
   .mobileMilestoneDesc {
     font-family: var(--font-body), sans-serif;
     font-size: 0.875rem;
     line-height: 1.5;
-    color: rgba(251, 247, 246, 0.84);
+    color: var(--color-text);
     margin: 0;
   }
 }

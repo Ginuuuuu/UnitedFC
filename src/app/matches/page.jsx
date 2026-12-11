@@ -156,7 +156,6 @@ export default function MatchesPage() {
   return (
     <main className="bg-background">
       <SectionTransitionPair
-        overlayTone="secondary"
         firstSection={
           <EditorialPageHero
             word={hero.word}

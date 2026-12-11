@@ -435,7 +435,6 @@ export function DivupFramework() {
   return (
     <main className="bg-background">
       <SectionTransitionPair
-        overlayTone="secondary"
         firstSection={
           <EditorialPageHero
             word="divup"

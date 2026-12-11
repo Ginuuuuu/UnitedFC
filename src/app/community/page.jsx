@@ -21,7 +21,6 @@ export default function CommunityPage() {
   return (
     <main className="bg-background">
       <SectionTransitionPair
-        overlayTone="secondary"
         firstSection={
           <EditorialPageHero
             word={hero.word}

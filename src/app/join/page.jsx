@@ -19,7 +19,6 @@ export default function JoinPage() {
   return (
     <main className="bg-background">
       <SectionTransitionPair
-        overlayTone="secondary"
         firstSection={
           <EditorialPageHero
             word="wanna join"

@@ -21,7 +21,6 @@ export default function FoundingTeamPage() {
     <main className="bg-background">
       {/* Section 1 Preserved + Section 2 Thesis */}
       <SectionTransitionPair
-        overlayTone="secondary"
         firstSection={
           <EditorialPageHero
             word={hero.word}

@@ -81,7 +81,6 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
   return (
     <main className="bg-background">
       <SectionTransitionPair
-        overlayTone="secondary"
         firstSection={
           <EditorialPageHero
             word={data.hero.word}
