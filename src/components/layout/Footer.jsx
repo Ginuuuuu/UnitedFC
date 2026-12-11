@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { FlipText } from "@/components/ui/FlipText";
 import { ROUTES } from "@/constants";
 import styles from "./Footer.module.css";
 
@@ -117,7 +118,7 @@ export function Footer() {
 
   return (
     <footer className={styles.footer}>
-      {/* Band 1: Dark Squad Lineup Banner */}
+      {/* Band 1: Dark Squad Lineup Banner (Charcoal Ink, Deep Maroon & Champagne Sand) */}
       <div className="relative w-full overflow-hidden bg-secondary">
         <Image
           src="/images/footer-lineup-banner.jpg"
@@ -125,14 +126,14 @@ export function Footer() {
           aria-hidden="true"
           fill
           sizes="100vw"
-          className="object-cover object-[50%_38%] opacity-65"
+          className="object-cover object-[50%_38%] opacity-75"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-linear-to-r from-secondary/85 via-primary/15 to-secondary/90"
+          className="pointer-events-none absolute inset-0 bg-linear-to-r from-secondary/92 via-primary/30 to-secondary/92"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-linear-to-b from-secondary/55 via-transparent to-secondary/70"
+          className="pointer-events-none absolute inset-0 bg-linear-to-b from-secondary/60 via-transparent to-primary/35"
           aria-hidden="true"
         />
 
@@ -148,14 +149,14 @@ export function Footer() {
               </h2>
               <Link
                 href={ROUTES.CONTACT}
-                className="mt-6 inline-flex items-center justify-center rounded-full px-6 py-2.5 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-on-primary outline-1 -outline-offset-1 outline-on-primary/55 transition-colors duration-200 hover:bg-primary hover:outline-primary focus-visible:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="group mt-6 inline-flex items-center justify-center rounded-full px-6 py-2.5 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-on-primary outline-1 -outline-offset-1 outline-accent/70 transition-colors duration-200 hover:bg-primary hover:outline-primary focus-visible:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                Connect
+                <FlipText text="Connect" accentOnHover={false} />
               </Link>
             </div>
 
             <div className="md:col-span-5 md:col-start-8 xl:col-span-4 xl:col-start-9">
-              <p className="font-body text-sm font-medium text-on-primary/85 sm:text-base">
+              <p className="font-body text-sm font-medium text-accent sm:text-base">
                 Open for new players, members &amp; partners for
               </p>
               <p className="mt-1.5 font-heading text-2xl font-bold leading-tight tracking-tight text-on-primary sm:text-3xl md:text-2xl lg:text-3xl xl:text-[2.15rem]">
@@ -172,9 +173,10 @@ export function Footer() {
           <div className="@container w-full overflow-x-clip py-[0.06em]">
             <p
               data-footer-wordmark
-              className="font-heading text-[clamp(1.75rem,11.35cqw,17rem)] font-bold leading-[0.88] tracking-[-0.04em] text-heading uppercase whitespace-nowrap"
+              className="font-heading text-[clamp(1.75rem,11.35cqw,17rem)] font-bold leading-[0.88] tracking-[-0.04em] uppercase whitespace-nowrap"
             >
-              THAMIZHAGAM FC
+              <span className="text-primary">THAMIZHAGAM</span>{" "}
+              <span className="text-heading">FC</span>
             </p>
           </div>
         </div>
@@ -184,23 +186,23 @@ export function Footer() {
       <div className="w-full bg-background pb-8 sm:pb-12 lg:pb-14">
         <div className={styles.container}>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_1.05fr_0.7fr] lg:gap-6">
-            <div className="flex flex-col items-start gap-1.5">
+            <div className="flex flex-col items-start gap-2">
               {CONTACT_CHANNELS.map((channel) => {
                 const isCopied = copiedId === channel.id;
                 return (
                   <div key={channel.id} className="inline-flex items-center gap-2">
                     <a
                       href={channel.href}
-                      className="font-body text-sm font-medium text-heading transition-colors hover:text-primary focus-visible:text-primary focus:outline-none"
+                      className={`group inline-flex font-body text-sm font-medium text-heading focus:outline-none ${styles.footerLinkUnderline}`}
                     >
-                      {channel.label}
+                      <FlipText text={channel.label} />
                     </a>
                     <button
                       type="button"
                       onClick={() => handleCopy(channel.id, channel.label)}
                       aria-label={isCopied ? `${channel.label} copied` : channel.copyAriaLabel}
                       title={isCopied ? "Copied" : "Copy"}
-                      className="inline-flex cursor-pointer items-center justify-center rounded-sm p-1 text-text/65 transition-colors hover:text-primary focus-visible:text-primary focus:outline-none"
+                      className="inline-flex cursor-pointer items-center justify-center rounded-sm p-1 text-primary/70 transition-colors hover:text-primary focus-visible:text-primary focus:outline-none"
                     >
                       {isCopied ? (
                         <Check size={13} className="text-primary" aria-hidden="true" />
@@ -215,13 +217,13 @@ export function Footer() {
 
             <div className="flex flex-col gap-1">
               <p className="font-body text-xs text-text">Club local time</p>
-              <p className="font-heading text-sm font-semibold text-heading tabular-nums">
+              <p className="font-heading text-sm font-semibold text-primary tabular-nums">
                 <span>{chennaiTime}</span>{" "}
-                <span className="font-body font-normal text-text">Chennai (IST)</span>
+                <span className="font-body font-normal text-heading/80">Chennai (IST)</span>
               </p>
             </div>
 
-            <address className="font-body text-xs leading-relaxed text-text not-italic sm:text-sm sm:leading-relaxed">
+            <address className="font-body text-xs leading-relaxed text-heading/85 not-italic sm:text-sm sm:leading-relaxed">
               {GROUND_ADDRESS_LINES.map((line) => (
                 <span key={line} className="block">
                   {line}
@@ -231,7 +233,7 @@ export function Footer() {
 
             <nav
               aria-label="Club social channels"
-              className="flex flex-col items-start gap-1.5 lg:items-end lg:text-right"
+              className="flex flex-col items-start gap-2 lg:items-end lg:text-right"
             >
               {SOCIAL_LINKS.map((social) => (
                 <a
@@ -239,9 +241,9 @@ export function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-body text-sm font-medium text-heading transition-colors hover:text-primary focus-visible:text-primary focus:outline-none"
+                  className={`group inline-flex font-body text-sm font-medium text-heading focus:outline-none ${styles.footerLinkUnderline}`}
                 >
-                  {social.label}
+                  <FlipText text={social.label} />
                 </a>
               ))}
             </nav>
@@ -250,7 +252,7 @@ export function Footer() {
       </div>
 
       {/* Band 4: Tonal Legal Floor */}
-      <div className="w-full bg-section/55 py-5 sm:py-6">
+      <div className="w-full bg-section py-5 sm:py-6">
         <div className={styles.container}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_1.05fr_0.7fr] lg:items-center lg:gap-6">
             <p className="font-body text-xs text-text">
@@ -263,9 +265,9 @@ export function Footer() {
               >
                 <Link
                   href={item.href}
-                  className="font-body text-xs text-text transition-colors hover:text-primary focus-visible:text-primary focus:outline-none"
+                  className={`group inline-flex font-body text-xs font-medium text-heading/85 focus:outline-none ${styles.footerLinkUnderline}`}
                 >
-                  {item.label}
+                  <FlipText text={item.label} />
                 </Link>
               </div>
             ))}
