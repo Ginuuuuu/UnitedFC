@@ -1,336 +1,274 @@
 "use client";
 
-import { ArrowRight, ArrowUp } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { FlipText } from "@/components/ui/FlipText";
-import { ENOMOTIA_URL, ROUTES } from "@/constants";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ROUTES } from "@/constants";
 import styles from "./Footer.module.css";
 
-const LEFT_LINKS = [
-  { label: "Home", href: ROUTES.HOME },
-  { label: "Story & Journey", href: ROUTES.STORY },
-  { label: "Founding Team", href: ROUTES.FOUNDING_TEAM },
-  { label: "Squad", href: ROUTES.SQUAD },
-  { label: "Matches", href: ROUTES.MATCHES },
-  { label: "DIVUP", href: ROUTES.DIVUP },
-  { label: "News", href: ROUTES.NEWS },
-  { label: "Contact Us", href: ROUTES.CONTACT },
+const CONTACT_CHANNELS = [
+  {
+    id: "email",
+    label: "hello@unitedfc.club",
+    href: "mailto:hello@unitedfc.club",
+    copyAriaLabel: "Copy club email address",
+  },
+  {
+    id: "phone",
+    label: "+91 44 2047 0110",
+    href: "tel:+914420470110",
+    copyAriaLabel: "Copy club phone number",
+  },
 ];
 
-const RIGHT_LINKS = [
-  { label: "100% Fan-Owned", href: ROUTES.FAN_OWNED },
-  { label: "Transparency Report", href: `${ROUTES.FAN_OWNED}#transparency-report` },
-  { label: "Join the Club", href: ROUTES.JOIN },
-  { label: "Community Voting", href: ROUTES.COMMUNITY },
-  { label: "Volunteers", href: `${ROUTES.CONTACT}#volunteers` },
-  { label: "Cookies Policy", href: ROUTES.COOKIES },
-  { label: "Privacy Policy", href: ROUTES.PRIVACY },
-  { label: "Terms of Service", href: ROUTES.TERMS },
+const GROUND_ADDRESS_LINES = [
+  "Chennai Grassroots Complex",
+  "Touchline Ground, Sector 01",
+  "Chennai 600001",
+  "Tamil Nadu, India",
 ];
 
-const SOCIALS = [
+const SOCIAL_LINKS = [
+  { label: "Instagram", href: "https://instagram.com" },
   { label: "X", href: "https://x.com" },
-  { label: "LI", href: "https://linkedin.com" },
-  { label: "IG", href: "https://instagram.com" },
-  { label: "FB", href: "https://facebook.com" },
-  { label: "WA", href: ROUTES.CONTACT },
+  { label: "YouTube", href: "https://youtube.com" },
 ];
 
-const HALFTONE_RINGS = [
-  { r: 30, count: 24, dot: 1.5, opacity: 0.35 },
-  { r: 23, count: 18, dot: 1.4, opacity: 0.5 },
-  { r: 16, count: 12, dot: 1.25, opacity: 0.65 },
-  { r: 9, count: 8, dot: 1.1, opacity: 0.8 },
+const LEGAL_LINKS = [
+  { label: "Privacy Policy", href: ROUTES.PRIVACY },
+  { label: "Terms & Conditions", href: ROUTES.TERMS },
+  { label: "Cookies Policy", href: ROUTES.COOKIES },
 ];
 
-function HalftoneRadialBurst() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 68 68"
-      className="h-14 w-14 shrink-0 text-primary sm:h-16 sm:w-16"
-      fill="currentColor"
-    >
-      {HALFTONE_RINGS.map((ring) =>
-        Array.from({ length: ring.count }, (_, idx) => {
-          const angle = (idx / ring.count) * Math.PI * 2;
-          const cx = (34 + Math.cos(angle) * ring.r).toFixed(2);
-          const cy = (34 + Math.sin(angle) * ring.r).toFixed(2);
-          return (
-            <circle
-              key={`${ring.r}-${idx}`}
-              cx={cx}
-              cy={cy}
-              r={ring.dot}
-              fillOpacity={ring.opacity}
-            />
-          );
-        }),
-      )}
-    </svg>
-  );
+const CHENNAI_TIME_FORMATTER = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Kolkata",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+function getChennaiTimeSnapshot() {
+  return CHENNAI_TIME_FORMATTER.format(new Date());
+}
+
+function getChennaiTimeServerSnapshot() {
+  return "--:--";
+}
+
+function subscribeToMinuteTicks(callback) {
+  let intervalId;
+  const now = new Date();
+  const msUntilNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50;
+
+  const timeoutId = setTimeout(() => {
+    callback();
+    intervalId = setInterval(callback, 60_000);
+  }, msUntilNextMinute);
+
+  return () => {
+    clearTimeout(timeoutId);
+    if (intervalId) {
+      clearInterval(intervalId);
+    }
+  };
 }
 
 export function Footer() {
   const pathname = usePathname();
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-  const [emailError, setEmailError] = useState("");
+  const [copiedId, setCopiedId] = useState(null);
+  const copyTimeoutRef = useRef(null);
+  const chennaiTime = useSyncExternalStore(
+    subscribeToMinuteTicks,
+    getChennaiTimeSnapshot,
+    getChennaiTimeServerSnapshot,
+  );
+
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+    };
+  }, []);
 
   if (pathname?.startsWith(`${ROUTES.SQUAD}/`)) {
     return null;
   }
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const handleSubscribe = (event) => {
-    event.preventDefault();
-    const cleaned = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)) {
-      setEmailError("Enter a valid email address.");
-      return;
+  const handleCopy = async (id, value) => {
+    try {
+      if (!navigator?.clipboard?.writeText) {
+        return;
+      }
+      await navigator.clipboard.writeText(value);
+      setCopiedId(id);
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+      copyTimeoutRef.current = setTimeout(() => {
+        setCopiedId(null);
+      }, 2000);
+    } catch {
+      // Clipboard write may fail if permission is denied.
     }
-    setEmailError("");
-    setSubscribed(true);
-    setEmail("");
   };
 
   return (
     <footer className={styles.footer}>
-      {/* Upper Band: Newsletter + Two Link Columns & Socials */}
-      <div className={styles.upperBand}>
-        <div className={`${styles.container} grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10`}>
-          {/* Left: Newsletter */}
-          <div className="lg:col-span-4">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2 className="font-heading text-3xl font-extrabold leading-[1.02] tracking-tight text-heading sm:text-4xl">
-                  Keep you in
-                  <br />
-                  the loop.
-                </h2>
-                <p className="mt-3 max-w-xs font-body text-xs leading-relaxed text-text sm:text-sm">
-                  Get the latest match logs &amp; club dispatches directly in your inbox.{" "}
-                  <span className="text-primary">*</span>
-                </p>
-              </div>
-              <HalftoneRadialBurst />
+      {/* Band 1: Dark Squad Lineup Banner */}
+      <div className="relative w-full overflow-hidden bg-secondary">
+        <Image
+          src="/images/footer-lineup-banner.jpg"
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          className="object-cover object-[50%_38%] opacity-65"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-linear-to-r from-secondary/85 via-primary/15 to-secondary/90"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-linear-to-b from-secondary/55 via-transparent to-secondary/70"
+          aria-hidden="true"
+        />
+
+        <div
+          className={`${styles.container} relative z-10 flex min-h-[240px] items-center py-10 sm:min-h-[290px] sm:py-14 lg:min-h-[320px]`}
+        >
+          <div className="grid w-full grid-cols-1 items-center gap-8 md:grid-cols-12">
+            <div className="md:col-span-5 xl:col-span-4">
+              <h2 className="font-heading text-2xl font-bold leading-[1.12] tracking-tight text-on-primary sm:text-3xl lg:text-[2.15rem]">
+                Step Into the
+                <br />
+                United Squad?
+              </h2>
+              <Link
+                href={ROUTES.CONTACT}
+                className="mt-6 inline-flex items-center justify-center rounded-full px-6 py-2.5 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-on-primary outline-1 -outline-offset-1 outline-on-primary/55 transition-colors duration-200 hover:bg-primary hover:outline-primary focus-visible:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                Connect
+              </Link>
             </div>
 
-            {subscribed ? (
-              <p className="mt-6 font-body text-sm font-semibold text-primary">
-                Locked in. Matchday updates are heading your way.
+            <div className="md:col-span-5 md:col-start-8 xl:col-span-4 xl:col-start-9">
+              <p className="font-body text-sm font-medium text-on-primary/85 sm:text-base">
+                Open for new players, members &amp; partners for
               </p>
-            ) : (
-              <form onSubmit={handleSubscribe} noValidate className="mt-6">
-                <label htmlFor="footer-newsletter-email" className="sr-only">
-                  Enter your email
-                </label>
-                <input
-                  id="footer-newsletter-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter Your Email"
-                  className="w-full rounded-md bg-background/75 px-3.5 py-3 font-body text-sm text-heading placeholder:text-text/70 transition-colors focus:bg-background focus:outline-none"
-                />
-                {emailError ? (
-                  <p className="mt-2 font-body text-xs text-primary">{emailError}</p>
-                ) : null}
-                <button
-                  type="submit"
-                  className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none"
-                >
-                  <span>Join Our Newsletter</span>
-                  <ArrowRight size={14} className="text-accent" aria-hidden="true" />
-                </button>
-              </form>
-            )}
-
-            <div className="mt-3 space-y-1 font-body text-[11px] text-text/80">
-              <p>
-                By submitting, you agree to our{" "}
-                <Link href={ROUTES.TERMS} className="text-primary hover:underline">
-                  Terms
-                </Link>{" "}
-                &amp;{" "}
-                <Link href={ROUTES.PRIVACY} className="text-primary hover:underline">
-                  Privacy Policy
-                </Link>
-                .
+              <p className="mt-1.5 font-heading text-2xl font-bold leading-tight tracking-tight text-on-primary sm:text-3xl md:text-2xl lg:text-3xl xl:text-[2.15rem]">
+                DIVUP5 Season 2026
               </p>
-              <p>
-                <span className="text-primary">*</span> No spam, just real football updates.
-              </p>
-            </div>
-          </div>
-
-          {/* Right: 2 Navigation Columns + Social Bar aligned identically with Lower Band */}
-          <div className="flex flex-col justify-between lg:col-span-5 lg:col-start-8">
-            <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-8 sm:gap-12">
-              <ul className="flex flex-col gap-3">
-                {LEFT_LINKS.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      className={`group inline-flex font-subheading text-xs font-semibold uppercase tracking-[0.12em] text-heading focus:outline-none ${styles.footerLinkUnderline}`}
-                    >
-                      <FlipText text={item.label} />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-
-              <ul className="flex flex-col gap-3">
-                {RIGHT_LINKS.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      className={`group inline-flex font-subheading text-xs font-semibold uppercase tracking-[0.12em] text-heading focus:outline-none ${styles.footerLinkUnderline}`}
-                    >
-                      <FlipText text={item.label} />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 pt-2">
-              <span className="font-body text-xs font-medium text-text sm:text-sm">
-                Follow us on socials
-              </span>
-
-              <div className="flex items-center gap-4">
-                {SOCIALS.map((social) =>
-                  social.href.startsWith("http") ? (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`group inline-flex font-subheading text-xs font-bold uppercase tracking-[0.1em] text-primary focus:outline-none sm:text-sm ${styles.footerLinkUnderline}`}
-                    >
-                      <FlipText text={social.label} accentOnHover={false} />
-                    </a>
-                  ) : (
-                    <Link
-                      key={social.label}
-                      href={social.href}
-                      className={`group inline-flex font-subheading text-xs font-bold uppercase tracking-[0.1em] text-primary focus:outline-none sm:text-sm ${styles.footerLinkUnderline}`}
-                    >
-                      <FlipText text={social.label} accentOnHover={false} />
-                    </Link>
-                  ),
-                )}
-              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Lower Band: Brand Wordmark Split + Ground/Online/Contact Details + Scroll Top */}
-      <div className={styles.lowerBand}>
-        <div className={`${styles.container} grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10`}>
-          {/* Left: Brand Lockup & Copyright */}
-          <div className="flex flex-col justify-between lg:col-span-5">
-            <div>
-              <div className="w-full max-w-xs pt-1">
-                <p className="font-body text-xs font-medium leading-snug text-heading sm:text-sm">
-                  Grassroots ambition that connects,
-                  <br />
-                  competes and endures.
-                </p>
-              </div>
-
-              <p className="mt-5 font-heading text-4xl font-extrabold leading-none tracking-[-0.04em] sm:text-5xl">
-                <span className="text-primary">Thamizhagam</span>
-                <span className="text-heading">FC</span>
-              </p>
-
-              <div className="mt-5 flex items-center gap-3.5">
-                <div className="relative h-9 w-20 shrink-0 overflow-hidden rounded-full">
-                  <Image
-                    src="/images/news-pitch.jpg"
-                    alt="United Thamizhagam FC grassroots pitch"
-                    fill
-                    sizes="80px"
-                    className="object-cover"
-                  />
-                </div>
-                <p className="max-w-[15rem] font-body text-[11px] leading-snug text-text">
-                  A structured football club built for talent, discipline, and Project 2047
-                  heritage.
-                </p>
-              </div>
-            </div>
-
-            <p className="mt-8 font-body text-[11px] font-medium text-text/80">
-              &copy; {new Date().getFullYear()}{" "}
-              <a
-                href={ENOMOTIA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-primary underline decoration-primary/45 underline-offset-4 transition-opacity hover:opacity-80 focus:outline-none"
-              >
-                ENOMOTIA
-              </a>{" "}
-              &mdash; All rights reserved.
+      {/* Band 2: Giant Edge-to-Edge Uppercase Club Wordmark */}
+      <div className="w-full bg-background pt-8 pb-6 sm:pt-10 sm:pb-8 lg:pt-12 lg:pb-10">
+        <div className={styles.container}>
+          <div className="@container w-full overflow-x-clip py-[0.06em]">
+            <p
+              data-footer-wordmark
+              className="font-heading text-[clamp(1.75rem,11.35cqw,17rem)] font-bold leading-[0.88] tracking-[-0.04em] text-heading uppercase whitespace-nowrap"
+            >
+              THAMIZHAGAM FC
             </p>
           </div>
+        </div>
+      </div>
 
-          {/* Right: Ground / Online / Hotline / Up Arrow aligned straight under nav columns */}
-          <div className="flex flex-col justify-between gap-10 lg:col-span-5 lg:col-start-8">
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-              <div className="pt-1">
-                <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.18em] text-text/75">
-                  Ground
-                </p>
-                <div className="mt-3 space-y-0.5 font-body text-xs leading-relaxed text-heading/90 sm:text-sm">
-                  <p>United Thamizhagam FC.</p>
-                  <p>Chennai Grassroots Complex</p>
-                  <p>Tamil Nadu 600001</p>
-                </div>
-              </div>
-
-              <div className="pt-1">
-                <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.18em] text-text/75">
-                  Online
-                </p>
-                <p className="mt-3">
-                  <a
-                    href="mailto:hello@unitedfc.club"
-                    className="font-body text-xs font-semibold text-primary transition-opacity hover:opacity-80 focus:outline-none sm:text-sm"
-                  >
-                    hello@unitedfc.club
-                  </a>
-                </p>
-              </div>
+      {/* Band 3: 4-Column Metadata Grid */}
+      <div className="w-full bg-background pb-8 sm:pb-12 lg:pb-14">
+        <div className={styles.container}>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_1.05fr_0.7fr] lg:gap-6">
+            <div className="flex flex-col items-start gap-1.5">
+              {CONTACT_CHANNELS.map((channel) => {
+                const isCopied = copiedId === channel.id;
+                return (
+                  <div key={channel.id} className="inline-flex items-center gap-2">
+                    <a
+                      href={channel.href}
+                      className="font-body text-sm font-medium text-heading transition-colors hover:text-primary focus-visible:text-primary focus:outline-none"
+                    >
+                      {channel.label}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(channel.id, channel.label)}
+                      aria-label={isCopied ? `${channel.label} copied` : channel.copyAriaLabel}
+                      title={isCopied ? "Copied" : "Copy"}
+                      className="inline-flex cursor-pointer items-center justify-center rounded-sm p-1 text-text/65 transition-colors hover:text-primary focus-visible:text-primary focus:outline-none"
+                    >
+                      {isCopied ? (
+                        <Check size={13} className="text-primary" aria-hidden="true" />
+                      ) : (
+                        <Copy size={13} aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                );
+              })}
             </div>
 
-            <div className="flex items-end justify-between gap-6">
-              <div className="w-full max-w-xs pt-1">
-                <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.18em] text-text/75">
-                  Club Desk
-                </p>
-                <p className="mt-3 font-subheading text-2xl font-bold tracking-tight text-text sm:text-3xl">
-                  +91 (44) 2047-011
-                </p>
-              </div>
+            <div className="flex flex-col gap-1">
+              <p className="font-body text-xs text-text">Club local time</p>
+              <p className="font-heading text-sm font-semibold text-heading tabular-nums">
+                <span>{chennaiTime}</span>{" "}
+                <span className="font-body font-normal text-text">Chennai (IST)</span>
+              </p>
+            </div>
 
-              <button
-                type="button"
-                onClick={scrollToTop}
-                aria-label="Back to Top"
-                className="inline-flex cursor-pointer items-center justify-center p-2 text-primary transition-transform duration-200 hover:-translate-y-1 focus:outline-none"
+            <address className="font-body text-xs leading-relaxed text-text not-italic sm:text-sm sm:leading-relaxed">
+              {GROUND_ADDRESS_LINES.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
+
+            <nav
+              aria-label="Club social channels"
+              className="flex flex-col items-start gap-1.5 lg:items-end lg:text-right"
+            >
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-body text-sm font-medium text-heading transition-colors hover:text-primary focus-visible:text-primary focus:outline-none"
+                >
+                  {social.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      {/* Band 4: Tonal Legal Floor */}
+      <div className="w-full bg-section/55 py-5 sm:py-6">
+        <div className={styles.container}>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_1.05fr_0.7fr] lg:items-center lg:gap-6">
+            <p className="font-body text-xs text-text">
+              Copyright &copy; 2026 United Thamizhagam FC
+            </p>
+            {LEGAL_LINKS.map((item, index) => (
+              <div
+                key={item.href}
+                className={index === LEGAL_LINKS.length - 1 ? "lg:text-right" : undefined}
               >
-                <ArrowUp size={26} strokeWidth={1.75} aria-hidden="true" />
-              </button>
-            </div>
+                <Link
+                  href={item.href}
+                  className="font-body text-xs text-text transition-colors hover:text-primary focus-visible:text-primary focus:outline-none"
+                >
+                  {item.label}
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       </div>
