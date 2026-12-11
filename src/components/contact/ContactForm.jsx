@@ -50,14 +50,11 @@ export function ContactForm({ defaultTrack = CONTACT_DATA.tracks[0] }) {
         name: detail.name,
         priceLabel: detail.priceLabel,
       });
-      setMessage((prev) => {
-        const trimmed = prev.trim();
-        const isAutoTemplate =
-          /^I would like to register provisional interest for the .+ tier \(.+\)\.$/.test(trimmed);
-        return trimmed && !isAutoTemplate
+      setMessage((prev) =>
+        prev.trim()
           ? prev
-          : `I would like to register provisional interest for the ${detail.name} tier (${detail.priceLabel}).`;
-      });
+          : `I would like to register provisional interest for the ${detail.name} tier (${detail.priceLabel}).`,
+      );
 
       window.setTimeout(() => {
         nameInputRef.current?.focus({ preventScroll: true });
