@@ -135,6 +135,7 @@ export function EditorialPageHero({
   hideWord = false,
   bottomCenterLabel = "",
   bottomCenterAriaLabel = "",
+  bottomCenterSlot = null,
 }) {
   const [hoveredTeam, setHoveredTeam] = useState(null);
   const factor = word.length <= 5 ? word.length * 0.62 : word.length * 0.54;
@@ -407,21 +408,25 @@ export function EditorialPageHero({
           </div>
         )}
 
-        {bottomCenterLabel ? (
+        {bottomCenterSlot || bottomCenterLabel ? (
           description || bullets.length > 0 ? (
             <div className="grid w-full grid-cols-1 items-end gap-6 md:grid-cols-[1fr_auto_1fr]">
               <p className="max-w-sm font-body text-base font-medium leading-snug text-heading sm:text-lg lg:max-w-md">
                 {description}
               </p>
 
-              <div className="flex items-end justify-center">
-                <p
-                  aria-label={bottomCenterAriaLabel || bottomCenterLabel}
-                  className="text-center font-heading font-extrabold uppercase leading-none tracking-[0.06em] text-primary"
-                  style={{ fontSize: "clamp(2.25rem, 4.5vw, 4rem)" }}
-                >
-                  {bottomCenterLabel}
-                </p>
+              <div className="flex w-full items-end justify-center md:w-auto">
+                {bottomCenterSlot ? (
+                  bottomCenterSlot
+                ) : (
+                  <p
+                    aria-label={bottomCenterAriaLabel || bottomCenterLabel}
+                    className="text-center font-heading font-extrabold uppercase leading-none tracking-[0.06em] text-primary"
+                    style={{ fontSize: "clamp(2.25rem, 4.5vw, 4rem)" }}
+                  >
+                    {bottomCenterLabel}
+                  </p>
+                )}
               </div>
 
               {bullets.length > 0 ? (
@@ -441,13 +446,17 @@ export function EditorialPageHero({
             </div>
           ) : (
             <div className="flex w-full items-center justify-center">
-              <p
-                aria-label={bottomCenterAriaLabel || bottomCenterLabel}
-                className="text-center font-heading font-extrabold uppercase leading-none tracking-[0.06em] text-primary"
-                style={{ fontSize: "clamp(2.5rem, 5.5vw, 4.75rem)" }}
-              >
-                {bottomCenterLabel}
-              </p>
+              {bottomCenterSlot ? (
+                bottomCenterSlot
+              ) : (
+                <p
+                  aria-label={bottomCenterAriaLabel || bottomCenterLabel}
+                  className="text-center font-heading font-extrabold uppercase leading-none tracking-[0.06em] text-primary"
+                  style={{ fontSize: "clamp(2.5rem, 5.5vw, 4.75rem)" }}
+                >
+                  {bottomCenterLabel}
+                </p>
+              )}
             </div>
           )
         ) : (
