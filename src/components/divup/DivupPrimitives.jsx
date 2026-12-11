@@ -1,5 +1,3 @@
-import { cn } from "@/lib/utils";
-
 const SURFACE_CLASSES = {
   background: "bg-background",
   section: "bg-section",
@@ -7,14 +5,13 @@ const SURFACE_CLASSES = {
   primary: "bg-primary",
 };
 
-export function DivupSectionHeader({ eyebrow, title, subtitle, inverted = false, accentClass }) {
+export function DivupSectionHeader({ eyebrow, title, subtitle, inverted = false }) {
   return (
     <div className="max-w-3xl">
       <p
-        className={cn(
-          "font-subheading text-xs font-bold uppercase tracking-[0.22em]",
-          accentClass ?? (inverted ? "text-accent" : "text-primary"),
-        )}
+        className={`font-subheading text-xs font-bold uppercase tracking-[0.22em] ${
+          inverted ? "text-accent" : "text-primary"
+        }`}
       >
         {eyebrow}
       </p>
@@ -38,28 +35,24 @@ export function DivupSectionHeader({ eyebrow, title, subtitle, inverted = false,
   );
 }
 
-export function DivupLedgerNote({ label, text, inverted = false, tone, theme }) {
+export function DivupLedgerNote({ label, text, inverted = false, tone }) {
   const resolvedTone = tone ?? (inverted ? "primary" : "background");
   const isPrimarySurface = resolvedTone === "primary";
-  const surfaceClass = theme
-    ? theme.softBg
-    : (SURFACE_CLASSES[resolvedTone] ?? SURFACE_CLASSES.background);
+  const surfaceClass = SURFACE_CLASSES[resolvedTone] ?? SURFACE_CLASSES.background;
 
   return (
-    <div className={cn("rounded-[6px] p-6", surfaceClass)}>
+    <div className={`rounded-[6px] p-6 ${surfaceClass}`}>
       <p
-        className={cn(
-          "font-subheading text-xs font-bold uppercase tracking-[0.2em]",
-          theme ? theme.accentText : isPrimarySurface ? "text-accent" : "text-primary",
-        )}
+        className={`font-subheading text-xs font-bold uppercase tracking-[0.2em] ${
+          isPrimarySurface ? "text-accent" : "text-primary"
+        }`}
       >
         {label}
       </p>
       <p
-        className={cn(
-          "mt-2 max-w-3xl font-body text-sm leading-relaxed sm:text-base",
-          isPrimarySurface ? "text-on-primary/90" : "text-heading/85",
-        )}
+        className={`mt-2 max-w-3xl font-body text-sm leading-relaxed sm:text-base ${
+          isPrimarySurface ? "text-on-primary/90" : "text-heading/85"
+        }`}
       >
         {text}
       </p>
@@ -73,22 +66,19 @@ export function DivupNumberedCard({
   description,
   tone = "background",
   layout = "stacked",
-  theme,
 }) {
   const isPrimarySurface = tone === "primary";
-  const surfaceClass = theme ? theme.softBg : (SURFACE_CLASSES[tone] ?? SURFACE_CLASSES.background);
-  const numberClass = cn(
-    "font-sports text-3xl leading-none tracking-wider",
-    theme ? theme.accentText : isPrimarySurface ? "text-accent" : "text-primary",
-  );
-  const titleClass = cn(
-    "font-subheading text-xl font-bold",
-    isPrimarySurface ? "text-on-primary" : "text-heading",
-  );
+  const surfaceClass = SURFACE_CLASSES[tone] ?? SURFACE_CLASSES.background;
+  const numberClass = `font-sports text-3xl leading-none tracking-wider ${
+    isPrimarySurface ? "text-accent" : "text-primary"
+  }`;
+  const titleClass = `font-subheading text-xl font-bold ${
+    isPrimarySurface ? "text-on-primary" : "text-heading"
+  }`;
 
   if (layout === "inline") {
     return (
-      <div className={cn("rounded-[6px] p-6 sm:p-7", surfaceClass)}>
+      <div className={`rounded-[6px] p-6 sm:p-7 ${surfaceClass}`}>
         <div className="grid grid-cols-[2.75rem_1fr] items-baseline gap-4">
           <span className={numberClass}>{number}</span>
           <div>
@@ -107,7 +97,7 @@ export function DivupNumberedCard({
   }
 
   return (
-    <div className={cn("rounded-[6px] p-6 sm:p-7", surfaceClass)}>
+    <div className={`rounded-[6px] p-6 sm:p-7 ${surfaceClass}`}>
       <span className={numberClass}>{number}</span>
       <h3 className={`mt-2.5 ${titleClass}`}>{title}</h3>
       <p

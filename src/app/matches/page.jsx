@@ -2,9 +2,7 @@ import Image from "next/image";
 import { EditorialPageHero } from "@/components/layout/EditorialPageHero";
 import { SectionTransitionPair } from "@/components/layout/SectionTransition";
 import { RevealBlock } from "@/components/ui/MotionPrimitives";
-import { EDITORIAL_THEMES, getEditorialTheme } from "@/constants/editorialPalette";
 import { MATCHES_PAGE_DATA } from "@/data/matches";
-import { cn } from "@/lib/utils";
 
 export const metadata = {
   title: "Matches",
@@ -203,7 +201,7 @@ export default function MatchesPage() {
                     </p>
                   </div>
 
-                  <span className="inline-flex self-start rounded-[6px] bg-[#350008] px-4 py-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-[#FBF7F6] lg:self-end">
+                  <span className="inline-flex self-start rounded-[6px] bg-background px-4 py-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-primary lg:self-end">
                     {pastSection.badge}
                   </span>
                 </RevealBlock>
@@ -219,7 +217,7 @@ export default function MatchesPage() {
                       centerToneClass="text-primary"
                       details={pastGameDetails}
                       cardSurface="bg-background"
-                      tileSurface="bg-[#E8D6C5]/60"
+                      tileSurface="bg-section"
                     />
                   </RevealBlock>
 
@@ -228,10 +226,10 @@ export default function MatchesPage() {
                     className="rounded-[6px] bg-background p-6 shadow-[0_10px_28px_rgba(34,30,30,0.05)] sm:p-8 lg:col-span-5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#7A1725]">
+                      <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
                         Opening Day Outcome
                       </p>
-                      <span className="rounded-[6px] bg-[#7A1725] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-[#FBF7F6]">
+                      <span className="rounded-[6px] bg-primary px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-on-primary">
                         +3 League Pts
                       </span>
                     </div>
@@ -246,34 +244,34 @@ export default function MatchesPage() {
                     </p>
 
                     <div className="mt-6 grid grid-cols-3 gap-3">
-                      <div className="rounded-[6px] bg-[#E8D6C5] p-4 text-center">
-                        <p className="font-sports text-3xl leading-none tracking-wide text-[#350008] tabular-nums sm:text-4xl">
+                      <div className="rounded-[6px] bg-section p-4 text-center">
+                        <p className="font-sports text-3xl leading-none tracking-wide text-primary tabular-nums sm:text-4xl">
                           {pastGame ? pastGame.goalsFor : "—"}
                         </p>
-                        <p className="mt-1.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-[#7A1725]">
+                        <p className="mt-1.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading">
                           Goals For
                         </p>
                       </div>
-                      <div className="rounded-[6px] bg-[#DED9D3] p-4 text-center">
-                        <p className="font-sports text-3xl leading-none tracking-wide text-[#A64B50] tabular-nums sm:text-4xl">
+                      <div className="rounded-[6px] bg-section p-4 text-center">
+                        <p className="font-sports text-3xl leading-none tracking-wide text-heading tabular-nums sm:text-4xl">
                           {pastGame ? pastGame.goalsAgainst : "—"}
                         </p>
-                        <p className="mt-1.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-[#111113]">
+                        <p className="mt-1.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading">
                           Conceded
                         </p>
                       </div>
-                      <div className="rounded-[6px] bg-[#D6B58C] p-4 text-center">
-                        <p className="font-sports text-3xl leading-none tracking-wide text-[#111113] tabular-nums sm:text-4xl">
+                      <div className="rounded-[6px] bg-section p-4 text-center">
+                        <p className="font-sports text-3xl leading-none tracking-wide text-primary tabular-nums sm:text-4xl">
                           +1
                         </p>
-                        <p className="mt-1.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-[#350008]">
+                        <p className="mt-1.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading">
                           Goal Diff
                         </p>
                       </div>
                     </div>
 
-                    <div className="mt-5 rounded-[6px] bg-[#E8D6C5]/75 p-4">
-                      <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A1725]">
+                    <div className="mt-5 rounded-[6px] bg-section p-4">
+                      <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
                         Verified Scoring Sequence
                       </p>
                       <p className="mt-1.5 font-body text-xs font-semibold text-heading sm:text-sm">
@@ -286,11 +284,11 @@ export default function MatchesPage() {
             </section>
 
             {/* Section 3: Matchday Stats — Asymmetric 12-Column Card Grid */}
-            <section id="match-stats" className="scroll-mt-24 bg-[#DED9D3] py-20 md:py-28">
+            <section id="match-stats" className="scroll-mt-24 bg-background py-20 md:py-28">
               <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-16">
                 {/* Left Column: Header + 3 Summary Stat Cards */}
                 <RevealBlock className="lg:col-span-5">
-                  <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#350008]">
+                  <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                     {stats.eyebrow}
                   </p>
                   <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -301,24 +299,16 @@ export default function MatchesPage() {
                   </p>
 
                   <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    {stats.summaryFields.map((field, index) => {
-                      const theme = getEditorialTheme(index);
-                      return (
-                        <div key={field.key} className="rounded-[6px] bg-background p-5 sm:p-6">
-                          <p
-                            className={cn(
-                              "font-sports text-5xl leading-none tracking-wide tabular-nums sm:text-6xl",
-                              theme.accentText,
-                            )}
-                          >
-                            {formatStatValue(stats.totals[field.key])}
-                          </p>
-                          <p className="mt-3 font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-heading">
-                            {field.label}
-                          </p>
-                        </div>
-                      );
-                    })}
+                    {stats.summaryFields.map((field) => (
+                      <div key={field.key} className="rounded-[6px] bg-surface p-5 sm:p-6">
+                        <p className="font-sports text-5xl leading-none tracking-wide text-primary tabular-nums sm:text-6xl">
+                          {formatStatValue(stats.totals[field.key])}
+                        </p>
+                        <p className="mt-3 font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-heading">
+                          {field.label}
+                        </p>
+                      </div>
+                    ))}
                   </div>
                 </RevealBlock>
 
@@ -330,14 +320,14 @@ export default function MatchesPage() {
                     columns={["Player", "Matches", "Goals"]}
                     rows={stats.scorers}
                     emptyMessage="No goal scorers recorded yet — awaits opening fixture after trials."
-                    cardSurface="bg-background"
-                    rowSurface="bg-[#E8D6C5]/60"
+                    cardSurface="bg-surface"
+                    rowSurface="bg-background"
                     renderRowValues={(entry) => (
                       <>
-                        <span className="text-right font-sports text-xl tracking-wide text-[#A64B50] tabular-nums">
+                        <span className="text-right font-sports text-xl tracking-wide text-text tabular-nums">
                           {entry.matches}
                         </span>
-                        <span className="text-right font-sports text-xl tracking-wide text-[#350008] tabular-nums">
+                        <span className="text-right font-sports text-xl tracking-wide text-primary tabular-nums">
                           {entry.goals}
                         </span>
                       </>
@@ -350,11 +340,11 @@ export default function MatchesPage() {
                     columns={["Player", "Yellow", "Red"]}
                     rows={stats.cards}
                     emptyMessage="No yellow or red cards recorded yet — awaits opening fixture after trials."
-                    cardSurface="bg-background"
-                    rowSurface="bg-[#DED9D3]/65"
+                    cardSurface="bg-surface"
+                    rowSurface="bg-background"
                     renderRowValues={(entry) => (
                       <>
-                        <span className="text-right font-sports text-xl tracking-wide text-[#7A1725] tabular-nums">
+                        <span className="text-right font-sports text-xl tracking-wide text-heading tabular-nums">
                           {entry.yellow}
                         </span>
                         <span className="text-right font-sports text-xl tracking-wide text-primary tabular-nums">
@@ -368,11 +358,11 @@ export default function MatchesPage() {
             </section>
 
             {/* Section 4: Key Match Events & Tactical Breakdown */}
-            <section id="match-breakdown" className="scroll-mt-24 bg-[#E8D6C5]/45 py-20 md:py-28">
+            <section id="match-breakdown" className="scroll-mt-24 bg-surface py-20 md:py-28">
               <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
                 <RevealBlock className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                   <div className="max-w-2xl">
-                    <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#7A1725]">
+                    <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                       {matchTimeline.eyebrow}
                     </p>
                     <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -383,7 +373,7 @@ export default function MatchesPage() {
                     </p>
                   </div>
 
-                  <span className="inline-flex self-start rounded-[6px] bg-[#111113] px-3.5 py-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-[#FBF7F6] lg:self-end">
+                  <span className="inline-flex self-start rounded-[6px] bg-background px-3.5 py-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-heading lg:self-end">
                     {matchTimeline.matchTag}
                   </span>
                 </RevealBlock>
@@ -398,7 +388,7 @@ export default function MatchesPage() {
                       <h3 className="font-subheading text-xl font-bold text-heading sm:text-2xl">
                         Match Timeline
                       </h3>
-                      <span className="rounded-[6px] bg-[#DED9D3] px-2.5 py-1 font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-[#111113]">
+                      <span className="rounded-[6px] bg-section px-2.5 py-1 font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
                         {matchTimeline.events.length} Key Moments
                       </span>
                     </div>
@@ -406,29 +396,19 @@ export default function MatchesPage() {
                     <ol className="mt-6 space-y-3">
                       {matchTimeline.events.map((event) => {
                         const isClubGoal = event.type === "Goal" && event.team === "UTFC";
-                        const isCaution = /card|yellow/i.test(event.type);
-                        const eventTheme = isClubGoal
-                          ? EDITORIAL_THEMES.wineRed
-                          : isCaution
-                            ? EDITORIAL_THEMES.antiqueGold
-                            : event.type === "Goal"
-                              ? EDITORIAL_THEMES.mutedRose
-                              : EDITORIAL_THEMES.stoneGrey;
 
                         return (
                           <li
                             key={`${event.minute}-${event.title}`}
-                            className={cn(
-                              "grid grid-cols-[4rem_1fr] items-start gap-4 rounded-[6px] p-4 sm:grid-cols-[4.5rem_1fr] sm:p-5",
-                              eventTheme.softBg,
-                            )}
+                            className="grid grid-cols-[4rem_1fr] items-start gap-4 rounded-[6px] bg-section p-4 sm:grid-cols-[4.5rem_1fr] sm:p-5"
                           >
                             <div className="flex flex-col items-start gap-2">
                               <span
-                                className={cn(
-                                  "inline-flex w-full items-center justify-center rounded-[6px] px-2 py-1.5 font-sports text-2xl leading-none tracking-wide tabular-nums",
-                                  isClubGoal ? eventTheme.solidBg : "bg-background text-heading",
-                                )}
+                                className={`inline-flex w-full items-center justify-center rounded-[6px] px-2 py-1.5 font-sports text-2xl leading-none tracking-wide tabular-nums ${
+                                  isClubGoal
+                                    ? "bg-primary text-on-primary"
+                                    : "bg-surface text-heading"
+                                }`}
                               >
                                 {event.minute}
                               </span>
@@ -436,12 +416,7 @@ export default function MatchesPage() {
 
                             <div>
                               <div className="flex flex-wrap items-center gap-2">
-                                <span
-                                  className={cn(
-                                    "rounded-[6px] px-2 py-0.5 font-subheading text-[10px] font-bold uppercase tracking-[0.16em]",
-                                    eventTheme.softBadge,
-                                  )}
-                                >
+                                <span className="rounded-[6px] bg-background px-2 py-0.5 font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
                                   {event.type}
                                 </span>
                                 <span className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text">
@@ -464,7 +439,7 @@ export default function MatchesPage() {
                   {/* Right: Tactical Breakdown, Squad Discipline & Venue Notes Cards */}
                   <RevealBlock delay={0.1} className="space-y-5 lg:col-span-5">
                     <div className="rounded-[6px] bg-background p-6 shadow-[0_10px_28px_rgba(34,30,30,0.05)]">
-                      <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#350008]">
+                      <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
                         {matchdayNotes.eyebrow}
                       </p>
                       <h3 className="mt-2 font-subheading text-2xl font-extrabold leading-tight text-heading sm:text-3xl">
@@ -475,74 +450,53 @@ export default function MatchesPage() {
                       </p>
                     </div>
 
-                    {matchdayNotes.items.map((note, index) => {
-                      const theme = getEditorialTheme(index);
-                      return (
-                        <article
-                          key={note.code}
-                          className="rounded-[6px] bg-background p-6 shadow-[0_10px_28px_rgba(34,30,30,0.05)]"
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span
-                              className={cn(
-                                "font-subheading text-[11px] font-bold uppercase tracking-[0.18em]",
-                                theme.accentText,
-                              )}
-                            >
-                              {note.code} • {note.category}
-                            </span>
-                            <span
-                              className={cn(
-                                "rounded-[6px] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em]",
-                                theme.softBadge,
-                              )}
-                            >
-                              {note.metric}
-                            </span>
-                          </div>
+                    {matchdayNotes.items.map((note) => (
+                      <article
+                        key={note.code}
+                        className="rounded-[6px] bg-background p-6 shadow-[0_10px_28px_rgba(34,30,30,0.05)]"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                            {note.code} • {note.category}
+                          </span>
+                          <span className="rounded-[6px] bg-surface px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading">
+                            {note.metric}
+                          </span>
+                        </div>
 
-                          <h4 className="mt-3 font-subheading text-xl font-bold leading-snug text-heading">
-                            {note.title}
-                          </h4>
-                          <p className="mt-2 font-body text-sm leading-relaxed text-text">
-                            {note.detail}
-                          </p>
+                        <h4 className="mt-3 font-subheading text-xl font-bold leading-snug text-heading">
+                          {note.title}
+                        </h4>
+                        <p className="mt-2 font-body text-sm leading-relaxed text-text">
+                          {note.detail}
+                        </p>
 
-                          <ul
-                            className={cn(
-                              "mt-4 space-y-2 rounded-[6px] p-4 font-body text-xs leading-relaxed text-heading sm:text-sm",
-                              theme.softBg,
-                            )}
-                          >
-                            {note.highlights.map((point) => (
-                              <li key={point} className="flex items-start gap-2.5">
-                                <span
-                                  className={cn("font-bold", theme.accentText)}
-                                  aria-hidden="true"
-                                >
-                                  +
-                                </span>
-                                <span>{point}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </article>
-                      );
-                    })}
+                        <ul className="mt-4 space-y-2 rounded-[6px] bg-section p-4 font-body text-xs leading-relaxed text-heading sm:text-sm">
+                          {note.highlights.map((point) => (
+                            <li key={point} className="flex items-start gap-2.5">
+                              <span className="font-bold text-primary" aria-hidden="true">
+                                +
+                              </span>
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </article>
+                    ))}
                   </RevealBlock>
                 </div>
               </div>
             </section>
 
-            {/* Section 5: Dedicated Next Match Section */}
+            {/* Section 5: Dedicated Next Match Section (Separated Cleanly from Past Match) */}
             <section
               id="next-match"
-              className="scroll-mt-24 bg-[#F3EBE7] pt-20 pb-36 md:pt-28 md:pb-44"
+              className="scroll-mt-24 bg-background pt-20 pb-36 md:pt-28 md:pb-44"
             >
               <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
                 <RevealBlock className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                   <div className="max-w-2xl">
-                    <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#7A1725]">
+                    <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                       {nextSection.eyebrow}
                     </p>
                     <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -553,7 +507,7 @@ export default function MatchesPage() {
                     </p>
                   </div>
 
-                  <span className="inline-flex self-start rounded-[6px] bg-[#D6B58C] px-4 py-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-[#111113] lg:self-end">
+                  <span className="inline-flex self-start rounded-[6px] bg-surface px-4 py-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-primary lg:self-end">
                     {nextSection.badge}
                   </span>
                 </RevealBlock>
@@ -567,22 +521,22 @@ export default function MatchesPage() {
                       homeTeam="United Thamizhagam FC"
                       awayTeam={nextGame ? nextGame.opponent : "TBD"}
                       centerValue={nextGame ? nextGame.kickoff : "TBD"}
-                      centerToneClass="text-[#350008]"
+                      centerToneClass="text-heading/80"
                       details={nextGameDetails}
-                      cardSurface="bg-background"
-                      tileSurface="bg-[#DED9D3]/60"
+                      cardSurface="bg-surface"
+                      tileSurface="bg-background"
                     />
                   </RevealBlock>
 
                   <RevealBlock
                     delay={0.09}
-                    className="rounded-[6px] bg-background p-6 shadow-[0_10px_28px_rgba(34,30,30,0.05)] sm:p-8 lg:col-span-5"
+                    className="rounded-[6px] bg-surface p-6 sm:p-8 lg:col-span-5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#7A1725]">
+                      <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
                         {upcomingChecklist.eyebrow}
                       </p>
-                      <span className="rounded-[6px] bg-[#111113] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-[#FBF7F6]">
+                      <span className="rounded-[6px] bg-background px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
                         Home Fixture
                       </span>
                     </div>
@@ -595,20 +549,20 @@ export default function MatchesPage() {
                     </p>
 
                     <dl className="mt-6 space-y-3">
-                      <div className="flex items-center justify-between rounded-[6px] bg-[#E8D6C5] px-4 py-3">
-                        <dt className="font-subheading text-xs font-bold uppercase tracking-[0.14em] text-[#350008]">
+                      <div className="flex items-center justify-between rounded-[6px] bg-background px-4 py-3">
+                        <dt className="font-subheading text-xs font-bold uppercase tracking-[0.14em] text-primary">
                           Gates Open
                         </dt>
                         <dd className="font-body text-sm font-semibold text-heading">15:30 IST</dd>
                       </div>
-                      <div className="flex items-center justify-between rounded-[6px] bg-[#D6B58C]/65 px-4 py-3">
-                        <dt className="font-subheading text-xs font-bold uppercase tracking-[0.14em] text-[#7A1725]">
+                      <div className="flex items-center justify-between rounded-[6px] bg-background px-4 py-3">
+                        <dt className="font-subheading text-xs font-bold uppercase tracking-[0.14em] text-primary">
                           Team Warm-Up
                         </dt>
                         <dd className="font-body text-sm font-semibold text-heading">15:50 IST</dd>
                       </div>
-                      <div className="flex items-center justify-between rounded-[6px] bg-[#DED9D3] px-4 py-3">
-                        <dt className="font-subheading text-xs font-bold uppercase tracking-[0.14em] text-[#111113]">
+                      <div className="flex items-center justify-between rounded-[6px] bg-background px-4 py-3">
+                        <dt className="font-subheading text-xs font-bold uppercase tracking-[0.14em] text-primary">
                           Entry Access
                         </dt>
                         <dd className="font-body text-sm font-semibold text-heading">South Gate</dd>
@@ -620,40 +574,29 @@ export default function MatchesPage() {
                 {/* 4-Column Structured Preparation & Checklist Cards */}
                 <RevealBlock delay={0.12} className="mt-12">
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-                    {upcomingChecklist.items.map((item, index) => {
-                      const theme = getEditorialTheme(index);
-                      return (
-                        <article
-                          key={item.step}
-                          className={cn(
-                            "flex flex-col justify-between rounded-[6px] p-6",
-                            theme.softBg,
-                          )}
-                        >
-                          <div>
-                            <div className="flex items-center justify-between gap-3">
-                              <span
-                                className={cn(
-                                  "font-sports text-3xl leading-none tracking-wider",
-                                  theme.accentText,
-                                )}
-                              >
-                                {item.step}
-                              </span>
-                              <span className="rounded-[6px] bg-background px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading">
-                                {item.value}
-                              </span>
-                            </div>
-                            <h3 className="mt-4 font-subheading text-lg font-extrabold leading-snug text-heading">
-                              {item.label}
-                            </h3>
-                            <p className="mt-2 font-body text-sm leading-relaxed text-text">
-                              {item.detail}
-                            </p>
+                    {upcomingChecklist.items.map((item) => (
+                      <article
+                        key={item.step}
+                        className="flex flex-col justify-between rounded-[6px] bg-surface p-6"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-3">
+                            <span className="font-sports text-3xl leading-none tracking-wider text-primary">
+                              {item.step}
+                            </span>
+                            <span className="rounded-[6px] bg-background px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading">
+                              {item.value}
+                            </span>
                           </div>
-                        </article>
-                      );
-                    })}
+                          <h3 className="mt-4 font-subheading text-lg font-extrabold leading-snug text-heading">
+                            {item.label}
+                          </h3>
+                          <p className="mt-2 font-body text-sm leading-relaxed text-text">
+                            {item.detail}
+                          </p>
+                        </div>
+                      </article>
+                    ))}
                   </div>
                 </RevealBlock>
               </div>

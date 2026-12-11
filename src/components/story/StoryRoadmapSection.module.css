@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   height: clamp(4600px, 310vw, 6000px);
-  background-color: #f3ebe7;
+  background-color: var(--color-background);
   color: var(--color-heading);
 }
 
@@ -13,7 +13,7 @@
   height: 100svh;
   min-height: 600px;
   max-height: 1080px;
-  background-color: #f3ebe7;
+  background-color: var(--color-background);
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -29,7 +29,7 @@
   align-items: center;
   text-align: center;
   padding: clamp(4.5rem, 8vh, 6.5rem) 1.5rem 2rem;
-  background: radial-gradient(circle at 50% 45%, #e8d6c5 0%, #f3ebe7 55%, #ded9d3 100%);
+  background-color: var(--color-background);
   color: var(--color-heading);
   z-index: 20;
   box-sizing: border-box;
@@ -111,7 +111,7 @@
 
 .pathBase {
   fill: none;
-  stroke: #ded9d3;
+  stroke: var(--color-divider);
   stroke-width: 2.5;
   stroke-dasharray: 6 6;
   stroke-linecap: square;
@@ -120,6 +120,7 @@
 
 .pathActive {
   fill: none;
+  stroke: var(--color-primary);
   stroke-width: 3.5;
   stroke-linecap: square;
   stroke-linejoin: miter;
@@ -457,7 +458,12 @@
     top: 14px;
     bottom: 24px;
     width: 2px;
-    background: linear-gradient(180deg, #7a1725 0%, #a64b50 35%, #d6b58c 70%, #350008 100%);
+    background: linear-gradient(
+      180deg,
+      var(--color-primary) 0%,
+      var(--color-primary) 85%,
+      var(--color-divider) 100%
+    );
   }
 
   .mobileMilestoneItem {

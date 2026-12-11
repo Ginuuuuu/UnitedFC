@@ -5,7 +5,6 @@ import { EditorialPageHero } from "@/components/layout/EditorialPageHero";
 import { SectionTransitionPair } from "@/components/layout/SectionTransition";
 import { EnomotiaText } from "@/components/ui/EnomotiaText";
 import { RevealBlock } from "@/components/ui/MotionPrimitives";
-import { EDITORIAL_THEMES, getEditorialTheme } from "@/constants/editorialPalette";
 import { FOUNDING_TEAM_DATA } from "@/data/foundingTeam";
 import { cn } from "@/lib/utils";
 
@@ -30,12 +29,12 @@ export default function FoundingTeamPage() {
           />
         }
         secondSection={
-          <section className="w-full bg-[#DED9D3] py-20 md:py-28">
+          <section className="w-full bg-surface py-20 md:py-28">
             <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
               <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
                 {/* Left Column: Operating Thesis + Strategic Backing Callout Card */}
                 <div className="lg:col-span-6">
-                  <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#7A1725]">
+                  <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                     {thesis.eyebrow}
                   </p>
                   <h2 className="mt-4 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl">
@@ -46,7 +45,7 @@ export default function FoundingTeamPage() {
                   </p>
 
                   <div className="mt-8 rounded-[6px] bg-background p-6 sm:p-7">
-                    <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-[#A64B50]">
+                    <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
                       {thesis.anchorNote.label}
                     </p>
                     <p className="mt-2.5 font-body text-sm leading-relaxed text-heading/90 sm:text-base">
@@ -57,7 +56,7 @@ export default function FoundingTeamPage() {
                       <ul className="mt-4 space-y-2 font-body text-xs leading-relaxed text-text sm:text-sm">
                         {thesis.anchorNote.highlights.map((highlight) => (
                           <li key={highlight} className="flex items-start gap-2.5">
-                            <span className="font-bold text-[#7A1725]" aria-hidden="true">
+                            <span className="font-bold text-primary" aria-hidden="true">
                               +
                             </span>
                             <span>
@@ -71,47 +70,36 @@ export default function FoundingTeamPage() {
 
                   <a
                     href="#founders-board"
-                    className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[#350008] px-7 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-[#FBF7F6] transition-colors hover:bg-[#7A1725]"
+                    className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90"
                   >
                     <span>{thesis.ctaLabel}</span>
-                    <ArrowDown size={15} className="text-[#D6B58C]" aria-hidden="true" />
+                    <ArrowDown size={15} className="text-accent" aria-hidden="true" />
                   </a>
                 </div>
 
-                {/* Right Column: 2x2 Metrics Cards With Muted Heritage Colors */}
+                {/* Right Column: 2x2 Metrics Cards */}
                 <div className="lg:col-span-6">
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    {thesis.metrics.map((metric, index) => {
-                      const theme = getEditorialTheme(index);
-                      return (
-                        <div
-                          key={metric.label}
-                          className={cn(
-                            "flex flex-col justify-between rounded-[6px] p-6",
-                            index === 0 ? "bg-background" : theme.softBg,
-                          )}
-                        >
-                          <p
-                            className={cn(
-                              "font-sports text-5xl leading-none tracking-wide sm:text-6xl",
-                              theme.accentText,
-                            )}
-                          >
-                            {metric.value}
+                    {thesis.metrics.map((metric) => (
+                      <div
+                        key={metric.label}
+                        className="flex flex-col justify-between rounded-[6px] bg-background p-6"
+                      >
+                        <p className="font-sports text-5xl leading-none tracking-wide text-primary sm:text-6xl">
+                          {metric.value}
+                        </p>
+                        <div className="mt-5">
+                          <p className="font-subheading text-xs font-bold uppercase tracking-[0.14em] text-heading sm:text-sm">
+                            {metric.label}
                           </p>
-                          <div className="mt-5">
-                            <p className="font-subheading text-xs font-bold uppercase tracking-[0.14em] text-heading sm:text-sm">
-                              {metric.label}
+                          {metric.detail ? (
+                            <p className="mt-2 font-body text-xs leading-relaxed text-text">
+                              {metric.detail}
                             </p>
-                            {metric.detail ? (
-                              <p className="mt-2 font-body text-xs leading-relaxed text-text">
-                                {metric.detail}
-                              </p>
-                            ) : null}
-                          </div>
+                          ) : null}
                         </div>
-                      );
-                    })}
+                      </div>
+                    ))}
                   </div>
                 </div>
               </RevealBlock>
@@ -124,12 +112,12 @@ export default function FoundingTeamPage() {
       <FoundingBoardShowcase />
 
       {/* Section 4: Three Operating Wings + Non-Negotiable Standards */}
-      <section className="w-full bg-[#E8D6C5]/45 py-24 md:py-32">
+      <section className="w-full bg-section py-24 md:py-32">
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           {/* Operating Wings Header */}
           <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#350008]">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 {pillars.eyebrow}
               </p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -145,90 +133,64 @@ export default function FoundingTeamPage() {
           {/* 3 Wing Cards */}
           <RevealBlock>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-              {pillars.items.map((wing, index) => {
-                const theme = getEditorialTheme(index);
-                return (
-                  <article
-                    key={wing.code}
-                    className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 sm:p-7"
-                  >
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <span
-                          className={cn(
-                            "font-subheading text-xs font-bold uppercase tracking-[0.18em]",
-                            theme.accentText,
-                          )}
-                        >
-                          {wing.code}
+              {pillars.items.map((wing) => (
+                <article
+                  key={wing.code}
+                  className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 sm:p-7"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="font-subheading text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                        {wing.code}
+                      </span>
+                      {wing.status ? (
+                        <span className="rounded-[6px] bg-surface px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading">
+                          {wing.status}
                         </span>
-                        {wing.status ? (
-                          <span
-                            className={cn(
-                              "rounded-[6px] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em]",
-                              theme.softBadge,
-                            )}
-                          >
-                            {wing.status}
-                          </span>
-                        ) : null}
-                      </div>
-
-                      <h3 className="mt-4 font-subheading text-2xl font-bold leading-snug text-heading">
-                        {wing.title}
-                      </h3>
-
-                      <p
-                        className={cn(
-                          "mt-2 font-subheading text-[11px] font-bold uppercase tracking-[0.14em]",
-                          theme.accentText,
-                        )}
-                      >
-                        <EnomotiaText text={wing.seats} />
-                      </p>
-
-                      <p className="mt-3 font-body text-sm leading-relaxed text-text sm:text-base">
-                        <EnomotiaText text={wing.summary} />
-                      </p>
+                      ) : null}
                     </div>
 
-                    {wing.deliverables?.length ? (
-                      <div className={cn("mt-6 rounded-[6px] p-4", theme.softBg)}>
-                        <p
-                          className={cn(
-                            "font-subheading text-[10px] font-bold uppercase tracking-[0.18em]",
-                            theme.deepText,
-                          )}
-                        >
-                          Wing Deliverables
-                        </p>
-                        <ul className="mt-3 space-y-2 font-body text-xs leading-relaxed text-heading/90">
-                          {wing.deliverables.map((deliverable) => (
-                            <li key={deliverable} className="flex items-start gap-2.5">
-                              <span
-                                className={cn("font-bold", theme.accentText)}
-                                aria-hidden="true"
-                              >
-                                +
-                              </span>
-                              <span>
-                                <EnomotiaText text={deliverable} />
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ) : null}
-                  </article>
-                );
-              })}
+                    <h3 className="mt-4 font-subheading text-2xl font-bold leading-snug text-heading">
+                      {wing.title}
+                    </h3>
+
+                    <p className="mt-2 font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+                      <EnomotiaText text={wing.seats} />
+                    </p>
+
+                    <p className="mt-3 font-body text-sm leading-relaxed text-text sm:text-base">
+                      <EnomotiaText text={wing.summary} />
+                    </p>
+                  </div>
+
+                  {wing.deliverables?.length ? (
+                    <div className="mt-6 rounded-[6px] bg-section/80 p-4">
+                      <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
+                        Wing Deliverables
+                      </p>
+                      <ul className="mt-3 space-y-2 font-body text-xs leading-relaxed text-heading/90">
+                        {wing.deliverables.map((deliverable) => (
+                          <li key={deliverable} className="flex items-start gap-2.5">
+                            <span className="font-bold text-primary" aria-hidden="true">
+                              +
+                            </span>
+                            <span>
+                              <EnomotiaText text={deliverable} />
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </article>
+              ))}
             </div>
           </RevealBlock>
 
           {/* Non-Negotiable Standards: 4 Standard Cards */}
           <RevealBlock className="mt-24 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#A64B50]">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 {principles.eyebrow}
               </p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-4xl">
@@ -242,48 +204,35 @@ export default function FoundingTeamPage() {
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-8">
-              {principles.items.map((item, index) => {
-                const theme = getEditorialTheme(index + 2);
-                return (
-                  <article
-                    key={item.code}
-                    className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 sm:p-7"
-                  >
-                    <div>
-                      <span
-                        className={cn(
-                          "font-sports text-3xl leading-none tracking-wider",
-                          theme.accentText,
-                        )}
-                      >
-                        {item.code}
-                      </span>
-                      <h3 className="mt-3 font-subheading text-xl font-bold text-heading sm:text-2xl">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2.5 font-body text-sm leading-relaxed text-text">
-                        {item.detail}
+              {principles.items.map((item) => (
+                <article
+                  key={item.code}
+                  className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 sm:p-7"
+                >
+                  <div>
+                    <span className="font-sports text-3xl leading-none tracking-wider text-primary">
+                      {item.code}
+                    </span>
+                    <h3 className="mt-3 font-subheading text-xl font-bold text-heading sm:text-2xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 font-body text-sm leading-relaxed text-text">
+                      {item.detail}
+                    </p>
+                  </div>
+
+                  {item.enforcement ? (
+                    <div className="mt-5 rounded-[6px] bg-section/80 px-4 py-3">
+                      <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
+                        Enforcement
+                      </p>
+                      <p className="mt-1 font-body text-xs font-medium leading-relaxed text-heading/90">
+                        <EnomotiaText text={item.enforcement} />
                       </p>
                     </div>
-
-                    {item.enforcement ? (
-                      <div className={cn("mt-5 rounded-[6px] px-4 py-3", theme.softBg)}>
-                        <p
-                          className={cn(
-                            "font-subheading text-[10px] font-bold uppercase tracking-[0.18em]",
-                            theme.deepText,
-                          )}
-                        >
-                          Enforcement
-                        </p>
-                        <p className="mt-1 font-body text-xs font-medium leading-relaxed text-heading/90">
-                          <EnomotiaText text={item.enforcement} />
-                        </p>
-                      </div>
-                    ) : null}
-                  </article>
-                );
-              })}
+                  ) : null}
+                </article>
+              ))}
             </div>
           </RevealBlock>
         </div>
@@ -294,7 +243,7 @@ export default function FoundingTeamPage() {
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#7A1725]">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 {milestones.eyebrow}
               </p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -308,96 +257,70 @@ export default function FoundingTeamPage() {
           </RevealBlock>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {milestones.items.map((item, index) => {
-              const theme = getEditorialTheme(index);
-              return (
-                <RevealBlock key={item.code} delay={index * 0.05}>
-                  <article
-                    className={cn(
-                      "flex h-full flex-col justify-between rounded-[6px] p-6 sm:p-8",
-                      theme.softBg,
-                    )}
-                  >
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-baseline gap-3">
-                          <span
-                            className={cn(
-                              "font-sports text-3xl leading-none tracking-wider",
-                              theme.accentText,
-                            )}
-                          >
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <span className="font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-text">
-                            {item.seats}
-                          </span>
-                        </div>
-
-                        <span
-                          className={cn(
-                            "rounded-[6px] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em]",
-                            item.isActive ? theme.badge : "bg-background text-heading",
-                          )}
-                        >
-                          {item.status}
+            {milestones.items.map((item, index) => (
+              <RevealBlock key={item.code} delay={index * 0.05}>
+                <article className="flex h-full flex-col justify-between rounded-[6px] bg-section p-6 sm:p-8">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-baseline gap-3">
+                        <span className="font-sports text-3xl leading-none tracking-wider text-primary">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-text">
+                          {item.seats}
                         </span>
                       </div>
 
-                      <h3 className="mt-4 font-subheading text-2xl font-extrabold leading-snug text-heading">
-                        {item.title}
-                      </h3>
-                      <p className="mt-3 font-body text-sm leading-relaxed text-text sm:text-base">
-                        <EnomotiaText text={item.summary} />
-                      </p>
+                      <span
+                        className={cn(
+                          "rounded-[6px] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em]",
+                          item.isActive ? "bg-primary text-on-primary" : "bg-surface text-heading",
+                        )}
+                      >
+                        {item.status}
+                      </span>
                     </div>
 
-                    {item.deliverables?.length ? (
-                      <div className="mt-6 rounded-[6px] bg-background p-4 sm:p-5">
-                        <p
-                          className={cn(
-                            "font-subheading text-[10px] font-bold uppercase tracking-[0.18em]",
-                            theme.accentText,
-                          )}
-                        >
-                          Phase Deliverables
-                        </p>
-                        <ul className="mt-3 space-y-2 font-body text-xs leading-relaxed text-heading/90 sm:text-sm">
-                          {item.deliverables.map((deliverable) => (
-                            <li key={deliverable} className="flex items-start gap-2.5">
-                              <span
-                                className={cn("font-bold", theme.accentText)}
-                                aria-hidden="true"
-                              >
-                                +
-                              </span>
-                              <span>
-                                <EnomotiaText text={deliverable} />
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ) : null}
-                  </article>
-                </RevealBlock>
-              );
-            })}
+                    <h3 className="mt-4 font-subheading text-2xl font-extrabold leading-snug text-heading">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 font-body text-sm leading-relaxed text-text sm:text-base">
+                      <EnomotiaText text={item.summary} />
+                    </p>
+                  </div>
+
+                  {item.deliverables?.length ? (
+                    <div className="mt-6 rounded-[6px] bg-background/80 p-4 sm:p-5">
+                      <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
+                        Phase Deliverables
+                      </p>
+                      <ul className="mt-3 space-y-2 font-body text-xs leading-relaxed text-heading/90 sm:text-sm">
+                        {item.deliverables.map((deliverable) => (
+                          <li key={deliverable} className="flex items-start gap-2.5">
+                            <span className="font-bold text-primary" aria-hidden="true">
+                              +
+                            </span>
+                            <span>
+                              <EnomotiaText text={deliverable} />
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </article>
+              </RevealBlock>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Closing Action Banner — Near Black & Burgundy Editorial Tone */}
-      <section className={cn("w-full py-24 md:py-28", EDITORIAL_THEMES.nearBlack.deepBg)}>
+      {/* Closing Action Banner */}
+      <section className="w-full bg-primary py-24 text-on-primary md:py-28">
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <p
-                className={cn(
-                  "font-subheading text-xs font-bold uppercase tracking-[0.22em]",
-                  EDITORIAL_THEMES.antiqueGold.lightAccentOnDark,
-                )}
-              >
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
                 {closing.eyebrow}
               </p>
               <h2 className="mt-4 font-heading text-3xl font-extrabold leading-tight text-on-primary sm:text-5xl">
@@ -409,36 +332,23 @@ export default function FoundingTeamPage() {
 
               {closing.highlights?.length ? (
                 <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  {closing.highlights.map((highlight, index) => {
-                    const statTone =
-                      index === 0
-                        ? EDITORIAL_THEMES.antiqueGold.lightAccentOnDark
-                        : index === 1
-                          ? EDITORIAL_THEMES.mutedRose.lightAccentOnDark
-                          : EDITORIAL_THEMES.wineRed.lightAccentOnDark;
-                    return (
-                      <div key={highlight.label} className="rounded-[6px] bg-background/10 p-4">
-                        <p
-                          className={cn(
-                            "font-sports text-3xl leading-none tracking-wide",
-                            statTone,
-                          )}
-                        >
-                          {highlight.value}
-                        </p>
-                        <p className="mt-2 font-subheading text-[11px] font-semibold uppercase tracking-[0.14em] text-on-primary/90">
-                          {highlight.label}
-                        </p>
-                      </div>
-                    );
-                  })}
+                  {closing.highlights.map((highlight) => (
+                    <div key={highlight.label} className="rounded-[6px] bg-background/10 p-4">
+                      <p className="font-sports text-3xl leading-none tracking-wide text-accent">
+                        {highlight.value}
+                      </p>
+                      <p className="mt-2 font-subheading text-[11px] font-semibold uppercase tracking-[0.14em] text-on-primary/90">
+                        {highlight.label}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               ) : null}
             </div>
 
             <div className="lg:col-span-5">
               <div className="rounded-[6px] bg-background p-7 text-heading sm:p-8">
-                <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#7A1725]">
+                <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
                   {closing.cardTitle}
                 </p>
                 <p className="mt-3 font-body text-sm leading-relaxed text-text sm:text-base">
@@ -448,26 +358,18 @@ export default function FoundingTeamPage() {
                 <div className="mt-7 flex flex-wrap items-center gap-4">
                   <Link
                     href={closing.primaryCta.href}
-                    className={cn(
-                      "inline-flex items-center gap-2.5 whitespace-nowrap rounded-full px-8 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] transition-colors",
-                      EDITORIAL_THEMES.darkBurgundy.solidBg,
-                      EDITORIAL_THEMES.darkBurgundy.solidBgHover,
-                    )}
+                    className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90"
                   >
                     <span>{closing.primaryCta.label}</span>
-                    <ArrowRight size={15} className="text-[#D6B58C]" aria-hidden="true" />
+                    <ArrowRight size={15} className="text-accent" aria-hidden="true" />
                   </Link>
 
                   <Link
                     href={closing.secondaryCta.href}
-                    className={cn(
-                      "inline-flex items-center gap-2 whitespace-nowrap rounded-[6px] px-5 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] transition-colors",
-                      EDITORIAL_THEMES.stoneGrey.softBadge,
-                      EDITORIAL_THEMES.stoneGrey.softBgHover,
-                    )}
+                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-[6px] bg-section px-5 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:bg-surface"
                   >
                     <span>{closing.secondaryCta.label}</span>
-                    <ArrowRight size={14} className="text-[#350008]" aria-hidden="true" />
+                    <ArrowRight size={14} className="text-primary" aria-hidden="true" />
                   </Link>
                 </div>
               </div>

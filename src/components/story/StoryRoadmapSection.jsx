@@ -3,7 +3,6 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLayoutEffect, useRef } from "react";
-import { getEditorialTheme } from "@/constants/editorialPalette";
 import { cn } from "@/lib/utils";
 import styles from "./StoryRoadmapSection.module.css";
 
@@ -272,21 +271,8 @@ export function StoryRoadmapSection({
         <div ref={viewportStageRef} className={styles.viewportStage}>
           <div ref={steppedWorldRef} className={styles.steppedWorld}>
             <svg className={styles.svgLayer} aria-hidden="true">
-              <defs>
-                <linearGradient id="story-heritage-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#7A1725" />
-                  <stop offset="35%" stopColor="#A64B50" />
-                  <stop offset="70%" stopColor="#D6B58C" />
-                  <stop offset="100%" stopColor="#350008" />
-                </linearGradient>
-              </defs>
               <path d={SVG_STRAIGHT_PATH} className={styles.pathBase} />
-              <path
-                ref={pathActiveRef}
-                d={SVG_STRAIGHT_PATH}
-                stroke="url(#story-heritage-stroke)"
-                className={styles.pathActive}
-              />
+              <path ref={pathActiveRef} d={SVG_STRAIGHT_PATH} className={styles.pathActive} />
             </svg>
 
             <div className={styles.leadCard}>
@@ -303,8 +289,7 @@ export function StoryRoadmapSection({
               </div>
             </div>
 
-            {STEPPED_MILESTONES.map((m, index) => {
-              const theme = getEditorialTheme(index);
+            {STEPPED_MILESTONES.map((m) => {
               const stemClass =
                 m.stemDirection === "up"
                   ? styles.stemVerticalUp
@@ -331,7 +316,6 @@ export function StoryRoadmapSection({
                     : m.textPlacement === "right"
                       ? styles.textRight
                       : styles.textLeft;
-              const readableAccent = theme.hexSolid === "#D6B58C" ? "#7A1725" : theme.hexSolid;
 
               return (
                 <div
@@ -339,22 +323,14 @@ export function StoryRoadmapSection({
                   className={styles.milestoneAnchor}
                   style={{ left: `${m.x}px`, top: `${m.y}px` }}
                 >
-                  <div
-                    className={cn(styles.stemLine, stemClass, `stem-${m.id}`)}
-                    style={{ backgroundColor: theme.hexSolid }}
-                  />
-                  <div
-                    className={cn(styles.markerDot, dotClass, `dot-${m.id}`)}
-                    style={{ backgroundColor: theme.hexSolid }}
-                  />
+                  <div className={cn(styles.stemLine, stemClass, `stem-${m.id}`)} />
+                  <div className={cn(styles.markerDot, dotClass, `dot-${m.id}`)} />
 
                   <div className={cn(styles.textGroup, textClass, `text-${m.id}`)}>
                     <h3 className={styles.itemTitle}>
-                      {m.year} <span style={{ color: readableAccent }}>{m.month}</span>
+                      {m.year} {m.month}
                     </h3>
-                    <div className={styles.itemQuote} style={{ color: readableAccent }}>
-                      {m.slangQuote}
-                    </div>
+                    <div className={styles.itemQuote}>{m.slangQuote}</div>
                     <p className={styles.itemDescription}>{m.content}</p>
                   </div>
                 </div>
@@ -389,31 +365,20 @@ export function StoryRoadmapSection({
 
         <div className={styles.mobileTimelineList}>
           <div className={styles.mobileVerticalLine} aria-hidden="true" />
-          {STEPPED_MILESTONES.map((m, index) => {
-            const theme = getEditorialTheme(index);
-            return (
-              <div key={m.id} className={styles.mobileMilestoneItem}>
-                <div
-                  className={styles.mobileMarkerDot}
-                  style={{ backgroundColor: theme.hexSolid }}
-                  aria-hidden="true"
-                />
-                <div
-                  className={cn(styles.mobileCardContent, "rounded-[6px] px-4 py-3", theme.softBg)}
-                >
-                  <div className={styles.mobileCardMeta}>
-                    <span className={styles.mobileYear}>{m.year}</span>
-                    <span className={cn(styles.mobileMonth, theme.accentText)}>{m.month}</span>
-                  </div>
-                  <h3 className={styles.mobileMilestoneTitle}>{m.title}</h3>
-                  <div className={cn(styles.mobileSlangQuote, theme.accentText)}>
-                    {m.slangQuote}
-                  </div>
-                  <p className={styles.mobileMilestoneDesc}>{m.content}</p>
+          {STEPPED_MILESTONES.map((m) => (
+            <div key={m.id} className={styles.mobileMilestoneItem}>
+              <div className={styles.mobileMarkerDot} aria-hidden="true" />
+              <div className={styles.mobileCardContent}>
+                <div className={styles.mobileCardMeta}>
+                  <span className={styles.mobileYear}>{m.year}</span>
+                  <span className={styles.mobileMonth}>{m.month}</span>
                 </div>
+                <h3 className={styles.mobileMilestoneTitle}>{m.title}</h3>
+                <div className={styles.mobileSlangQuote}>{m.slangQuote}</div>
+                <p className={styles.mobileMilestoneDesc}>{m.content}</p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     </section>
