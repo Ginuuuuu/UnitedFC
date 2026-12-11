@@ -7,6 +7,111 @@ import { useState } from "react";
  * Full-screen minimalist editorial hero for all non-Home pages.
  * Remains stationary while subsequent sections glide cleanly over it.
  */
+const WARM_IVORY_RGB = "251, 247, 246";
+const MASK_ALPHA_RGB = "0, 0, 0";
+
+/**
+ * Generates cosine-eased RGBA color stops for seamless gradient transitions
+ * without banding or abrupt linear inflection points.
+ */
+function buildCosineStops({ rgb, startPct, endPct, startAlpha, endAlpha, steps = 10 }) {
+  const stops = [];
+  for (let index = 0; index <= steps; index += 1) {
+    const progress = index / steps;
+    const eased = 0.5 * (1 - Math.cos(Math.PI * progress));
+    const alpha = startAlpha + (endAlpha - startAlpha) * eased;
+    const position = startPct + (endPct - startPct) * progress;
+    stops.push(`rgba(${rgb}, ${alpha.toFixed(3)}) ${position.toFixed(1)}%`);
+  }
+  return stops;
+}
+
+/**
+ * Builds a horizontal alpha mask directly for each crest container so its
+ * outer portion stays sharp and vivid while the inner edge facing the score
+ * dissolves smoothly into the Warm Ivory background across all viewports.
+ */
+function buildCrestMaskStyle(side) {
+  const isLeft = side === "left";
+  const stops = isLeft
+    ? [
+        `rgba(${MASK_ALPHA_RGB}, 1) 0%`,
+        ...buildCosineStops({
+          rgb: MASK_ALPHA_RGB,
+          startPct: 28,
+          endPct: 90,
+          startAlpha: 1,
+          endAlpha: 0,
+        }),
+        `rgba(${MASK_ALPHA_RGB}, 0) 100%`,
+      ]
+    : [
+        `rgba(${MASK_ALPHA_RGB}, 0) 0%`,
+        ...buildCosineStops({
+          rgb: MASK_ALPHA_RGB,
+          startPct: 10,
+          endPct: 72,
+          startAlpha: 0,
+          endAlpha: 1,
+        }),
+        `rgba(${MASK_ALPHA_RGB}, 1) 100%`,
+      ];
+
+  const maskGradient = `linear-gradient(90deg, ${stops.join(", ")})`;
+  return {
+    maskImage: maskGradient,
+    WebkitMaskImage: maskGradient,
+  };
+}
+
+function buildCenterVeilStyle(edgeClearPct, coreStartPct) {
+  const stops = [
+    `rgba(${WARM_IVORY_RGB}, 0) 0%`,
+    ...buildCosineStops({
+      rgb: WARM_IVORY_RGB,
+      startPct: edgeClearPct,
+      endPct: coreStartPct,
+      startAlpha: 0,
+      endAlpha: 1,
+      steps: 6,
+    }),
+    ...buildCosineStops({
+      rgb: WARM_IVORY_RGB,
+      startPct: 100 - coreStartPct,
+      endPct: 100 - edgeClearPct,
+      startAlpha: 1,
+      endAlpha: 0,
+      steps: 6,
+    }),
+    `rgba(${WARM_IVORY_RGB}, 0) 100%`,
+  ];
+  return {
+    background: `linear-gradient(90deg, ${stops.join(", ")})`,
+  };
+}
+
+const CREST_BACKDROP_SLOTS = [
+  {
+    side: "left",
+    oppositeSide: "right",
+    logoKey: "leftLogo",
+    positionClass: "left-2 sm:left-5 lg:left-8",
+    imageAlignClass: "object-left sm:object-center",
+    maskStyle: buildCrestMaskStyle("left"),
+  },
+  {
+    side: "right",
+    oppositeSide: "left",
+    logoKey: "rightLogo",
+    positionClass: "right-2 sm:right-5 lg:right-8",
+    imageAlignClass: "object-right sm:object-center",
+    maskStyle: buildCrestMaskStyle("right"),
+  },
+];
+
+const MOBILE_CENTER_VEIL_STYLE = buildCenterVeilStyle(16, 38);
+const DESKTOP_CENTER_VEIL_STYLE = buildCenterVeilStyle(24, 45);
+
 function splitTeamNameTwoLines(name = "") {
   const words = String(name).trim().split(/\s+/).filter(Boolean);
   if (words.length <= 1) {
@@ -46,64 +151,53 @@ export function EditorialPageHero({
     <section className="hero-original-typography relative flex h-[100svh] w-full flex-col overflow-hidden bg-background pt-[var(--navbar-height)]">
       {hasMatchLogoBackdrop ? (
         <>
-          {/* Balanced Respective Team Crest Backdrop — Smaller Footprint & Higher Clarity Ratio */}
+          {/* Balanced Respective Team Crest Backdrop with Direct Per-Crest Cosine Fade */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden"
           >
-            {splitScore.leftLogo ? (
-              <div
-                className={`absolute top-1/2 left-2 h-[58svh] w-[44vw] -translate-y-1/2 transition-all duration-700 ease-out sm:left-5 sm:h-[66svh] sm:w-[36vw] lg:left-8 lg:h-[72svh] lg:w-[34vw] ${
-                  hoveredTeam === "left"
-                    ? "scale-[1.03] opacity-100"
-                    : hoveredTeam === "right"
-                      ? "scale-[0.99] opacity-85"
-                      : "scale-100 opacity-100"
-                }`}
-              >
-                <Image
-                  src={splitScore.leftLogo}
-                  alt=""
-                  fill
-                  unoptimized
-                  priority
-                  sizes="(max-width: 640px) 44vw, 34vw"
-                  className="object-contain object-left sm:object-center"
-                />
-              </div>
-            ) : null}
+            {CREST_BACKDROP_SLOTS.map((slot) => {
+              const logoSrc = splitScore[slot.logoKey];
+              if (!logoSrc) {
+                return null;
+              }
+              const interactionClass =
+                hoveredTeam === slot.side
+                  ? "scale-[1.03] opacity-100"
+                  : hoveredTeam === slot.oppositeSide
+                    ? "scale-[0.99] opacity-85"
+                    : "scale-100 opacity-100";
 
-            {splitScore.rightLogo ? (
-              <div
-                className={`absolute top-1/2 right-2 h-[58svh] w-[44vw] -translate-y-1/2 transition-all duration-700 ease-out sm:right-5 sm:h-[66svh] sm:w-[36vw] lg:right-8 lg:h-[72svh] lg:w-[34vw] ${
-                  hoveredTeam === "right"
-                    ? "scale-[1.03] opacity-100"
-                    : hoveredTeam === "left"
-                      ? "scale-[0.99] opacity-85"
-                      : "scale-100 opacity-100"
-                }`}
-              >
-                <Image
-                  src={splitScore.rightLogo}
-                  alt=""
-                  fill
-                  unoptimized
-                  priority
-                  sizes="(max-width: 640px) 44vw, 34vw"
-                  className="object-contain object-right sm:object-center"
-                />
-              </div>
-            ) : null}
+              return (
+                <div
+                  key={slot.side}
+                  style={slot.maskStyle}
+                  className={`absolute top-1/2 h-[58svh] w-[44vw] -translate-y-1/2 transition-all duration-700 ease-out sm:h-[66svh] sm:w-[36vw] lg:h-[72svh] lg:w-[34vw] ${slot.positionClass} ${interactionClass}`}
+                >
+                  <Image
+                    src={logoSrc}
+                    alt=""
+                    fill
+                    unoptimized
+                    priority
+                    sizes="(max-width: 640px) 44vw, 34vw"
+                    className={`object-contain ${slot.imageAlignClass}`}
+                  />
+                </div>
+              );
+            })}
           </div>
 
-          {/* Seamless Cosine-Eased Center-Out Gradient: Clear High-Ratio Outer Crests (0–22% & 78–100%), Soft Luminous Core (44–56%) */}
+          {/* Soft Center Warm Ivory Atmospheric Veil Beneath Scoreboard & Team Names */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(251, 247, 246, 0) 0%, rgba(251, 247, 246, 0) 22%, rgba(251, 247, 246, 0.03) 25%, rgba(251, 247, 246, 0.12) 28%, rgba(251, 247, 246, 0.25) 31%, rgba(251, 247, 246, 0.41) 34%, rgba(251, 247, 246, 0.59) 37%, rgba(251, 247, 246, 0.76) 40%, rgba(251, 247, 246, 0.9) 42%, rgba(251, 247, 246, 0.99) 44%, rgba(251, 247, 246, 1) 46%, rgba(251, 247, 246, 1) 54%, rgba(251, 247, 246, 0.99) 56%, rgba(251, 247, 246, 0.9) 58%, rgba(251, 247, 246, 0.76) 60%, rgba(251, 247, 246, 0.59) 63%, rgba(251, 247, 246, 0.41) 66%, rgba(251, 247, 246, 0.25) 69%, rgba(251, 247, 246, 0.12) 72%, rgba(251, 247, 246, 0.03) 75%, rgba(251, 247, 246, 0) 78%, rgba(251, 247, 246, 0) 100%)",
-            }}
+            className="pointer-events-none absolute inset-0 z-10 sm:hidden"
+            style={MOBILE_CENTER_VEIL_STYLE}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 hidden sm:block"
+            style={DESKTOP_CENTER_VEIL_STYLE}
           />
 
           {/* Feather-Soft Bottom Readability Wash Preserving Clear Outer Crest Ends */}
