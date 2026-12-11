@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { FlipText } from "@/components/ui/FlipText";
-import { ROUTES } from "@/constants";
+import { ENOMOTIA_URL, ROUTES } from "@/constants";
 import styles from "./Footer.module.css";
 
 const FOOTER_NAV_COLUMNS = [
@@ -322,7 +322,16 @@ export function Footer() {
         <div className={styles.container}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_1.05fr_0.7fr] lg:items-center lg:gap-6">
             <p className="font-body text-xs text-text">
-              Copyright &copy; 2026 United Thamizhagam FC
+              &copy; 2026{" "}
+              <a
+                href={ENOMOTIA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group inline-flex font-semibold text-primary focus:outline-none ${styles.footerLinkUnderline}`}
+              >
+                <FlipText text="ENOMOTIA" accentOnHover={false} />
+              </a>{" "}
+              &mdash; All rights reserved.
             </p>
             {LEGAL_LINKS.map((item, index) => (
               <div
