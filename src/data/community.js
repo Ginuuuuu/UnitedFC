@@ -194,68 +194,40 @@ export const COMMUNITY_VOTING_DATA = {
     eyebrow: "MODE 02 / PRIVATE VOTING",
     title: "Secret Ballot & Election Governance.",
     subtitle:
-      "Restricted strictly to verified voting members once club membership activation and payment-gateway onboarding are complete. Individual ballots stay private; only final quorum outcomes publish.",
+      "Restricted to verified voting members once club payment activation completes. Individual ballots stay private; only quorum outcomes publish.",
     gateStatus: {
-      badge: "LOCKED • PROVISIONAL DRAFT",
-      label: "CURRENT BALLOT STATUS • LOCKED PENDING MEMBERSHIP GATEWAY",
+      badge: "LOCKED • DRAFT POLICY",
+      label: "Pending Membership Gateway",
       detail:
-        "Private voting activates the moment paid supporter tiers (Super Fan, Member, Super Member) and registered-entity payments go live. No live election ballots are open yet.",
+        "Activates when registered-entity payments go live. No election ballots are open yet.",
     },
-    governanceRulesEyebrow: "BALLOT SAFEGUARDS",
-    governanceRulesTitle: "Private Governance Rules & Standards.",
-    governanceRules: [
-      {
-        code: "RULE 01",
-        title: "Strict Secret Ballot Privacy",
-        detail:
-          "Individual votes cast by verified Super Fan, Member, and Super Member accounts remain confidential; only aggregate totals and quorum results publish.",
-      },
-      {
-        code: "RULE 02",
-        title: "Verified Gateway Activation",
-        detail:
-          "No private governance ballot or leadership vote opens until registered club entity setup, banking, and merchant payment verification are complete.",
-      },
-      {
-        code: "RULE 03",
-        title: "Cycle-Based Election Standing",
-        detail:
-          "Super Fan holds voting rights only; Member earns candidacy after repeating payment in a later cycle; Super Member stands for election immediately.",
-      },
-      {
-        code: "RULE 04",
-        title: "Provisional Draft Policy",
-        detail:
-          "Tier fees, quorum rules, and governance schedules remain a provisional club draft subject to formal ratification ahead of live gateway launch.",
-      },
-    ],
     eligibilityTiers: [
       {
         tier: "Fan",
         cost: "Free",
-        voteAccess: "No private vote (Public polls only)",
-        electionAccess: "Cannot stand for election",
+        voteAccess: "Public polls only",
+        electionAccess: "Not eligible",
         eligible: false,
       },
       {
         tier: "Super Fan",
-        cost: "₹300 / year",
-        voteAccess: "Votes in private secret ballots",
+        cost: "₹300 / yr",
+        voteAccess: "Secret ballot vote",
         electionAccess: "Voting only",
         eligible: true,
       },
       {
         tier: "Member",
-        cost: "₹15,000 × 2 / year",
-        voteAccess: "Votes in private secret ballots",
-        electionAccess: "Stand for election only after repeat payment in a later cycle",
+        cost: "₹15,000 × 2 / yr",
+        voteAccess: "Secret ballot vote",
+        electionAccess: "After repeat cycle",
         eligible: true,
       },
       {
         tier: "Super Member",
-        cost: "₹50,000 / year",
-        voteAccess: "Votes in private secret ballots",
-        electionAccess: "Can stand for election immediately",
+        cost: "₹50,000 / yr",
+        voteAccess: "Secret ballot vote",
+        electionAccess: "Immediate standing",
         eligible: true,
       },
     ],

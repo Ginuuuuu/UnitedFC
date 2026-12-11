@@ -157,37 +157,37 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      {/* Mode 2: Private Voting (Secret Ballot Gate, 2×2 Tier Eligibility Cards, Governance Safeguards) */}
-      <section id={privateSection.id} className="scroll-mt-24 bg-[#E8D6C5]/45 py-20 md:py-28">
+      {/* Mode 2: Private Voting (Secret Ballot Gate & 2×2 Tier Eligibility Cards) */}
+      <section id={privateSection.id} className="scroll-mt-24 bg-[#E8D6C5]/45 py-16 md:py-24">
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:sticky lg:top-28 lg:col-span-5">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
               <RevealBlock>
                 <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#350008]">
                   {privateSection.eyebrow}
                 </p>
-                <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
+                <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
                   {privateSection.title}
                 </h2>
-                <p className="mt-5 font-body text-sm leading-relaxed text-text sm:text-base">
+                <p className="mt-4 font-body text-sm leading-relaxed text-text sm:text-base">
                   {privateSection.subtitle}
                 </p>
 
-                <div className="mt-8 rounded-[6px] bg-background p-6">
+                <div className="mt-6 rounded-[6px] bg-background p-5">
                   <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#DED9D3] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#111113]">
                     <Lock size={13} aria-hidden="true" />
                     <span>{privateSection.gateStatus.badge}</span>
                   </span>
 
-                  <p className="mt-3 font-subheading text-base font-extrabold leading-snug text-heading">
+                  <p className="mt-2.5 font-subheading text-sm font-extrabold leading-snug text-heading sm:text-base">
                     {privateSection.gateStatus.label}
                   </p>
-                  <p className="mt-2 font-body text-sm leading-relaxed text-text">
+                  <p className="mt-1.5 font-body text-sm leading-relaxed text-text">
                     {privateSection.gateStatus.detail}
                   </p>
                 </div>
 
-                <div className="mt-8">
+                <div className="mt-6">
                   <Link
                     href={ROUTES.JOIN}
                     className={cn(
@@ -205,7 +205,7 @@ export default function CommunityPage() {
 
             <div className="lg:col-span-7">
               <RevealBlock delay={0.05}>
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {privateSection.eligibilityTiers.map((row, idx) => {
                     const tierTheme = row.eligible
                       ? getEditorialTheme(idx)
@@ -213,11 +213,11 @@ export default function CommunityPage() {
                     return (
                       <article
                         key={row.tier}
-                        className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6"
+                        className="flex h-full flex-col justify-between rounded-[6px] bg-background p-5 sm:p-6"
                       >
                         <div>
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h3 className="font-subheading text-2xl font-extrabold text-heading">
+                            <h3 className="font-subheading text-xl font-extrabold text-heading sm:text-2xl">
                               {row.tier}
                             </h3>
                             <span
@@ -232,7 +232,7 @@ export default function CommunityPage() {
 
                           <p
                             className={cn(
-                              "mt-3 font-sports text-3xl leading-none tracking-wide sm:text-4xl",
+                              "mt-2.5 font-sports text-2xl leading-none tracking-wide sm:text-3xl",
                               tierTheme.accentText,
                             )}
                           >
@@ -240,7 +240,7 @@ export default function CommunityPage() {
                           </p>
                         </div>
 
-                        <dl className={cn("mt-6 space-y-3 rounded-[6px] p-4", tierTheme.softBg)}>
+                        <dl className={cn("mt-5 space-y-2.5 rounded-[6px] p-4", tierTheme.softBg)}>
                           <div>
                             <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text">
                               Private Ballot
@@ -263,42 +263,6 @@ export default function CommunityPage() {
                             </dd>
                           </div>
                         </dl>
-                      </article>
-                    );
-                  })}
-                </div>
-              </RevealBlock>
-
-              <RevealBlock delay={0.08} className="mt-10">
-                <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#7A1725]">
-                  {privateSection.governanceRulesEyebrow}
-                </p>
-                <h3 className="mt-2 font-subheading text-2xl font-extrabold text-heading sm:text-3xl">
-                  {privateSection.governanceRulesTitle}
-                </h3>
-
-                <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  {privateSection.governanceRules.map((rule, idx) => {
-                    const ruleTheme = getEditorialTheme(idx + 2);
-                    return (
-                      <article
-                        key={rule.code}
-                        className={cn("rounded-[6px] p-5 sm:p-6", ruleTheme.softBg)}
-                      >
-                        <span
-                          className={cn(
-                            "font-sports text-2xl leading-none tracking-wider",
-                            ruleTheme.accentText,
-                          )}
-                        >
-                          {rule.code}
-                        </span>
-                        <h4 className="mt-2.5 font-subheading text-lg font-bold text-heading">
-                          {rule.title}
-                        </h4>
-                        <p className="mt-2 font-body text-sm leading-relaxed text-text">
-                          {rule.detail}
-                        </p>
                       </article>
                     );
                   })}
