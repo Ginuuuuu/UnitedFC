@@ -26,7 +26,7 @@ export default function ContactPage() {
           />
         }
         secondSection={
-          <section id="contact-channels" className="bg-section py-20 md:py-28">
+          <section id="contact-channels" className="bg-primary py-20 text-on-primary md:py-28">
             <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-12 xl:gap-16">
               {/* Left Column: Interactive 2×2 Role-Based Desk Cards */}
               <div className="lg:col-span-7">
@@ -122,21 +122,24 @@ export default function ContactPage() {
       </section>
 
       {/* Volunteers Program — Asymmetric Split with 2×2 Role Cards */}
-      <section id={volunteers.id} className="scroll-mt-24 bg-surface py-20 md:py-28">
+      <section
+        id={volunteers.id}
+        className="scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
+      >
         <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-16">
           <RevealBlock className="lg:col-span-4">
-            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
+            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
               {volunteers.eyebrow}
             </p>
-            <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl">
+            <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-on-primary sm:text-5xl">
               {volunteers.title}
             </h2>
-            <p className="mt-4 font-body text-sm leading-relaxed text-text sm:text-base">
+            <p className="mt-4 font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
               {volunteers.subtitle}
             </p>
 
             {volunteers.onboardingSummary ? (
-              <div className="mt-6 rounded-[6px] bg-background/75 p-4">
+              <div className="mt-6 rounded-[6px] bg-background p-4 text-heading">
                 <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
                   Matchday Reporting
                 </p>
@@ -148,17 +151,17 @@ export default function ContactPage() {
 
             <a
               href="#contact-channels"
-              className="mt-8 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="mt-8 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-background px-7 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] text-primary transition-colors hover:bg-section focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
             >
               <span>Apply</span>
-              <ArrowUpRight size={15} className="text-accent" aria-hidden="true" />
+              <ArrowUpRight size={15} className="text-primary" aria-hidden="true" />
             </a>
           </RevealBlock>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
             {volunteers.roles.map((role, index) => (
               <RevealBlock key={role.number} delay={index * 0.04} className="h-full">
-                <article className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 sm:p-7">
+                <article className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 text-heading sm:p-7">
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <span className="font-sports text-3xl leading-none tracking-wider text-primary">

@@ -25,21 +25,24 @@ export default function FanOwnedPage() {
           />
         }
         secondSection={
-          <section id={explainer.id} className="scroll-mt-24 bg-section py-20 md:py-28">
+          <section
+            id={explainer.id}
+            className="scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
+          >
             <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-14">
               <div className="lg:sticky lg:top-28 lg:col-span-4">
                 <RevealBlock>
-                  <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                  <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
                     {explainer.eyebrow}
                   </p>
-                  <h2 className="mt-3 font-heading text-4xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl">
+                  <h2 className="mt-3 font-heading text-4xl font-extrabold leading-[1.08] tracking-tight text-on-primary sm:text-5xl">
                     {explainer.title}
                   </h2>
-                  <p className="mt-5 font-body text-sm leading-relaxed text-text sm:text-base">
+                  <p className="mt-5 font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
                     {explainer.subtitle}
                   </p>
 
-                  <div className="mt-8 rounded-[6px] bg-surface p-6">
+                  <div className="mt-8 rounded-[6px] bg-background p-6 text-heading">
                     <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
                       {explainer.summaryCard.label}
                     </p>
@@ -56,7 +59,7 @@ export default function FanOwnedPage() {
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8">
                 {explainer.points.map((point, index) => (
                   <RevealBlock key={point.number} delay={index * 0.04} className="h-full">
-                    <article className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 sm:p-7">
+                    <article className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 text-heading sm:p-7">
                       <div>
                         <div className="flex items-center justify-between gap-3">
                           <span className="font-sports text-4xl leading-none tracking-wider text-primary">
@@ -235,7 +238,7 @@ export default function FanOwnedPage() {
       </section>
 
       {/* Section 04: Annual Transparency Report Stub (Empty Until First Cycle Exists) */}
-      <section id={transparencyReport.id} className="scroll-mt-24 bg-surface py-20 md:py-28">
+      <section id={transparencyReport.id} className="scroll-mt-24 bg-background py-20 md:py-28">
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:sticky lg:top-28 lg:col-span-5">
@@ -250,7 +253,7 @@ export default function FanOwnedPage() {
                   {transparencyReport.statusNote}
                 </p>
 
-                <div className="mt-8 rounded-[6px] bg-background p-6 sm:p-7">
+                <div className="mt-8 rounded-[6px] bg-section p-6 sm:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span className="font-subheading text-xs font-bold uppercase tracking-[0.18em] text-primary">
                       {transparencyReport.statusPanel.period}
@@ -261,7 +264,7 @@ export default function FanOwnedPage() {
                   </div>
 
                   <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="rounded-[6px] bg-section p-3.5">
+                    <div className="rounded-[6px] bg-background p-3.5">
                       <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
                         Ledger Basis
                       </p>
@@ -269,7 +272,7 @@ export default function FanOwnedPage() {
                         {transparencyReport.statusPanel.basis}
                       </p>
                     </div>
-                    <div className="rounded-[6px] bg-section p-3.5">
+                    <div className="rounded-[6px] bg-background p-3.5">
                       <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
                         Audit Status
                       </p>
@@ -310,14 +313,14 @@ export default function FanOwnedPage() {
                   {transparencyReport.ledgerRows.map((row) => (
                     <article
                       key={row.code}
-                      className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6"
+                      className="flex h-full flex-col justify-between rounded-[6px] bg-section p-6"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-subheading text-[10px] font-bold uppercase tracking-[0.18em] text-text">
                             {row.code}
                           </span>
-                          <span className="rounded-[6px] bg-section px-2.5 py-0.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
+                          <span className="rounded-[6px] bg-background px-2.5 py-0.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
                             {row.category}
                           </span>
                         </div>

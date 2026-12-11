@@ -67,20 +67,20 @@ export function CommunityVotingBoard() {
   };
 
   return (
-    <section className="bg-section py-20 md:py-28">
+    <section className="bg-primary py-20 text-on-primary md:py-28">
       <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
         <RevealBlock className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
+            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
               {publicSection.eyebrow}
             </p>
-            <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
+            <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-on-primary sm:text-5xl">
               {publicSection.title}
             </h2>
           </div>
 
           <div className="space-y-4 lg:col-span-5 lg:col-start-8">
-            <p className="font-body text-sm leading-relaxed text-text sm:text-base">
+            <p className="font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
               {publicSection.subtitle}
             </p>
             <p className="inline-flex items-center rounded-[6px] bg-background px-3.5 py-2 font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-primary tabular-nums">
@@ -99,7 +99,7 @@ export function CommunityVotingBoard() {
 
             return (
               <RevealBlock key={poll.id} delay={pollIdx * 0.05} className="h-full">
-                <article className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 sm:p-8">
+                <article className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 text-heading sm:p-8">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary">

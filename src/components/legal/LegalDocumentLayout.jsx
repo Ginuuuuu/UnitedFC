@@ -89,10 +89,10 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
           />
         }
         secondSection={
-          <section className="w-full bg-surface pt-16 pb-20 md:pt-24 md:pb-28">
+          <section className="w-full bg-primary pt-16 pb-20 md:pt-24 md:pb-28">
             <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-8 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-10">
               {/* Left Sticky Index & Governance Metadata Card (4px Radius) */}
-              <aside className="rounded-[6px] bg-background p-6 sm:p-7 lg:sticky lg:top-[calc(var(--navbar-height)+1.5rem)] lg:col-span-4 lg:flex lg:max-h-[calc(100svh-var(--navbar-height)-3rem)] lg:flex-col lg:justify-between lg:overflow-y-auto">
+              <aside className="rounded-[6px] bg-background p-6 text-heading sm:p-7 lg:sticky lg:top-[calc(var(--navbar-height)+1.5rem)] lg:col-span-4 lg:flex lg:max-h-[calc(100svh-var(--navbar-height)-3rem)] lg:flex-col lg:justify-between lg:overflow-y-auto">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-accent text-3xl text-primary sm:text-4xl">
@@ -238,7 +238,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                       ref={(el) => {
                         clauseRefs.current[idx] = el;
                       }}
-                      className="scroll-mt-[calc(var(--navbar-height)+1.5rem)] rounded-[6px] bg-background p-6 sm:p-8 md:p-10"
+                      className="scroll-mt-[calc(var(--navbar-height)+1.5rem)] rounded-[6px] bg-background p-6 text-heading sm:p-8 md:p-10"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3 sm:items-center">
                         <div className="flex min-w-0 flex-1 items-start gap-3.5 sm:items-center">

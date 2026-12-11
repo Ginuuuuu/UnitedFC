@@ -297,7 +297,7 @@ export function PricingTable({
     <div className={cn("w-full", containerClassName, className)} {...props}>
       {/* Centered Cycle View Switch */}
       <div className="mb-12 flex justify-center">
-        <div className="inline-flex flex-wrap items-center justify-center gap-3 rounded-full bg-surface/75 px-5 py-2.5 backdrop-blur-[2px]">
+        <div className="inline-flex flex-wrap items-center justify-center gap-3 rounded-full bg-background/95 px-5 py-2.5 shadow-[0_8px_24px_rgba(34,30,30,0.16)] backdrop-blur-[2px]">
           <span
             className={cn(
               "font-subheading text-xs font-bold uppercase tracking-[0.14em] transition-colors",
@@ -315,7 +315,7 @@ export function PricingTable({
             onClick={() => setShowAnnualView((prev) => !prev)}
             className={cn(
               "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-              showAnnualView ? "bg-primary" : "bg-background",
+              showAnnualView ? "bg-primary" : "bg-surface",
             )}
           >
             <span
@@ -362,7 +362,7 @@ export function PricingTable({
 
       {/* Deferred-Payment Notice Banner Card */}
       {dependencyNotice ? (
-        <div className="mt-10 flex flex-col justify-between gap-4 rounded-[6px] bg-background p-5 shadow-[0_10px_28px_rgba(34,30,30,0.06)] sm:flex-row sm:items-center sm:p-6">
+        <div className="mt-10 flex flex-col justify-between gap-4 rounded-[6px] bg-background p-5 text-heading shadow-[0_10px_28px_rgba(34,30,30,0.06)] sm:flex-row sm:items-center sm:p-6">
           <div className="flex items-start gap-4">
             <div className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] bg-surface text-primary">
               <Clock size={18} aria-hidden="true" />
@@ -390,7 +390,10 @@ export function MembershipPricingSection() {
   const { id, eyebrow, title, subtitle, dependencyNotice, plans } = JOIN_MEMBERSHIP_DATA;
 
   return (
-    <section id={id} className="relative overflow-hidden scroll-mt-24 bg-surface py-24 md:py-32">
+    <section
+      id={id}
+      className="relative overflow-hidden scroll-mt-24 bg-primary py-24 text-on-primary md:py-32"
+    >
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-[min(100%,860px)] select-none"
         aria-hidden="true"
@@ -401,21 +404,21 @@ export function MembershipPricingSection() {
           fill
           unoptimized
           sizes="100vw"
-          className="object-cover object-[50%_46%] opacity-58"
+          className="object-cover object-[50%_46%] opacity-45"
         />
-        <div className="absolute inset-0 bg-linear-to-b from-surface/76 via-surface/20 to-surface" />
+        <div className="absolute inset-0 bg-linear-to-b from-primary/85 via-primary/35 to-primary" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
-        <RevealBlock className="relative mx-auto mb-10 max-w-3xl rounded-[6px] bg-surface/55 px-6 py-5 text-center backdrop-blur-[2px]">
-          <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
+        <RevealBlock className="relative mx-auto mb-10 max-w-3xl rounded-[6px] bg-primary/65 px-6 py-5 text-center backdrop-blur-[2px]">
+          <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
             {eyebrow}
           </p>
-          <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight tracking-tight text-heading sm:text-5xl">
+          <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight tracking-tight text-on-primary sm:text-5xl">
             {title}
           </h2>
-          <p className="mt-4 font-body text-sm leading-relaxed text-heading/85 sm:text-base">
-            <EnomotiaText text={subtitle} />
+          <p className="mt-4 font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
+            <EnomotiaText text={subtitle} inverted />
           </p>
         </RevealBlock>
 

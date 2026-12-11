@@ -29,22 +29,22 @@ export default function FoundingTeamPage() {
           />
         }
         secondSection={
-          <section className="w-full bg-surface py-20 md:py-28">
+          <section className="w-full bg-primary py-20 text-on-primary md:py-28">
             <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
               <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
                 {/* Left Column: Operating Thesis + Strategic Backing Callout Card */}
                 <div className="lg:col-span-6">
-                  <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                  <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
                     {thesis.eyebrow}
                   </p>
-                  <h2 className="mt-4 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl">
+                  <h2 className="mt-4 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-on-primary sm:text-5xl">
                     {thesis.title}
                   </h2>
-                  <p className="mt-5 max-w-xl font-body text-base leading-relaxed text-text sm:text-lg">
-                    <EnomotiaText text={thesis.description} />
+                  <p className="mt-5 max-w-xl font-body text-base leading-relaxed text-on-primary/85 sm:text-lg">
+                    <EnomotiaText text={thesis.description} inverted />
                   </p>
 
-                  <div className="mt-8 rounded-[6px] bg-background p-6 sm:p-7">
+                  <div className="mt-8 rounded-[6px] bg-background p-6 text-heading sm:p-7">
                     <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
                       {thesis.anchorNote.label}
                     </p>
@@ -70,10 +70,10 @@ export default function FoundingTeamPage() {
 
                   <a
                     href="#founders-board"
-                    className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90"
+                    className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-background px-7 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-primary transition-colors hover:bg-section"
                   >
                     <span>{thesis.ctaLabel}</span>
-                    <ArrowDown size={15} className="text-accent" aria-hidden="true" />
+                    <ArrowDown size={15} className="text-primary" aria-hidden="true" />
                   </a>
                 </div>
 
@@ -83,7 +83,7 @@ export default function FoundingTeamPage() {
                     {thesis.metrics.map((metric) => (
                       <div
                         key={metric.label}
-                        className="flex flex-col justify-between rounded-[6px] bg-background p-6"
+                        className="flex flex-col justify-between rounded-[6px] bg-background p-6 text-heading"
                       >
                         <p className="font-sports text-5xl leading-none tracking-wide text-primary sm:text-6xl">
                           {metric.value}
@@ -112,20 +112,20 @@ export default function FoundingTeamPage() {
       <FoundingBoardShowcase />
 
       {/* Section 4: Three Operating Wings + Non-Negotiable Standards */}
-      <section className="w-full bg-section py-24 md:py-32">
+      <section className="w-full bg-primary py-24 text-on-primary md:py-32">
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           {/* Operating Wings Header */}
           <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
                 {pillars.eyebrow}
               </p>
-              <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
+              <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-on-primary sm:text-5xl">
                 {pillars.title}
               </h2>
             </div>
 
-            <p className="font-body text-sm leading-relaxed text-text sm:text-base lg:col-span-5 lg:col-start-8">
+            <p className="font-body text-sm leading-relaxed text-on-primary/85 sm:text-base lg:col-span-5 lg:col-start-8">
               {pillars.subtitle}
             </p>
           </RevealBlock>
@@ -136,7 +136,7 @@ export default function FoundingTeamPage() {
               {pillars.items.map((wing) => (
                 <article
                   key={wing.code}
-                  className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 sm:p-7"
+                  className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 text-heading sm:p-7"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -190,14 +190,14 @@ export default function FoundingTeamPage() {
           {/* Non-Negotiable Standards: 4 Standard Cards */}
           <RevealBlock className="mt-24 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
                 {principles.eyebrow}
               </p>
-              <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-4xl">
+              <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-on-primary sm:text-4xl">
                 {principles.title}
               </h2>
               {principles.subtitle ? (
-                <p className="mt-4 font-body text-sm leading-relaxed text-text sm:text-base">
+                <p className="mt-4 font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
                   {principles.subtitle}
                 </p>
               ) : null}
@@ -207,7 +207,7 @@ export default function FoundingTeamPage() {
               {principles.items.map((item) => (
                 <article
                   key={item.code}
-                  className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 sm:p-7"
+                  className="flex h-full flex-col justify-between rounded-[6px] bg-background p-6 text-heading sm:p-7"
                 >
                   <div>
                     <span className="font-sports text-3xl leading-none tracking-wider text-primary">

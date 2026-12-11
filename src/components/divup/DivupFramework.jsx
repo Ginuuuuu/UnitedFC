@@ -10,6 +10,7 @@ import {
   DIVUP_SEASON_RECORDS,
   DIVUP_STRUCTURE,
 } from "@/data/divup";
+import { DivupFiveSpotlight } from "./DivupFiveSpotlight";
 import { DivupGovernanceTabs } from "./DivupGovernanceTabs";
 import { DivupLedgerNote, DivupNumberedCard, DivupSectionHeader } from "./DivupPrimitives";
 
@@ -18,7 +19,10 @@ const CONTAINER_CLASSES =
 
 function DivupConceptSection() {
   return (
-    <section id={DIVUP_CONCEPT.id} className="scroll-mt-24 bg-surface py-20 md:py-28">
+    <section
+      id={DIVUP_CONCEPT.id}
+      className="scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
+    >
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
@@ -26,6 +30,7 @@ function DivupConceptSection() {
               eyebrow={DIVUP_CONCEPT.eyebrow}
               title={DIVUP_CONCEPT.title}
               subtitle={DIVUP_CONCEPT.subtitle}
+              inverted
             />
 
             <div className="mt-8">
@@ -141,7 +146,10 @@ function DivupStructureSection() {
 
 function DivupPointsSection() {
   return (
-    <section id={DIVUP_POINTS.id} className="scroll-mt-24 bg-section py-20 md:py-28">
+    <section
+      id={DIVUP_POINTS.id}
+      className="scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
+    >
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
@@ -149,9 +157,10 @@ function DivupPointsSection() {
               eyebrow={DIVUP_POINTS.eyebrow}
               title={DIVUP_POINTS.title}
               subtitle={DIVUP_POINTS.subtitle}
+              inverted
             />
 
-            <div className="mt-8 rounded-[6px] bg-background p-6">
+            <div className="mt-8 rounded-[6px] bg-background p-6 text-heading">
               <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
                 {DIVUP_POINTS.matchPoints.label}
               </p>
@@ -165,7 +174,7 @@ function DivupPointsSection() {
           </div>
 
           <div className="space-y-4 lg:col-span-6 lg:col-start-7">
-            <div className="rounded-[6px] bg-background p-6 sm:p-7">
+            <div className="rounded-[6px] bg-background p-6 text-heading sm:p-7">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[460px] text-left" aria-label={DIVUP_POINTS.title}>
                   <thead>
@@ -206,7 +215,7 @@ function DivupPointsSection() {
             <DivupLedgerNote
               label={DIVUP_POINTS.completionCallout.label}
               text={DIVUP_POINTS.completionCallout.text}
-              tone="surface"
+              tone="section"
             />
           </div>
         </RevealBlock>
@@ -229,7 +238,10 @@ function DivupGovernanceSection() {
 
 function DivupRecordsSection() {
   return (
-    <section id={DIVUP_SEASON_RECORDS.id} className="scroll-mt-24 bg-section py-20 md:py-28">
+    <section
+      id={DIVUP_SEASON_RECORDS.id}
+      className="scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
+    >
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
@@ -237,11 +249,12 @@ function DivupRecordsSection() {
               eyebrow={DIVUP_SEASON_RECORDS.eyebrow}
               title={DIVUP_SEASON_RECORDS.title}
               subtitle={DIVUP_SEASON_RECORDS.subtitle}
+              inverted
             />
 
             <div className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-4">
               {DIVUP_SEASON_RECORDS.scorecardStats.map((stat) => (
-                <div key={stat.label} className="rounded-[6px] bg-background p-5">
+                <div key={stat.label} className="rounded-[6px] bg-background p-5 text-heading">
                   <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
                     {stat.label}
                   </p>
@@ -256,13 +269,13 @@ function DivupRecordsSection() {
               <DivupLedgerNote
                 label={DIVUP_SEASON_RECORDS.callout.label}
                 text={DIVUP_SEASON_RECORDS.callout.text}
-                tone="surface"
+                tone="section"
               />
             </div>
           </div>
 
           <div className="lg:col-span-6 lg:col-start-7">
-            <div className="rounded-[6px] bg-background p-6 sm:p-7">
+            <div className="rounded-[6px] bg-background p-6 text-heading sm:p-7">
               <div className="overflow-x-auto">
                 <table
                   className="w-full min-w-[400px] text-left"
@@ -313,7 +326,7 @@ function DivupRoadToCfaSection() {
   const lastLadderIndex = DIVUP_ROAD_TO_CFA.ladder.length - 1;
 
   return (
-    <section id={DIVUP_ROAD_TO_CFA.id} className="scroll-mt-24 bg-primary py-20 md:py-28">
+    <section id={DIVUP_ROAD_TO_CFA.id} className="scroll-mt-24 bg-background py-20 md:py-28">
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
@@ -321,7 +334,6 @@ function DivupRoadToCfaSection() {
               eyebrow={DIVUP_ROAD_TO_CFA.eyebrow}
               title={DIVUP_ROAD_TO_CFA.title}
               subtitle={DIVUP_ROAD_TO_CFA.subtitle}
-              inverted
             />
 
             <div className="mt-8 rounded-[6px] bg-section p-6">
@@ -355,7 +367,7 @@ function DivupRoadToCfaSection() {
                 number={item.number}
                 title={item.title}
                 description={item.description}
-                tone="background"
+                tone="section"
                 layout="inline"
               />
             ))}
@@ -374,7 +386,10 @@ function DivupRoadToCfaSection() {
 
 function DivupStatusSummarySection() {
   return (
-    <section id={DIVUP_ONE_PAGE_SUMMARY.id} className="scroll-mt-24 bg-background py-20 md:py-28">
+    <section
+      id={DIVUP_ONE_PAGE_SUMMARY.id}
+      className="scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
+    >
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:sticky lg:top-28 lg:col-span-4">
@@ -382,20 +397,21 @@ function DivupStatusSummarySection() {
               eyebrow={DIVUP_ONE_PAGE_SUMMARY.eyebrow}
               title={DIVUP_ONE_PAGE_SUMMARY.title}
               subtitle={DIVUP_ONE_PAGE_SUMMARY.subtitle}
+              inverted
             />
 
             <div className="mt-8">
               <DivupLedgerNote
                 label={DIVUP_ONE_PAGE_SUMMARY.callout.label}
                 text={DIVUP_ONE_PAGE_SUMMARY.callout.text}
-                tone="surface"
+                tone="section"
               />
             </div>
           </div>
 
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
             {DIVUP_ONE_PAGE_SUMMARY.rows.map((row) => (
-              <div key={row.label} className="rounded-[6px] bg-section p-5 sm:p-6">
+              <div key={row.label} className="rounded-[6px] bg-background p-5 text-heading sm:p-6">
                 <dt className="font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
                   {row.label}
                 </dt>
@@ -428,6 +444,7 @@ export function DivupFramework() {
               "Shared Matches data & empty 0/10 ledger",
               "Club readiness path toward CFA entry",
             ]}
+            bottomCenterSlot={<DivupFiveSpotlight />}
             bottomCenterLabel={currentDivisionStatus}
             bottomCenterAriaLabel={`Current DIVUP status: ${currentDivisionStatus}`}
           />

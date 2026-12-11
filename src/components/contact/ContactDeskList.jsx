@@ -33,14 +33,14 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
 
   return (
     <div>
-      <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
+      <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
         {desks.eyebrow}
       </p>
-      <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-4xl lg:text-5xl">
+      <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-on-primary sm:text-4xl lg:text-5xl">
         {desks.title}
       </h2>
       {desks.subtitle ? (
-        <p className="mt-4 max-w-2xl font-body text-sm leading-relaxed text-text sm:text-base">
+        <p className="mt-4 max-w-2xl font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
           {desks.subtitle}
         </p>
       ) : null}
@@ -56,27 +56,22 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
               onClick={() => selectDesk(item.routeValue)}
               aria-pressed={isActive}
               className={cn(
-                "group flex h-full cursor-pointer flex-col justify-between rounded-[6px] p-5 text-left transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:p-6",
+                "group flex h-full cursor-pointer flex-col justify-between rounded-[6px] p-5 text-left transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background sm:p-6",
                 isActive
-                  ? "bg-primary text-on-primary shadow-[0_14px_34px_rgba(34,30,30,0.12)]"
-                  : "bg-background text-heading hover:bg-surface/75",
+                  ? "bg-background text-heading shadow-[0_18px_44px_rgba(34,30,30,0.28)]"
+                  : "bg-surface text-heading hover:bg-background",
               )}
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <span
-                    className={cn(
-                      "font-sports text-2xl leading-none tracking-wider",
-                      isActive ? "text-accent" : "text-primary",
-                    )}
-                  >
+                  <span className="font-sports text-2xl leading-none tracking-wider text-primary">
                     {item.code}
                   </span>
 
                   <span
                     className={cn(
                       "inline-flex items-center gap-1 rounded-[6px] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em]",
-                      isActive ? "bg-background/15 text-accent" : "bg-section text-primary",
+                      isActive ? "bg-primary text-on-primary" : "bg-background text-primary",
                     )}
                   >
                     {isActive ? (
@@ -90,30 +85,15 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
                   </span>
                 </div>
 
-                <h3
-                  className={cn(
-                    "mt-4 font-subheading text-xl font-extrabold transition-colors sm:text-2xl",
-                    isActive ? "text-on-primary" : "text-heading group-hover:text-primary",
-                  )}
-                >
+                <h3 className="mt-4 font-subheading text-xl font-extrabold text-heading transition-colors group-hover:text-primary sm:text-2xl">
                   {item.title}
                 </h3>
 
-                <p
-                  className={cn(
-                    "mt-1 break-all font-body text-xs font-semibold",
-                    isActive ? "text-on-primary/90" : "text-primary",
-                  )}
-                >
+                <p className="mt-1 break-all font-body text-xs font-semibold text-primary">
                   {item.email}
                 </p>
 
-                <p
-                  className={cn(
-                    "mt-3 font-body text-sm leading-relaxed",
-                    isActive ? "text-on-primary/85" : "text-text",
-                  )}
-                >
+                <p className="mt-3 font-body text-sm leading-relaxed text-text">
                   {item.explanation}
                 </p>
               </div>
@@ -121,43 +101,23 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
               <dl
                 className={cn(
                   "mt-5 space-y-2.5 rounded-[6px] p-3.5",
-                  isActive ? "bg-background/10" : "bg-section",
+                  isActive ? "bg-section" : "bg-background",
                 )}
               >
                 <div>
-                  <dt
-                    className={cn(
-                      "font-subheading text-[10px] font-bold uppercase tracking-[0.16em]",
-                      isActive ? "text-accent" : "text-primary",
-                    )}
-                  >
+                  <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
                     Response SLA
                   </dt>
-                  <dd
-                    className={cn(
-                      "mt-0.5 font-body text-xs font-semibold",
-                      isActive ? "text-on-primary" : "text-heading",
-                    )}
-                  >
+                  <dd className="mt-0.5 font-body text-xs font-semibold text-heading">
                     {item.sla}
                   </dd>
                 </div>
 
                 <div>
-                  <dt
-                    className={cn(
-                      "font-subheading text-[10px] font-bold uppercase tracking-[0.16em]",
-                      isActive ? "text-accent" : "text-primary",
-                    )}
-                  >
+                  <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
                     Routing Scope
                   </dt>
-                  <dd
-                    className={cn(
-                      "mt-0.5 font-body text-xs leading-relaxed",
-                      isActive ? "text-on-primary/90" : "text-text",
-                    )}
-                  >
+                  <dd className="mt-0.5 font-body text-xs leading-relaxed text-text">
                     {item.scope}
                   </dd>
                 </div>
@@ -170,14 +130,14 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
         <Link
           href={ROUTES.JOIN}
-          className="inline-flex items-center gap-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80"
+          className="inline-flex items-center gap-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-accent transition-colors hover:text-on-primary"
         >
           <span>Membership</span>
           <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
 
         {activeDesk ? (
-          <p className="font-body text-xs font-medium text-text">
+          <p className="font-body text-xs font-medium text-on-primary/85">
             {activeDesk.routingNote} ({activeDesk.email})
           </p>
         ) : null}

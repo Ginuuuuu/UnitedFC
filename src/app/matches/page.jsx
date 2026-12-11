@@ -173,7 +173,7 @@ export default function MatchesPage() {
             {/* Section 2: Dedicated Past Match Result Section */}
             <section
               id="past-match"
-              className="relative overflow-hidden scroll-mt-24 bg-section py-20 md:py-28"
+              className="relative overflow-hidden scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
             >
               <div className="pointer-events-none absolute inset-0 select-none" aria-hidden="true">
                 <Image
@@ -182,21 +182,21 @@ export default function MatchesPage() {
                   fill
                   unoptimized
                   sizes="100vw"
-                  className="object-cover object-[50%_48%] opacity-58"
+                  className="object-cover object-[50%_48%] opacity-45"
                 />
-                <div className="absolute inset-0 bg-linear-to-b from-section/74 via-section/18 to-section/84" />
+                <div className="absolute inset-0 bg-linear-to-b from-primary/85 via-primary/35 to-primary/90" />
               </div>
 
               <div className="relative z-10 mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
                 <RevealBlock className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                   <div className="max-w-2xl">
-                    <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                    <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
                       {pastSection.eyebrow}
                     </p>
-                    <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
+                    <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-on-primary sm:text-5xl">
                       {pastSection.title}
                     </h2>
-                    <p className="mt-4 font-body text-sm leading-relaxed text-text sm:text-base">
+                    <p className="mt-4 font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
                       {pastSection.subtitle}
                     </p>
                   </div>
@@ -207,7 +207,7 @@ export default function MatchesPage() {
                 </RevealBlock>
 
                 <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-                  <RevealBlock delay={0.05} className="lg:col-span-7">
+                  <RevealBlock delay={0.05} className="lg:col-span-7 text-heading">
                     <FixtureCard
                       tag="Past Game"
                       competition={pastGame ? pastGame.competition : "Pre-Matchday State"}
@@ -223,7 +223,7 @@ export default function MatchesPage() {
 
                   <RevealBlock
                     delay={0.09}
-                    className="rounded-[6px] bg-background p-6 shadow-[0_10px_28px_rgba(34,30,30,0.05)] sm:p-8 lg:col-span-5"
+                    className="rounded-[6px] bg-background p-6 text-heading shadow-[0_10px_28px_rgba(34,30,30,0.05)] sm:p-8 lg:col-span-5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
@@ -358,22 +358,25 @@ export default function MatchesPage() {
             </section>
 
             {/* Section 4: Key Match Events & Tactical Breakdown */}
-            <section id="match-breakdown" className="scroll-mt-24 bg-surface py-20 md:py-28">
+            <section
+              id="match-breakdown"
+              className="scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
+            >
               <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
                 <RevealBlock className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                   <div className="max-w-2xl">
-                    <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                    <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
                       {matchTimeline.eyebrow}
                     </p>
-                    <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
+                    <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-on-primary sm:text-5xl">
                       {matchTimeline.title}
                     </h2>
-                    <p className="mt-4 font-body text-sm leading-relaxed text-text sm:text-base">
+                    <p className="mt-4 font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
                       {matchTimeline.subtitle}
                     </p>
                   </div>
 
-                  <span className="inline-flex self-start rounded-[6px] bg-background px-3.5 py-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-heading lg:self-end">
+                  <span className="inline-flex self-start rounded-[6px] bg-background px-3.5 py-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-primary lg:self-end">
                     {matchTimeline.matchTag}
                   </span>
                 </RevealBlock>
@@ -382,7 +385,7 @@ export default function MatchesPage() {
                   {/* Left: Chronological Match Timeline Card */}
                   <RevealBlock
                     delay={0.05}
-                    className="rounded-[6px] bg-background p-6 shadow-[0_10px_28px_rgba(34,30,30,0.05)] sm:p-8 lg:col-span-7"
+                    className="rounded-[6px] bg-background p-6 text-heading shadow-[0_10px_28px_rgba(34,30,30,0.05)] sm:p-8 lg:col-span-7"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <h3 className="font-subheading text-xl font-bold text-heading sm:text-2xl">
@@ -437,7 +440,7 @@ export default function MatchesPage() {
                   </RevealBlock>
 
                   {/* Right: Tactical Breakdown, Squad Discipline & Venue Notes Cards */}
-                  <RevealBlock delay={0.1} className="space-y-5 lg:col-span-5">
+                  <RevealBlock delay={0.1} className="space-y-5 text-heading lg:col-span-5">
                     <div className="rounded-[6px] bg-background p-6 shadow-[0_10px_28px_rgba(34,30,30,0.05)]">
                       <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
                         {matchdayNotes.eyebrow}

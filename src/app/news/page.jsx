@@ -28,9 +28,9 @@ export default function NewsPage() {
           />
         }
         secondSection={
-          <section className="bg-section py-20 md:py-28">
+          <section className="bg-primary py-20 text-on-primary md:py-28">
             <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
-              <RevealBlock className="rounded-[6px] bg-surface p-6 sm:p-10 lg:p-12">
+              <RevealBlock className="rounded-[6px] bg-background p-6 text-heading sm:p-10 lg:p-12">
                 <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
                   <div className="lg:col-span-6">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -50,7 +50,7 @@ export default function NewsPage() {
                     </p>
 
                     {featured.briefingNote ? (
-                      <p className="mt-5 rounded-[6px] bg-background p-4 font-body text-sm leading-relaxed text-heading/85">
+                      <p className="mt-5 rounded-[6px] bg-section p-4 font-body text-sm leading-relaxed text-heading/85">
                         <EnomotiaText text={featured.briefingNote} />
                       </p>
                     ) : null}
@@ -86,7 +86,10 @@ export default function NewsPage() {
                 className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6"
               >
                 {featured.metrics.map((metric) => (
-                  <div key={metric.label} className="rounded-[6px] bg-surface p-5 sm:p-6">
+                  <div
+                    key={metric.label}
+                    className="rounded-[6px] bg-background p-5 text-heading sm:p-6"
+                  >
                     <p className="font-sports text-4xl leading-none tracking-wide text-primary sm:text-5xl">
                       {metric.value}
                     </p>

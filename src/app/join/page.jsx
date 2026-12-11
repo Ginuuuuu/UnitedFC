@@ -86,23 +86,26 @@ export default function JoinPage() {
       </section>
 
       {/* Pre-Launch Sign-Up Registration */}
-      <section id="join-registration" className="scroll-mt-24 bg-surface py-20 md:py-28">
+      <section
+        id="join-registration"
+        className="scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
+      >
         <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-14">
           <RevealBlock className="lg:col-span-5">
-            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
+            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
               PRE-LAUNCH SIGN-UP UI
             </p>
-            <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
+            <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-on-primary sm:text-5xl">
               Register Tier Interest Without Online Checkout.
             </h2>
-            <p className="mt-5 font-body text-sm leading-relaxed text-text sm:text-base">
+            <p className="mt-5 font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
               Real payment collection requires registered entity onboarding, club banking, and a
               verified merchant payment gateway — all in progress directly by the club. Rather than
               shipping a half-built checkout, this step records your selected tier cleanly so
               onboarding can switch on seamlessly once the gateway is active.
             </p>
 
-            <div className="mt-8 rounded-[6px] bg-background p-5 shadow-[0_10px_28px_rgba(34,30,30,0.06)] sm:p-6">
+            <div className="mt-8 rounded-[6px] bg-background p-5 text-heading shadow-[0_10px_28px_rgba(34,30,30,0.06)] sm:p-6">
               <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
                 ZERO PRE-GATEWAY BILLING
               </p>
@@ -115,7 +118,7 @@ export default function JoinPage() {
 
           <div className="lg:col-span-7">
             <RevealBlock delay={0.08}>
-              <div className="rounded-[6px] bg-background p-6 shadow-[0_10px_28px_rgba(34,30,30,0.06)] sm:p-8 md:p-10">
+              <div className="rounded-[6px] bg-background p-6 text-heading shadow-[0_10px_28px_rgba(34,30,30,0.06)] sm:p-8 md:p-10">
                 <ContactForm defaultTrack="Membership" />
               </div>
             </RevealBlock>

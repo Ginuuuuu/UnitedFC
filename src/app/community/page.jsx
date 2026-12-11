@@ -123,22 +123,25 @@ export default function CommunityPage() {
       </section>
 
       {/* Mode 2: Private Voting (Secret Ballot Gate & 2×2 Tier Eligibility Cards) */}
-      <section id={privateSection.id} className="scroll-mt-24 bg-surface py-16 md:py-24">
+      <section
+        id={privateSection.id}
+        className="scroll-mt-24 bg-primary py-16 text-on-primary md:py-24"
+      >
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
               <RevealBlock>
-                <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
                   {privateSection.eyebrow}
                 </p>
-                <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
+                <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-on-primary sm:text-5xl">
                   {privateSection.title}
                 </h2>
-                <p className="mt-4 font-body text-sm leading-relaxed text-text sm:text-base">
+                <p className="mt-4 font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
                   {privateSection.subtitle}
                 </p>
 
-                <div className="mt-6 rounded-[6px] bg-background p-5">
+                <div className="mt-6 rounded-[6px] bg-background p-5 text-heading">
                   <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-primary/10 px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
                     <Lock size={13} aria-hidden="true" />
                     <span>{privateSection.gateStatus.badge}</span>
@@ -155,10 +158,10 @@ export default function CommunityPage() {
                 <div className="mt-6">
                   <Link
                     href={ROUTES.JOIN}
-                    className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-8 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90"
+                    className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-background px-8 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] text-primary transition-colors hover:bg-section"
                   >
                     <span>Join</span>
-                    <ArrowRight size={15} className="text-accent" aria-hidden="true" />
+                    <ArrowRight size={15} className="text-primary" aria-hidden="true" />
                   </Link>
                 </div>
               </RevealBlock>
@@ -171,7 +174,7 @@ export default function CommunityPage() {
                     <article
                       key={row.tier}
                       className={cn(
-                        "flex h-full flex-col justify-between rounded-[6px] p-5 sm:p-6",
+                        "flex h-full flex-col justify-between rounded-[6px] p-5 text-heading sm:p-6",
                         row.eligible ? "bg-background" : "bg-section",
                       )}
                     >
