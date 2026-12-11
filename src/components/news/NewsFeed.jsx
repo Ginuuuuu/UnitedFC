@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 function getCategoryTheme(category) {
   const index = Math.max(0, NEWS_PAGE_DATA.categories.indexOf(category));
-  return index === 0 ? EDITORIAL_THEMES.slate : getEditorialTheme(index - 1);
+  return index === 0 ? EDITORIAL_THEMES.nearBlack : getEditorialTheme(index - 1);
 }
 
 export function NewsFeed() {
@@ -42,7 +42,7 @@ export function NewsFeed() {
       <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
         <RevealBlock className="flex flex-col justify-between gap-8 pb-4 lg:flex-row lg:items-end">
           <div>
-            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#263B59]">
+            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#350008]">
               02 / CLUB DISPATCHES ARCHIVE
             </p>
             <h2 className="mt-3 font-heading text-3xl font-extrabold text-heading sm:text-5xl">
@@ -53,7 +53,7 @@ export function NewsFeed() {
           <div role="tablist" aria-label="Filter club news" className="flex flex-wrap gap-2">
             {categories.map((category, idx) => {
               const active = selectedCategory === category;
-              const tabTheme = idx === 0 ? EDITORIAL_THEMES.slate : getEditorialTheme(idx - 1);
+              const tabTheme = idx === 0 ? EDITORIAL_THEMES.nearBlack : getEditorialTheme(idx - 1);
               return (
                 <button
                   key={category}
@@ -76,16 +76,16 @@ export function NewsFeed() {
         </RevealBlock>
 
         {pressDesk ? (
-          <RevealBlock delay={0.04} className="mt-6 rounded-[6px] bg-[#E7F2EF] p-6 sm:p-8">
+          <RevealBlock delay={0.04} className="mt-6 rounded-[6px] bg-[#E8D6C5] p-6 sm:p-8">
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
               <div className="lg:col-span-4">
-                <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-[#1E4D45]">
+                <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-[#7A1725]">
                   {pressDesk.eyebrow}
                 </p>
                 <h3 className="mt-2 font-subheading text-xl font-bold leading-snug text-heading sm:text-2xl">
                   {pressDesk.title}
                 </h3>
-                <p className="mt-2 font-body text-xs font-medium text-[#163832]">
+                <p className="mt-2 font-body text-xs font-medium text-[#350008]">
                   {pressDesk.channel} • {pressDesk.cadence}
                 </p>
               </div>
@@ -100,12 +100,13 @@ export function NewsFeed() {
                 <Link
                   href={pressDesk.ctaHref}
                   className={cn(
-                    "inline-flex items-center gap-2 whitespace-nowrap rounded-full px-6 py-3 font-subheading text-xs font-semibold uppercase tracking-[0.16em] transition-opacity hover:opacity-90 focus:outline-none",
-                    EDITORIAL_THEMES.forest.solidBg,
+                    "inline-flex items-center gap-2 whitespace-nowrap rounded-full px-6 py-3 font-subheading text-xs font-semibold uppercase tracking-[0.16em] transition-colors focus:outline-none",
+                    EDITORIAL_THEMES.darkBurgundy.solidBg,
+                    EDITORIAL_THEMES.darkBurgundy.solidBgHover,
                   )}
                 >
                   <span>{pressDesk.ctaLabel}</span>
-                  <ArrowRight size={14} className="text-[#99C9BE]" aria-hidden="true" />
+                  <ArrowRight size={14} className="text-[#D6B58C]" aria-hidden="true" />
                 </Link>
               </div>
             </div>

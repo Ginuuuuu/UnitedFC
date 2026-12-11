@@ -30,16 +30,16 @@ export default function NewsPage() {
           />
         }
         secondSection={
-          <section className="bg-[#EAEFF5] py-20 md:py-28">
+          <section className="bg-[#DED9D3] py-20 md:py-28">
             <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
               <RevealBlock className="rounded-[6px] bg-background p-6 sm:p-10 lg:p-12">
                 <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
                   <div className="lg:col-span-6">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#1E4D45]">
+                      <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#7A1725]">
                         {featured.eyebrow}
                       </p>
-                      <span className="font-subheading text-xs font-semibold uppercase tracking-[0.14em] text-[#263B59]">
+                      <span className="font-subheading text-xs font-semibold uppercase tracking-[0.14em] text-[#77716D]">
                         {featured.date} • {featured.readTime}
                       </span>
                     </div>
@@ -52,7 +52,7 @@ export default function NewsPage() {
                     </p>
 
                     {featured.briefingNote ? (
-                      <p className="mt-5 rounded-[6px] bg-[#E7F2EF] p-4 font-body text-sm leading-relaxed text-[#163832]">
+                      <p className="mt-5 rounded-[6px] bg-[#E8D6C5] p-4 font-body text-sm leading-relaxed text-[#350008]">
                         <EnomotiaText text={featured.briefingNote} />
                       </p>
                     ) : null}
@@ -61,18 +61,19 @@ export default function NewsPage() {
                       <Link
                         href={featured.ctaHref}
                         className={cn(
-                          "inline-flex items-center gap-2 whitespace-nowrap rounded-full px-8 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.16em] transition-opacity hover:opacity-90 focus:outline-none sm:text-sm",
-                          EDITORIAL_THEMES.forest.solidBg,
+                          "inline-flex items-center gap-2 whitespace-nowrap rounded-full px-8 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.16em] transition-colors focus:outline-none sm:text-sm",
+                          EDITORIAL_THEMES.wineRed.solidBg,
+                          EDITORIAL_THEMES.wineRed.solidBgHover,
                         )}
                       >
                         <span>{featured.ctaLabel}</span>
-                        <ArrowRight size={15} className="text-[#99C9BE]" aria-hidden="true" />
+                        <ArrowRight size={15} className="text-[#D6B58C]" aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
 
                   <div className="lg:col-span-6">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-[#D8E2F0]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-[#E8D6C5]">
                       <Image
                         src={featured.image}
                         alt={featured.imageAlt}

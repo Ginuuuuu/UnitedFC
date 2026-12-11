@@ -274,10 +274,10 @@ export function StoryRoadmapSection({
             <svg className={styles.svgLayer} aria-hidden="true">
               <defs>
                 <linearGradient id="story-heritage-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#1E4D45" />
-                  <stop offset="35%" stopColor="#8F4819" />
-                  <stop offset="70%" stopColor="#263B59" />
-                  <stop offset="100%" stopColor="#562B4E" />
+                  <stop offset="0%" stopColor="#7A1725" />
+                  <stop offset="35%" stopColor="#A64B50" />
+                  <stop offset="70%" stopColor="#D6B58C" />
+                  <stop offset="100%" stopColor="#350008" />
                 </linearGradient>
               </defs>
               <path d={SVG_STRAIGHT_PATH} className={styles.pathBase} />
@@ -331,6 +331,7 @@ export function StoryRoadmapSection({
                     : m.textPlacement === "right"
                       ? styles.textRight
                       : styles.textLeft;
+              const readableAccent = theme.hexSolid === "#D6B58C" ? "#7A1725" : theme.hexSolid;
 
               return (
                 <div
@@ -349,9 +350,9 @@ export function StoryRoadmapSection({
 
                   <div className={cn(styles.textGroup, textClass, `text-${m.id}`)}>
                     <h3 className={styles.itemTitle}>
-                      {m.year} <span style={{ color: theme.hexSolid }}>{m.month}</span>
+                      {m.year} <span style={{ color: readableAccent }}>{m.month}</span>
                     </h3>
-                    <div className={styles.itemQuote} style={{ color: theme.hexSolid }}>
+                    <div className={styles.itemQuote} style={{ color: readableAccent }}>
                       {m.slangQuote}
                     </div>
                     <p className={styles.itemDescription}>{m.content}</p>

@@ -167,7 +167,7 @@ export function FoundingBoardShowcase() {
         {/* Header + Crisp Category Filter Tabs */}
         <RevealBlock className="flex flex-col justify-between gap-8 pb-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#263B59]">
+            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#7A1725]">
               {leaders.eyebrow}
             </p>
             <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">

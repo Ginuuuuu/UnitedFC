@@ -20,7 +20,7 @@ const CONTAINER_CLASSES =
 
 function DivupConceptSection() {
   return (
-    <section id={DIVUP_CONCEPT.id} className="scroll-mt-24 bg-[#ECF0F4] py-20 md:py-28">
+    <section id={DIVUP_CONCEPT.id} className="scroll-mt-24 bg-[#DED9D3] py-20 md:py-28">
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
@@ -28,14 +28,14 @@ function DivupConceptSection() {
               eyebrow={DIVUP_CONCEPT.eyebrow}
               title={DIVUP_CONCEPT.title}
               subtitle={DIVUP_CONCEPT.subtitle}
-              accentClass="text-[#263B59]"
+              accentClass="text-[#7A1725]"
             />
 
             <div className="mt-8">
               <DivupLedgerNote
                 label={DIVUP_CONCEPT.callout.label}
                 text={DIVUP_CONCEPT.callout.text}
-                theme={EDITORIAL_THEMES.indigo}
+                theme={EDITORIAL_THEMES.darkBurgundy}
               />
             </div>
           </div>
@@ -65,17 +65,17 @@ function DivupStructureSection() {
   return (
     <section id={DIVUP_STRUCTURE.id} className="scroll-mt-24 bg-background py-20 md:py-28">
       <div className={CONTAINER_CLASSES}>
-        <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+        <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:sticky lg:top-28 lg:col-span-5">
             <DivupSectionHeader
               eyebrow={DIVUP_STRUCTURE.eyebrow}
               title={DIVUP_STRUCTURE.title}
               subtitle={DIVUP_STRUCTURE.subtitle}
-              accentClass="text-[#1E4D45]"
+              accentClass="text-[#350008]"
             />
 
-            <div className="mt-8 rounded-[6px] bg-[#E7F2EF] p-6">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#1E4D45]">
+            <div className="mt-8 rounded-[6px] bg-[#E8D6C5] p-6">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#7A1725]">
                 {DIVUP_STRUCTURE.progressionLabel}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2 font-subheading text-xs font-bold sm:text-sm">
@@ -88,16 +88,16 @@ function DivupStructureSection() {
                         className={cn(
                           "rounded-[6px] px-2.5 py-1",
                           isStart
-                            ? "bg-[#1E4D45] text-[#FBF7F6]"
+                            ? "bg-[#350008] text-[#FBF7F6]"
                             : isTop
-                              ? "bg-[#8F4819] text-[#FBF7F6]"
+                              ? "bg-[#D6B58C] text-[#111113]"
                               : "bg-background text-heading",
                         )}
                       >
                         {step}
                       </span>
                       {index < lastStepIndex ? (
-                        <ArrowRight size={14} className="text-[#1E4D45]" aria-hidden="true" />
+                        <ArrowRight size={14} className="text-[#7A1725]" aria-hidden="true" />
                       ) : null}
                     </span>
                   );
@@ -106,16 +106,16 @@ function DivupStructureSection() {
             </div>
           </div>
 
-          <div className="space-y-3 lg:col-span-6 lg:col-start-7">
+          <div className="space-y-3 lg:col-span-7">
             {DIVUP_STRUCTURE.divisions.map((tier, index) => {
               const tierTheme = tier.isStart
-                ? EDITORIAL_THEMES.forest
+                ? EDITORIAL_THEMES.wineRed
                 : getEditorialTheme(index + 1);
               return (
                 <div
                   key={tier.name}
                   className={cn(
-                    "grid grid-cols-1 items-center gap-3 rounded-[6px] p-5 sm:grid-cols-[1fr_auto_auto] sm:gap-6 sm:px-6 sm:py-5",
+                    "grid grid-cols-1 items-center gap-3 rounded-[6px] p-5 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-5 sm:px-6 sm:py-5",
                     tier.isStart ? tierTheme.mediumBg : tierTheme.softBg,
                   )}
                 >
@@ -129,7 +129,7 @@ function DivupStructureSection() {
                       {tier.name}
                     </span>
                     {tier.isStart ? (
-                      <span className="rounded-[6px] bg-[#1E4D45] px-2 py-0.5 font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#FBF7F6]">
+                      <span className="rounded-[6px] bg-[#7A1725] px-2 py-0.5 font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#FBF7F6]">
                         Active Entry
                       </span>
                     ) : null}
@@ -139,7 +139,7 @@ function DivupStructureSection() {
                     {tier.meta}
                   </p>
 
-                  <div className="sm:min-w-[8.5rem] sm:text-right">
+                  <div className="whitespace-nowrap sm:text-right">
                     <p
                       className={cn(
                         "font-sports text-3xl leading-none tracking-wide",
@@ -164,7 +164,7 @@ function DivupStructureSection() {
 
 function DivupPointsSection() {
   return (
-    <section id={DIVUP_POINTS.id} className="scroll-mt-24 bg-[#F5EFE8] py-20 md:py-28">
+    <section id={DIVUP_POINTS.id} className="scroll-mt-24 bg-[#E8D6C5]/45 py-20 md:py-28">
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
@@ -172,11 +172,11 @@ function DivupPointsSection() {
               eyebrow={DIVUP_POINTS.eyebrow}
               title={DIVUP_POINTS.title}
               subtitle={DIVUP_POINTS.subtitle}
-              accentClass="text-[#8F4819]"
+              accentClass="text-[#A64B50]"
             />
 
             <div className="mt-8 rounded-[6px] bg-background p-6">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#8F4819]">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#7A1725]">
                 {DIVUP_POINTS.matchPoints.label}
               </p>
               <p className="mt-2 font-subheading text-xl font-bold text-heading">
@@ -201,11 +201,11 @@ function DivupPointsSection() {
                           className={cn(
                             "pb-4 pr-4 font-subheading text-xs font-bold uppercase tracking-[0.18em] last:pr-0",
                             idx === 1
-                              ? "text-[#1E4D45]"
+                              ? "text-[#350008]"
                               : idx === 2
-                                ? "text-[#263B59]"
+                                ? "text-[#77716D]"
                                 : idx === 3
-                                  ? "text-[#8F4819]"
+                                  ? "text-[#A64B50]"
                                   : "text-heading",
                           )}
                         >
@@ -220,13 +220,13 @@ function DivupPointsSection() {
                         <td className="py-3.5 pr-4 font-body text-lg font-bold text-heading">
                           {row.division}
                         </td>
-                        <td className="py-3.5 pr-4 font-body text-sm font-semibold tabular-nums text-[#1E4D45]">
+                        <td className="py-3.5 pr-4 font-body text-sm font-semibold tabular-nums text-[#7A1725]">
                           {row.promotion}
                         </td>
-                        <td className="py-3.5 pr-4 font-body text-sm font-medium tabular-nums text-[#263B59]">
+                        <td className="py-3.5 pr-4 font-body text-sm font-medium tabular-nums text-[#111113]">
                           {row.retention}
                         </td>
-                        <td className="py-3.5 font-body text-sm font-medium tabular-nums text-[#8F4819]">
+                        <td className="py-3.5 font-body text-sm font-medium tabular-nums text-[#A64B50]">
                           {row.relegation}
                         </td>
                       </tr>
@@ -239,7 +239,7 @@ function DivupPointsSection() {
             <DivupLedgerNote
               label={DIVUP_POINTS.completionCallout.label}
               text={DIVUP_POINTS.completionCallout.text}
-              theme={EDITORIAL_THEMES.terracotta}
+              theme={EDITORIAL_THEMES.antiqueGold}
             />
           </div>
         </RevealBlock>
@@ -262,7 +262,7 @@ function DivupGovernanceSection() {
 
 function DivupRecordsSection() {
   return (
-    <section id={DIVUP_SEASON_RECORDS.id} className="scroll-mt-24 bg-[#EFF2EC] py-20 md:py-28">
+    <section id={DIVUP_SEASON_RECORDS.id} className="scroll-mt-24 bg-[#DED9D3]/65 py-20 md:py-28">
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
@@ -270,7 +270,7 @@ function DivupRecordsSection() {
               eyebrow={DIVUP_SEASON_RECORDS.eyebrow}
               title={DIVUP_SEASON_RECORDS.title}
               subtitle={DIVUP_SEASON_RECORDS.subtitle}
-              accentClass="text-[#465425]"
+              accentClass="text-[#7A1725]"
             />
 
             <div className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-4">
@@ -298,7 +298,7 @@ function DivupRecordsSection() {
               <DivupLedgerNote
                 label={DIVUP_SEASON_RECORDS.callout.label}
                 text={DIVUP_SEASON_RECORDS.callout.text}
-                theme={EDITORIAL_THEMES.olive}
+                theme={EDITORIAL_THEMES.mutedRose}
               />
             </div>
           </div>
@@ -316,7 +316,7 @@ function DivupRecordsSection() {
                         <th
                           key={header}
                           scope="col"
-                          className="pb-4 pr-5 font-subheading text-xs font-bold uppercase tracking-[0.18em] text-[#465425] last:pr-0 last:text-right"
+                          className="pb-4 pr-5 font-subheading text-xs font-bold uppercase tracking-[0.18em] text-[#350008] last:pr-0 last:text-right"
                         >
                           {header}
                         </th>
@@ -326,7 +326,7 @@ function DivupRecordsSection() {
                   <tbody>
                     {DIVUP_SEASON_RECORDS.fixtures.map((fixture) => (
                       <tr key={fixture.md}>
-                        <td className="py-3 pr-5 font-sports text-xl tracking-wider text-[#1E4D45]">
+                        <td className="py-3 pr-5 font-sports text-xl tracking-wider text-[#7A1725]">
                           {fixture.md}
                         </td>
                         <td className="py-3 pr-5 font-body text-sm font-medium text-heading">
@@ -335,7 +335,7 @@ function DivupRecordsSection() {
                         <td className="py-3 pr-5 font-body text-sm tabular-nums text-text">
                           {fixture.result}
                         </td>
-                        <td className="py-3 text-right font-body text-sm font-semibold tabular-nums text-[#263B59]">
+                        <td className="py-3 text-right font-body text-sm font-semibold tabular-nums text-[#350008]">
                           {fixture.points}
                         </td>
                       </tr>
@@ -357,7 +357,7 @@ function DivupRoadToCfaSection() {
   return (
     <section
       id={DIVUP_ROAD_TO_CFA.id}
-      className={cn("scroll-mt-24 py-20 md:py-28", EDITORIAL_THEMES.indigo.deepBg)}
+      className={cn("scroll-mt-24 py-20 md:py-28", EDITORIAL_THEMES.nearBlack.deepBg)}
     >
       <div className={CONTAINER_CLASSES}>
         <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
@@ -366,7 +366,7 @@ function DivupRoadToCfaSection() {
               eyebrow={DIVUP_ROAD_TO_CFA.eyebrow}
               title={DIVUP_ROAD_TO_CFA.title}
               subtitle={DIVUP_ROAD_TO_CFA.subtitle}
-              accentClass={EDITORIAL_THEMES.terracotta.lightAccentOnDark}
+              accentClass={EDITORIAL_THEMES.antiqueGold.lightAccentOnDark}
               inverted
             />
 
@@ -378,22 +378,22 @@ function DivupRoadToCfaSection() {
                       className={cn(
                         "rounded-[6px] px-3 py-1.5 font-subheading text-sm font-extrabold tracking-tight sm:text-base",
                         step.active
-                          ? "bg-[#1E4D45] text-[#FBF7F6]"
+                          ? "bg-[#7A1725] text-[#FBF7F6]"
                           : index === lastLadderIndex
-                            ? "bg-[#8F4819] text-[#FBF7F6]"
-                            : "bg-[#EAEFF7] text-[#18263B]",
+                            ? "bg-[#D6B58C] text-[#111113]"
+                            : "bg-[#DED9D3] text-[#111113]",
                       )}
                     >
                       {step.name}
                     </span>
                     {index < lastLadderIndex ? (
-                      <ArrowRight size={14} className="text-[#263B59]" aria-hidden="true" />
+                      <ArrowRight size={14} className="text-[#7A1725]" aria-hidden="true" />
                     ) : null}
                   </span>
                 ))}
               </div>
 
-              <p className="mt-4 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#263B59]">
+              <p className="mt-4 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#350008]">
                 {DIVUP_ROAD_TO_CFA.gateTitle} • {DIVUP_ROAD_TO_CFA.gateSubtitle}
               </p>
             </div>
@@ -415,7 +415,7 @@ function DivupRoadToCfaSection() {
             <DivupLedgerNote
               label={DIVUP_ROAD_TO_CFA.callout.label}
               text={DIVUP_ROAD_TO_CFA.callout.text}
-              theme={EDITORIAL_THEMES.slate}
+              theme={EDITORIAL_THEMES.stoneGrey}
             />
           </div>
         </RevealBlock>
@@ -434,14 +434,14 @@ function DivupStatusSummarySection() {
               eyebrow={DIVUP_ONE_PAGE_SUMMARY.eyebrow}
               title={DIVUP_ONE_PAGE_SUMMARY.title}
               subtitle={DIVUP_ONE_PAGE_SUMMARY.subtitle}
-              accentClass="text-[#562B4E]"
+              accentClass="text-[#A64B50]"
             />
 
             <div className="mt-8">
               <DivupLedgerNote
                 label={DIVUP_ONE_PAGE_SUMMARY.callout.label}
                 text={DIVUP_ONE_PAGE_SUMMARY.callout.text}
-                theme={EDITORIAL_THEMES.plum}
+                theme={EDITORIAL_THEMES.darkBurgundy}
               />
             </div>
           </div>

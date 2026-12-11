@@ -68,11 +68,11 @@ export function CommunityVotingBoard() {
   };
 
   return (
-    <section className="bg-[#EAF0EE] py-20 md:py-28">
+    <section className="bg-[#DED9D3] py-20 md:py-28">
       <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
         <RevealBlock className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#1E4D45]">
+            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#7A1725]">
               {publicSection.eyebrow}
             </p>
             <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -84,7 +84,7 @@ export function CommunityVotingBoard() {
             <p className="font-body text-sm leading-relaxed text-text sm:text-base">
               {publicSection.subtitle}
             </p>
-            <p className="inline-flex items-center rounded-[6px] bg-[#D3E6E0] px-3.5 py-2 font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-[#163832] tabular-nums">
+            <p className="inline-flex items-center rounded-[6px] bg-[#E8D6C5] px-3.5 py-2 font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-[#350008] tabular-nums">
               {votedPollCount} of {publicSection.polls.length} Open Polls Voted
             </p>
           </div>

@@ -30,12 +30,12 @@ export default function FoundingTeamPage() {
           />
         }
         secondSection={
-          <section className="w-full bg-[#EAF1EE] py-20 md:py-28">
+          <section className="w-full bg-[#DED9D3] py-20 md:py-28">
             <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
               <RevealBlock className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
                 {/* Left Column: Operating Thesis + Strategic Backing Callout Card */}
                 <div className="lg:col-span-6">
-                  <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#1E4D45]">
+                  <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#7A1725]">
                     {thesis.eyebrow}
                   </p>
                   <h2 className="mt-4 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl">
@@ -46,7 +46,7 @@ export default function FoundingTeamPage() {
                   </p>
 
                   <div className="mt-8 rounded-[6px] bg-background p-6 sm:p-7">
-                    <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-[#263B59]">
+                    <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-[#A64B50]">
                       {thesis.anchorNote.label}
                     </p>
                     <p className="mt-2.5 font-body text-sm leading-relaxed text-heading/90 sm:text-base">
@@ -57,7 +57,7 @@ export default function FoundingTeamPage() {
                       <ul className="mt-4 space-y-2 font-body text-xs leading-relaxed text-text sm:text-sm">
                         {thesis.anchorNote.highlights.map((highlight) => (
                           <li key={highlight} className="flex items-start gap-2.5">
-                            <span className="font-bold text-[#1E4D45]" aria-hidden="true">
+                            <span className="font-bold text-[#7A1725]" aria-hidden="true">
                               +
                             </span>
                             <span>
@@ -71,10 +71,10 @@ export default function FoundingTeamPage() {
 
                   <a
                     href="#founders-board"
-                    className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[#1E4D45] px-7 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-[#FBF7F6] transition-opacity hover:opacity-90"
+                    className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[#350008] px-7 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-[#FBF7F6] transition-colors hover:bg-[#7A1725]"
                   >
                     <span>{thesis.ctaLabel}</span>
-                    <ArrowDown size={15} className="text-[#99C9BE]" aria-hidden="true" />
+                    <ArrowDown size={15} className="text-[#D6B58C]" aria-hidden="true" />
                   </a>
                 </div>
 
@@ -124,12 +124,12 @@ export default function FoundingTeamPage() {
       <FoundingBoardShowcase />
 
       {/* Section 4: Three Operating Wings + Non-Negotiable Standards */}
-      <section className="w-full bg-[#EDF1F5] py-24 md:py-32">
+      <section className="w-full bg-[#E8D6C5]/45 py-24 md:py-32">
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           {/* Operating Wings Header */}
           <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#263B59]">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#350008]">
                 {pillars.eyebrow}
               </p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -228,7 +228,7 @@ export default function FoundingTeamPage() {
           {/* Non-Negotiable Standards: 4 Standard Cards */}
           <RevealBlock className="mt-24 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#562B4E]">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#A64B50]">
                 {principles.eyebrow}
               </p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-4xl">
@@ -294,7 +294,7 @@ export default function FoundingTeamPage() {
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#8F4819]">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#7A1725]">
                 {milestones.eyebrow}
               </p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -387,15 +387,15 @@ export default function FoundingTeamPage() {
         </div>
       </section>
 
-      {/* Closing Action Banner — Deep Heritage Stadium Navy */}
-      <section className={cn("w-full py-24 md:py-28", EDITORIAL_THEMES.indigo.deepBg)}>
+      {/* Closing Action Banner — Near Black & Burgundy Editorial Tone */}
+      <section className={cn("w-full py-24 md:py-28", EDITORIAL_THEMES.nearBlack.deepBg)}>
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
               <p
                 className={cn(
                   "font-subheading text-xs font-bold uppercase tracking-[0.22em]",
-                  EDITORIAL_THEMES.terracotta.lightAccentOnDark,
+                  EDITORIAL_THEMES.antiqueGold.lightAccentOnDark,
                 )}
               >
                 {closing.eyebrow}
@@ -412,10 +412,10 @@ export default function FoundingTeamPage() {
                   {closing.highlights.map((highlight, index) => {
                     const statTone =
                       index === 0
-                        ? EDITORIAL_THEMES.forest.lightAccentOnDark
+                        ? EDITORIAL_THEMES.antiqueGold.lightAccentOnDark
                         : index === 1
-                          ? EDITORIAL_THEMES.terracotta.lightAccentOnDark
-                          : EDITORIAL_THEMES.plum.lightAccentOnDark;
+                          ? EDITORIAL_THEMES.mutedRose.lightAccentOnDark
+                          : EDITORIAL_THEMES.wineRed.lightAccentOnDark;
                     return (
                       <div key={highlight.label} className="rounded-[6px] bg-background/10 p-4">
                         <p
@@ -438,7 +438,7 @@ export default function FoundingTeamPage() {
 
             <div className="lg:col-span-5">
               <div className="rounded-[6px] bg-background p-7 text-heading sm:p-8">
-                <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#1E4D45]">
+                <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#7A1725]">
                   {closing.cardTitle}
                 </p>
                 <p className="mt-3 font-body text-sm leading-relaxed text-text sm:text-base">
@@ -449,24 +449,25 @@ export default function FoundingTeamPage() {
                   <Link
                     href={closing.primaryCta.href}
                     className={cn(
-                      "inline-flex items-center gap-2.5 whitespace-nowrap rounded-full px-8 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] transition-opacity hover:opacity-90",
-                      EDITORIAL_THEMES.forest.solidBg,
+                      "inline-flex items-center gap-2.5 whitespace-nowrap rounded-full px-8 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] transition-colors",
+                      EDITORIAL_THEMES.darkBurgundy.solidBg,
+                      EDITORIAL_THEMES.darkBurgundy.solidBgHover,
                     )}
                   >
                     <span>{closing.primaryCta.label}</span>
-                    <ArrowRight size={15} className="text-[#99C9BE]" aria-hidden="true" />
+                    <ArrowRight size={15} className="text-[#D6B58C]" aria-hidden="true" />
                   </Link>
 
                   <Link
                     href={closing.secondaryCta.href}
                     className={cn(
                       "inline-flex items-center gap-2 whitespace-nowrap rounded-[6px] px-5 py-3.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] transition-colors",
-                      EDITORIAL_THEMES.indigo.softBadge,
-                      EDITORIAL_THEMES.indigo.softBgHover,
+                      EDITORIAL_THEMES.stoneGrey.softBadge,
+                      EDITORIAL_THEMES.stoneGrey.softBgHover,
                     )}
                   >
                     <span>{closing.secondaryCta.label}</span>
-                    <ArrowRight size={14} className="text-[#263B59]" aria-hidden="true" />
+                    <ArrowRight size={14} className="text-[#350008]" aria-hidden="true" />
                   </Link>
                 </div>
               </div>

@@ -28,7 +28,7 @@ export default function ContactPage() {
           />
         }
         secondSection={
-          <section id="contact-channels" className="bg-[#EAF1EE] py-20 md:py-28">
+          <section id="contact-channels" className="bg-[#DED9D3] py-20 md:py-28">
             <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-12 xl:gap-16">
               {/* Left Column: Interactive 2×2 Role-Based Desk Cards */}
               <div className="lg:col-span-7">
@@ -53,7 +53,7 @@ export default function ContactPage() {
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#263B59]">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#350008]">
                 {groundOps.eyebrow}
               </p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl">
@@ -62,7 +62,7 @@ export default function ContactPage() {
             </div>
 
             <div className="lg:col-span-5 lg:col-start-8">
-              <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#1E4D45]">
+              <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#7A1725]">
                 {groundOps.venueBadge}
               </p>
               <p className="mt-2 font-body text-sm leading-relaxed text-text sm:text-base">
@@ -135,8 +135,8 @@ export default function ContactPage() {
             })}
           </div>
 
-          <RevealBlock delay={0.12} className="mt-6 rounded-[6px] bg-[#EFF2E5] p-5 sm:p-6">
-            <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#465425]">
+          <RevealBlock delay={0.12} className="mt-6 rounded-[6px] bg-[#E8D6C5] p-5 sm:p-6">
+            <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#7A1725]">
               {groundOps.footerNote.label}
             </p>
             <p className="mt-1.5 max-w-4xl font-body text-sm leading-relaxed text-heading/90">
@@ -146,11 +146,11 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Volunteers Program — Asymmetric Split with Multi-Hue Role Cards */}
-      <section id={volunteers.id} className="scroll-mt-24 bg-[#EAEFF5] py-20 md:py-28">
+      {/* Volunteers Program — Asymmetric Split with Muted Heritage Role Cards */}
+      <section id={volunteers.id} className="scroll-mt-24 bg-[#E8D6C5]/45 py-20 md:py-28">
         <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-16">
           <RevealBlock className="lg:col-span-4">
-            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#562B4E]">
+            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#A64B50]">
               {volunteers.eyebrow}
             </p>
             <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl">
@@ -162,7 +162,7 @@ export default function ContactPage() {
 
             {volunteers.onboardingSummary ? (
               <div className="mt-6 rounded-[6px] bg-background p-4">
-                <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#1E4D45]">
+                <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A1725]">
                   Matchday Reporting
                 </p>
                 <p className="mt-1 font-body text-xs leading-relaxed text-heading/90 sm:text-sm">
@@ -174,12 +174,13 @@ export default function ContactPage() {
             <a
               href="#contact-channels"
               className={cn(
-                "mt-8 inline-flex items-center gap-2 whitespace-nowrap rounded-full px-7 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] transition-opacity hover:opacity-90 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                EDITORIAL_THEMES.indigo.solidBg,
+                "mt-8 inline-flex items-center gap-2 whitespace-nowrap rounded-full px-7 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                EDITORIAL_THEMES.darkBurgundy.solidBg,
+                EDITORIAL_THEMES.darkBurgundy.solidBgHover,
               )}
             >
               <span>Apply</span>
-              <ArrowUpRight size={15} className="text-[#A3B8D7]" aria-hidden="true" />
+              <ArrowUpRight size={15} className="text-[#D6B58C]" aria-hidden="true" />
             </a>
           </RevealBlock>
 

@@ -37,7 +37,7 @@ export default function CommunityPage() {
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#263B59]">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#350008]">
                 {communityRoutine.eyebrow}
               </p>
               <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -100,7 +100,7 @@ export default function CommunityPage() {
 
           <RevealBlock className="mt-20 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-4">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#8F4819]">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#7A1725]">
                 {seasonalSchedule.eyebrow}
               </p>
               <h3 className="mt-3 font-subheading text-3xl font-extrabold leading-tight text-heading sm:text-4xl">
@@ -158,12 +158,12 @@ export default function CommunityPage() {
       </section>
 
       {/* Mode 2: Private Voting (Secret Ballot Gate, 2×2 Tier Eligibility Cards, Governance Safeguards) */}
-      <section id={privateSection.id} className="scroll-mt-24 bg-[#EAEFF5] py-20 md:py-28">
+      <section id={privateSection.id} className="scroll-mt-24 bg-[#E8D6C5]/45 py-20 md:py-28">
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:sticky lg:top-28 lg:col-span-5">
               <RevealBlock>
-                <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#263B59]">
+                <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#350008]">
                   {privateSection.eyebrow}
                 </p>
                 <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -174,7 +174,7 @@ export default function CommunityPage() {
                 </p>
 
                 <div className="mt-8 rounded-[6px] bg-background p-6">
-                  <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#D8E2F0] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#18263B]">
+                  <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#DED9D3] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#111113]">
                     <Lock size={13} aria-hidden="true" />
                     <span>{privateSection.gateStatus.badge}</span>
                   </span>
@@ -191,12 +191,13 @@ export default function CommunityPage() {
                   <Link
                     href={ROUTES.JOIN}
                     className={cn(
-                      "inline-flex items-center gap-2.5 whitespace-nowrap rounded-full px-8 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] transition-opacity hover:opacity-90",
-                      EDITORIAL_THEMES.indigo.solidBg,
+                      "inline-flex items-center gap-2.5 whitespace-nowrap rounded-full px-8 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] transition-colors",
+                      EDITORIAL_THEMES.darkBurgundy.solidBg,
+                      EDITORIAL_THEMES.darkBurgundy.solidBgHover,
                     )}
                   >
                     <span>Join</span>
-                    <ArrowRight size={15} className="text-[#A3B8D7]" aria-hidden="true" />
+                    <ArrowRight size={15} className="text-[#D6B58C]" aria-hidden="true" />
                   </Link>
                 </div>
               </RevealBlock>
@@ -208,7 +209,7 @@ export default function CommunityPage() {
                   {privateSection.eligibilityTiers.map((row, idx) => {
                     const tierTheme = row.eligible
                       ? getEditorialTheme(idx)
-                      : EDITORIAL_THEMES.slate;
+                      : EDITORIAL_THEMES.stoneGrey;
                     return (
                       <article
                         key={row.tier}
@@ -269,7 +270,7 @@ export default function CommunityPage() {
               </RevealBlock>
 
               <RevealBlock delay={0.08} className="mt-10">
-                <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#562B4E]">
+                <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#7A1725]">
                   {privateSection.governanceRulesEyebrow}
                 </p>
                 <h3 className="mt-2 font-subheading text-2xl font-extrabold text-heading sm:text-3xl">

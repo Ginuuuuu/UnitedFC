@@ -27,11 +27,11 @@ export default function FanOwnedPage() {
           />
         }
         secondSection={
-          <section id={explainer.id} className="scroll-mt-24 bg-[#EAF1EE] py-20 md:py-28">
+          <section id={explainer.id} className="scroll-mt-24 bg-[#DED9D3] py-20 md:py-28">
             <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-14">
               <div className="lg:sticky lg:top-28 lg:col-span-4">
                 <RevealBlock>
-                  <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#1E4D45]">
+                  <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#7A1725]">
                     {explainer.eyebrow}
                   </p>
                   <h2 className="mt-3 font-heading text-4xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl">
@@ -41,8 +41,8 @@ export default function FanOwnedPage() {
                     {explainer.subtitle}
                   </p>
 
-                  <div className="mt-8 rounded-[6px] bg-[#D3E6E0] p-6">
-                    <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#163832]">
+                  <div className="mt-8 rounded-[6px] bg-[#E8D6C5] p-6">
+                    <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#350008]">
                       {explainer.summaryCard.label}
                     </p>
                     <p className="mt-2 font-subheading text-lg font-extrabold leading-snug text-heading">
@@ -116,7 +116,7 @@ export default function FanOwnedPage() {
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#263B59]">
+              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#350008]">
                 {safeguards.eyebrow}
               </p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl">
@@ -128,8 +128,8 @@ export default function FanOwnedPage() {
               <p className="font-body text-sm leading-relaxed text-text sm:text-base">
                 {safeguards.subtitle}
               </p>
-              <div className="mt-5 rounded-[6px] bg-[#EAEFF7] p-5">
-                <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#263B59]">
+              <div className="mt-5 rounded-[6px] bg-[#E8D6C5] p-5">
+                <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#7A1725]">
                   {safeguards.charterNote.label}
                 </p>
                 <p className="mt-1.5 font-body text-xs leading-relaxed text-heading sm:text-sm">
@@ -199,10 +199,10 @@ export default function FanOwnedPage() {
         </div>
       </section>
 
-      {/* Section 03: Annual Governance Cadence — Deep Heritage Forest Pine Stage */}
+      {/* Section 03: Annual Governance Cadence — Dark Burgundy Stage */}
       <section
         id={governanceCycle.id}
-        className={cn("scroll-mt-24 py-20 md:py-28", EDITORIAL_THEMES.forest.deepBg)}
+        className={cn("scroll-mt-24 py-20 md:py-28", EDITORIAL_THEMES.darkBurgundy.deepBg)}
       >
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <RevealBlock className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
@@ -210,7 +210,7 @@ export default function FanOwnedPage() {
               <p
                 className={cn(
                   "font-subheading text-xs font-bold uppercase tracking-[0.22em]",
-                  EDITORIAL_THEMES.terracotta.lightAccentOnDark,
+                  EDITORIAL_THEMES.antiqueGold.lightAccentOnDark,
                 )}
               >
                 {governanceCycle.eyebrow}
@@ -225,7 +225,7 @@ export default function FanOwnedPage() {
                 {governanceCycle.subtitle}
               </p>
               <div className="mt-5 rounded-[6px] bg-background p-5 text-heading">
-                <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#1E4D45]">
+                <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#7A1725]">
                   {governanceCycle.cadenceNote.label}
                 </p>
                 <p className="mt-1.5 font-body text-xs leading-relaxed text-text sm:text-sm">
@@ -311,12 +311,12 @@ export default function FanOwnedPage() {
       </section>
 
       {/* Section 04: Annual Transparency Report Stub */}
-      <section id={transparencyReport.id} className="scroll-mt-24 bg-[#EAEFF5] py-20 md:py-28">
+      <section id={transparencyReport.id} className="scroll-mt-24 bg-[#E8D6C5]/45 py-20 md:py-28">
         <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:sticky lg:top-28 lg:col-span-5">
               <RevealBlock>
-                <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#263B59]">
+                <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#350008]">
                   {transparencyReport.eyebrow}
                 </p>
                 <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
@@ -328,25 +328,25 @@ export default function FanOwnedPage() {
 
                 <div className="mt-8 rounded-[6px] bg-background p-6 sm:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="font-subheading text-xs font-bold uppercase tracking-[0.18em] text-[#263B59]">
+                    <span className="font-subheading text-xs font-bold uppercase tracking-[0.18em] text-[#7A1725]">
                       {transparencyReport.statusPanel.period}
                     </span>
-                    <span className="rounded-[6px] bg-[#263B59] px-3 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-[#FBF7F6]">
+                    <span className="rounded-[6px] bg-[#111113] px-3 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-[#FBF7F6]">
                       {transparencyReport.statusPanel.status}
                     </span>
                   </div>
 
                   <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="rounded-[6px] bg-[#E7F2EF] p-3.5">
-                      <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#1E4D45]">
+                    <div className="rounded-[6px] bg-[#DED9D3] p-3.5">
+                      <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#350008]">
                         Ledger Basis
                       </p>
                       <p className="mt-1 font-body text-xs font-semibold text-heading">
                         {transparencyReport.statusPanel.basis}
                       </p>
                     </div>
-                    <div className="rounded-[6px] bg-[#FAF0E4] p-3.5">
-                      <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F4819]">
+                    <div className="rounded-[6px] bg-[#E8D6C5] p-3.5">
+                      <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#A64B50]">
                         Audit Status
                       </p>
                       <p className="mt-1 font-body text-xs font-semibold text-heading">
@@ -364,17 +364,18 @@ export default function FanOwnedPage() {
                   <Link
                     href={transparencyReport.ctas.primary.href}
                     className={cn(
-                      "inline-flex items-center gap-2 whitespace-nowrap rounded-full px-8 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] transition-opacity hover:opacity-90",
-                      EDITORIAL_THEMES.indigo.solidBg,
+                      "inline-flex items-center gap-2 whitespace-nowrap rounded-full px-8 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] transition-colors",
+                      EDITORIAL_THEMES.wineRed.solidBg,
+                      EDITORIAL_THEMES.wineRed.solidBgHover,
                     )}
                   >
                     <span>{transparencyReport.ctas.primary.label}</span>
-                    <ArrowRight size={15} className="text-[#A3B8D7]" aria-hidden="true" />
+                    <ArrowRight size={15} className="text-[#D6B58C]" aria-hidden="true" />
                   </Link>
 
                   <Link
                     href={transparencyReport.ctas.secondary.href}
-                    className="inline-flex items-center gap-2 whitespace-nowrap font-subheading text-xs font-bold uppercase tracking-[0.16em] text-[#1E4D45] transition-opacity hover:opacity-80"
+                    className="inline-flex items-center gap-2 whitespace-nowrap font-subheading text-xs font-bold uppercase tracking-[0.16em] text-[#350008] transition-colors hover:text-[#7A1725]"
                   >
                     <span>{transparencyReport.ctas.secondary.label}</span>
                     <ArrowRight size={14} aria-hidden="true" />
@@ -428,8 +429,8 @@ export default function FanOwnedPage() {
                 </div>
               </RevealBlock>
 
-              <RevealBlock delay={0.1} className="mt-6 rounded-[6px] bg-[#DFE6CE]/55 p-6 sm:p-7">
-                <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#465425]">
+              <RevealBlock delay={0.1} className="mt-6 rounded-[6px] bg-[#DED9D3] p-6 sm:p-7">
+                <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#7A1725]">
                   {transparencyReport.methodology.eyebrow}
                 </p>
                 <h3 className="mt-2 font-subheading text-xl font-extrabold text-heading sm:text-2xl">

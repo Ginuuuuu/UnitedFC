@@ -91,17 +91,17 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
           />
         }
         secondSection={
-          <section className="w-full bg-[#EAEFF3] pt-16 pb-20 md:pt-24 md:pb-28">
+          <section className="w-full bg-[#DED9D3] pt-16 pb-20 md:pt-24 md:pb-28">
             <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-8 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-10">
               {/* Left Sticky Index & Governance Metadata Card */}
               <aside className="rounded-[6px] bg-background p-6 sm:p-7 lg:sticky lg:top-[calc(var(--navbar-height)+1.5rem)] lg:col-span-4 lg:flex lg:max-h-[calc(100svh-var(--navbar-height)-3rem)] lg:flex-col lg:justify-between lg:overflow-y-auto">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="font-accent text-3xl text-[#1E4D45] sm:text-4xl">
+                    <p className="font-accent text-3xl text-[#7A1725] sm:text-4xl">
                       {sidebar.cursiveEyebrow}
                     </p>
                     {metadata?.code ? (
-                      <span className="rounded-[6px] bg-[#D8E2F0] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#18263B]">
+                      <span className="rounded-[6px] bg-[#E8D6C5] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#350008]">
                         {metadata.code}
                       </span>
                     ) : null}
@@ -111,7 +111,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                     {sidebar.titleLines.map((line, idx) => (
                       <span
                         key={line}
-                        className={`block ${idx === lastTitleIdx ? "text-[#263B59]" : "text-heading"}`}
+                        className={`block ${idx === lastTitleIdx ? "text-[#7A1725]" : "text-heading"}`}
                       >
                         {line}
                       </span>
@@ -137,7 +137,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                             "group flex w-full cursor-pointer items-center gap-3 rounded-[6px] px-2.5 py-1.5 text-left font-subheading text-xs uppercase tracking-[0.13em] transition-colors duration-200 focus:outline-none",
                             isActive
                               ? cn(clauseTheme.softBg, "font-bold", clauseTheme.deepText)
-                              : "bg-transparent font-medium text-text/70 hover:bg-[#EDF1F5] hover:text-heading",
+                              : "bg-transparent font-medium text-text/70 hover:bg-[#F3EBE7] hover:text-heading",
                           )}
                         >
                           <span
@@ -156,10 +156,10 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                 </div>
 
                 <div className="mt-5">
-                  <div className="rounded-[6px] bg-[#E7F2EF] p-3.5 sm:p-4">
+                  <div className="rounded-[6px] bg-[#E8D6C5] p-3.5 sm:p-4">
                     <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5">
                       <div>
-                        <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#1E4D45]">
+                        <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A1725]">
                           UPDATED
                         </dt>
                         <dd className="mt-0.5 font-body text-xs font-bold uppercase tracking-[0.08em] text-heading">
@@ -168,7 +168,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                       </div>
 
                       <div>
-                        <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#1E4D45]">
+                        <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A1725]">
                           SECTIONS
                         </dt>
                         <dd className="mt-0.5 font-body text-xs font-bold uppercase tracking-[0.08em] text-heading tabular-nums">
@@ -178,7 +178,7 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
 
                       {metadata?.jurisdiction ? (
                         <div>
-                          <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#1E4D45]">
+                          <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A1725]">
                             JURISDICTION
                           </dt>
                           <dd className="mt-0.5 font-body text-xs font-semibold text-heading">
@@ -189,10 +189,10 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
 
                       {metadata?.deskEmail ? (
                         <div>
-                          <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#1E4D45]">
+                          <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A1725]">
                             DATA DESK
                           </dt>
-                          <dd className="mt-0.5 truncate font-body text-xs font-semibold text-[#263B59]">
+                          <dd className="mt-0.5 truncate font-body text-xs font-semibold text-[#350008]">
                             <a
                               href={`mailto:${metadata.deskEmail}`}
                               className="transition-opacity hover:opacity-80 focus:outline-none"
@@ -210,12 +210,13 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                       type="button"
                       onClick={openCookiePreferences}
                       className={cn(
-                        "mt-3.5 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-6 py-2.5 font-subheading text-[11px] font-bold uppercase tracking-[0.14em] transition-opacity hover:opacity-90 focus:outline-none",
-                        EDITORIAL_THEMES.forest.solidBg,
+                        "mt-3.5 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-6 py-2.5 font-subheading text-[11px] font-bold uppercase tracking-[0.14em] transition-colors focus:outline-none",
+                        EDITORIAL_THEMES.darkBurgundy.solidBg,
+                        EDITORIAL_THEMES.darkBurgundy.solidBgHover,
                       )}
                     >
                       <span>Preferences</span>
-                      <ArrowRight size={13} className="text-[#99C9BE]" aria-hidden="true" />
+                      <ArrowRight size={13} className="text-[#D6B58C]" aria-hidden="true" />
                     </button>
                   ) : null}
 
@@ -224,10 +225,10 @@ export function LegalDocumentLayout({ data, showCookieManager = false }) {
                       <Link
                         key={link.href}
                         href={link.href}
-                        className="inline-flex items-center gap-1.5 font-subheading text-[11px] font-semibold uppercase tracking-[0.12em] text-text transition-colors hover:text-[#263B59]"
+                        className="inline-flex items-center gap-1.5 font-subheading text-[11px] font-semibold uppercase tracking-[0.12em] text-text transition-colors hover:text-[#7A1725]"
                       >
                         <span>{link.label}</span>
-                        <ArrowRight size={12} className="text-[#263B59]" aria-hidden="true" />
+                        <ArrowRight size={12} className="text-[#7A1725]" aria-hidden="true" />
                       </Link>
                     ))}
                   </div>

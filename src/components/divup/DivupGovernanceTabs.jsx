@@ -15,19 +15,19 @@ const GOVERNANCE_TRACKS = [
     key: "regulations",
     tabLabel: "04 • Season Rules",
     data: DIVUP_SEASON_REGULATIONS,
-    theme: EDITORIAL_THEMES.forest,
+    theme: EDITORIAL_THEMES.wineRed,
   },
   {
     key: "standards",
     tabLabel: "05 • Match Standards",
     data: DIVUP_MATCH_STANDARDS,
-    theme: EDITORIAL_THEMES.indigo,
+    theme: EDITORIAL_THEMES.nearBlack,
   },
   {
     key: "selection",
     tabLabel: "06 • Opponent Selection",
     data: DIVUP_OPPONENT_SELECTION,
-    theme: EDITORIAL_THEMES.terracotta,
+    theme: EDITORIAL_THEMES.mutedRose,
   },
 ];
 

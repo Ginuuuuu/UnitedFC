@@ -38,7 +38,7 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
 
   return (
     <div>
-      <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#1E4D45]">
+      <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-[#7A1725]">
         {desks.eyebrow}
       </p>
       <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-4xl lg:text-5xl">
@@ -178,7 +178,7 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
           href={ROUTES.JOIN}
           className={cn(
             "inline-flex items-center gap-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] transition-opacity hover:opacity-80",
-            EDITORIAL_THEMES.indigo.accentText,
+            EDITORIAL_THEMES.wineRed.accentText,
           )}
         >
           <span>Membership</span>
