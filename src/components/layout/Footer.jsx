@@ -9,6 +9,44 @@ import { FlipText } from "@/components/ui/FlipText";
 import { ROUTES } from "@/constants";
 import styles from "./Footer.module.css";
 
+const FOOTER_NAV_COLUMNS = [
+  {
+    heading: "Club",
+    links: [
+      { label: "Home", href: ROUTES.HOME },
+      { label: "Story & Journey", href: ROUTES.STORY },
+      { label: "Founding Team", href: ROUTES.FOUNDING_TEAM },
+      { label: "Squad", href: ROUTES.SQUAD },
+    ],
+  },
+  {
+    heading: "Competitions",
+    links: [
+      { label: "Matches", href: ROUTES.MATCHES },
+      { label: "DIVUP", href: ROUTES.DIVUP },
+      { label: "Season Log", href: `${ROUTES.DIVUP}#records` },
+      { label: "News", href: ROUTES.NEWS },
+    ],
+  },
+  {
+    heading: "Ownership",
+    links: [
+      { label: "100% Fan-Owned", href: ROUTES.FAN_OWNED },
+      { label: "Transparency Report", href: `${ROUTES.FAN_OWNED}#transparency-report` },
+      { label: "Community", href: ROUTES.COMMUNITY },
+      { label: "Join the Club", href: ROUTES.JOIN },
+    ],
+  },
+  {
+    heading: "Club Desks",
+    alignEnd: true,
+    links: [
+      { label: "Contact", href: ROUTES.CONTACT },
+      { label: "Volunteers", href: `${ROUTES.CONTACT}#volunteers` },
+    ],
+  },
+];
+
 const CONTACT_CHANNELS = [
   {
     id: "email",
@@ -118,8 +156,8 @@ export function Footer() {
 
   return (
     <footer className={styles.footer}>
-      {/* Band 1: Dark Squad Lineup Banner (Charcoal Ink, Deep Maroon & Champagne Sand) */}
-      <div className="relative w-full overflow-hidden bg-secondary">
+      {/* Band 1: Full-Bleed Dark Squad Lineup Banner (Charcoal Ink, Deep Maroon & Champagne Sand) */}
+      <div className="relative flex min-h-[36svh] w-full flex-none flex-col justify-center overflow-hidden bg-secondary">
         <Image
           src="/images/footer-lineup-banner.jpg"
           alt=""
@@ -138,7 +176,7 @@ export function Footer() {
         />
 
         <div
-          className={`${styles.container} relative z-10 flex min-h-[240px] items-center py-10 sm:min-h-[290px] sm:py-14 lg:min-h-[320px]`}
+          className={`${styles.container} relative z-10 flex min-h-[260px] items-center pt-[calc(var(--navbar-height)+clamp(1.25rem,3svh,2.25rem))] pb-10 sm:min-h-[300px] sm:pb-12`}
         >
           <div className="grid w-full grid-cols-1 items-center gap-8 md:grid-cols-12">
             <div className="md:col-span-5 xl:col-span-4">
@@ -167,9 +205,10 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Band 2: Giant Edge-to-Edge Uppercase Club Wordmark */}
-      <div className="w-full bg-background pt-8 pb-6 sm:pt-10 sm:pb-8 lg:pt-12 lg:pb-10">
-        <div className={styles.container}>
+      {/* Band 2 & Band 3: Full Editorial Canvas — Edge-to-Edge Wordmark, Site Navigation & Club Metadata */}
+      <div className="flex w-full flex-1 flex-col justify-between bg-background pt-6 pb-8 sm:pt-8 sm:pb-10 lg:pt-10 lg:pb-12">
+        <div className={`${styles.container} flex flex-1 flex-col justify-between gap-8 sm:gap-10`}>
+          {/* Giant Edge-to-Edge Uppercase Club Wordmark */}
           <div className="@container w-full overflow-x-clip py-[0.06em]">
             <p
               data-footer-wordmark
@@ -179,12 +218,39 @@ export function Footer() {
               <span className="text-heading">FC</span>
             </p>
           </div>
-        </div>
-      </div>
 
-      {/* Band 3: 4-Column Metadata Grid */}
-      <div className="w-full bg-background pb-8 sm:pb-12 lg:pb-14">
-        <div className={styles.container}>
+          {/* Site Navigations Row Aligned on Same 4-Column Axis */}
+          <nav
+            aria-label="Footer site navigation"
+            className="grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-[1.3fr_1.2fr_1.05fr_0.7fr] lg:gap-6"
+          >
+            {FOOTER_NAV_COLUMNS.map((column) => (
+              <div
+                key={column.heading}
+                className={`flex flex-col gap-2.5 ${column.alignEnd ? "lg:items-end lg:text-right" : ""}`.trim()}
+              >
+                <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                  {column.heading}
+                </p>
+                <ul
+                  className={`flex flex-col gap-1.5 ${column.alignEnd ? "lg:items-end" : ""}`.trim()}
+                >
+                  {column.links.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        className={`group inline-flex font-subheading text-xs font-semibold uppercase tracking-[0.12em] text-heading focus:outline-none ${styles.footerLinkUnderline}`}
+                      >
+                        <FlipText text={item.label} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+
+          {/* 4-Column Metadata Row (Contact, Club Clock, Ground Address, Socials) */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_1.05fr_0.7fr] lg:gap-6">
             <div className="flex flex-col items-start gap-2">
               {CONTACT_CHANNELS.map((channel) => {
