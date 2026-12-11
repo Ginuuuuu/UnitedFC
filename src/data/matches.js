@@ -18,8 +18,10 @@ export const SHARED_MATCHES = [
     status: "completed",
     homeTeam: "United Thamizhagam FC",
     homeShort: "UTFC",
+    homeLogo: "/images/united-crest.png",
     opponent: "Madras Sporting Club",
     opponentShort: "MSC",
+    opponentLogo: "/images/clubs/madras-sporting-crest.png",
     goalsFor: 2,
     goalsAgainst: 1,
     competition: "DIVUP5 • Matchday 01 (Demo)",
@@ -129,8 +131,10 @@ function buildMatchesSummary() {
   const activeScoreMatch = live ?? pastGameRaw;
   const homeTeam = activeScoreMatch?.homeTeam ?? "United Thamizhagam FC";
   const homeShort = activeScoreMatch?.homeShort ?? "UTFC";
+  const homeLogo = activeScoreMatch?.homeLogo ?? "/images/united-crest.png";
   const awayTeam = activeScoreMatch?.opponent ?? "Opponent";
   const awayShort = activeScoreMatch?.opponentShort ?? "OPP";
+  const awayLogo = activeScoreMatch?.opponentLogo ?? null;
   const homeScore = activeScoreMatch ? activeScoreMatch.goalsFor : 0;
   const awayScore = activeScoreMatch ? activeScoreMatch.goalsAgainst : 0;
 
@@ -165,9 +169,11 @@ function buildMatchesSummary() {
       leftScore: String(homeScore),
       leftLabel: homeTeam,
       leftShort: homeShort,
+      leftLogo: homeLogo,
       rightScore: String(awayScore),
       rightLabel: awayTeam,
       rightShort: awayShort,
+      rightLogo: awayLogo,
       statusTag: live ? "LIVE" : "LAST MATCH",
       timing: activeScoreMatch?.timing ?? (live ? "LIVE" : "FT"),
       competition: activeScoreMatch?.competition ?? "DIVUP5",

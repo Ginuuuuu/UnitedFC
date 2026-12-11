@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { EditorialPageHero } from "@/components/layout/EditorialPageHero";
 import { SectionTransitionPair } from "@/components/layout/SectionTransition";
 import { RevealBlock } from "@/components/ui/MotionPrimitives";
@@ -586,35 +587,63 @@ export default function MatchesPage() {
               </div>
             </section>
 
-            {/* Sticky Bottom Score Bar — Clean 2-Row Baseline Alignment */}
+            {/* Sticky Bottom Score Bar — Team Crests Vertically Centered Directly With Score Digits */}
             <div
               aria-label="Matchday live or last score bar"
-              className="pointer-events-none sticky bottom-0 z-50 flex w-full items-end justify-center pt-8 pb-3"
+              className="pointer-events-none sticky bottom-0 z-50 flex w-full items-end justify-center pt-7 pb-3"
               style={{
                 background:
-                  "linear-gradient(0deg, rgba(251, 247, 246, 0.98) 0%, rgba(251, 247, 246, 0.92) 48%, rgba(251, 247, 246, 0.6) 76%, transparent 100%)",
+                  "linear-gradient(0deg, rgba(251, 247, 246, 0.99) 0%, rgba(251, 247, 246, 0.97) 68%, rgba(251, 247, 246, 0.72) 86%, transparent 100%)",
               }}
             >
-              <div className="pointer-events-auto mx-auto grid w-[228px] grid-cols-[1fr_auto_1fr] items-center gap-x-3 gap-y-1 text-center sm:w-[21vw] sm:min-w-[248px]">
-                {/* Row 1: Scores & Hyphen on Exact Same Line */}
-                <span className="font-heading text-4xl font-extrabold leading-none tracking-tight text-primary tabular-nums sm:text-5xl">
+              <div className="pointer-events-auto mx-auto inline-grid grid-cols-[auto_minmax(2.5rem,auto)_auto_minmax(2.5rem,auto)_auto] items-center gap-x-2 gap-y-1.5 text-center sm:gap-x-2.5">
+                {/* Row 1 Left: Club Crest Centered Directly With Score Digit */}
+                <div className="row-start-1 mr-2 flex items-center justify-center self-center sm:mr-3">
+                  {splitScore.leftLogo ? (
+                    <Image
+                      src={splitScore.leftLogo}
+                      alt={splitScore.leftLabel}
+                      width={40}
+                      height={40}
+                      unoptimized
+                      className="h-9 w-9 object-contain sm:h-10 sm:w-10"
+                    />
+                  ) : null}
+                </div>
+
+                {/* Row 1: Scores & Hyphen Compactly Grouped on Exact Center Baseline */}
+                <span className="row-start-1 font-heading text-4xl font-extrabold leading-[0.86] tracking-tight text-primary tabular-nums sm:text-5xl">
                   {splitScore.leftScore}
                 </span>
-                <span className="font-heading text-2xl font-bold leading-none text-heading/55 sm:text-3xl">
+                <span className="row-start-1 font-heading text-2xl font-bold leading-[0.86] text-heading/55 sm:text-3xl">
                   -
                 </span>
-                <span className="font-heading text-4xl font-extrabold leading-none tracking-tight text-primary tabular-nums sm:text-5xl">
+                <span className="row-start-1 font-heading text-4xl font-extrabold leading-[0.86] tracking-tight text-primary tabular-nums sm:text-5xl">
                   {splitScore.rightScore}
                 </span>
 
-                {/* Row 2: Short Team Labels & Match Timing on Exact Same Line */}
-                <span className="font-subheading text-[10px] font-extrabold uppercase tracking-[0.16em] text-heading sm:text-[11px]">
+                {/* Row 1 Right: Club Crest Centered Directly With Score Digit */}
+                <div className="row-start-1 ml-2 flex items-center justify-center self-center sm:ml-3">
+                  {splitScore.rightLogo ? (
+                    <Image
+                      src={splitScore.rightLogo}
+                      alt={splitScore.rightLabel}
+                      width={40}
+                      height={40}
+                      unoptimized
+                      className="h-9 w-9 object-contain sm:h-10 sm:w-10"
+                    />
+                  ) : null}
+                </div>
+
+                {/* Row 2: Short Team Labels & Match Timing Aligned Under Scores */}
+                <span className="col-start-2 row-start-2 font-subheading text-[10px] font-extrabold uppercase tracking-[0.16em] text-heading sm:text-[11px]">
                   {splitScore.leftShort}
                 </span>
-                <span className="font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading/75">
+                <span className="col-start-3 row-start-2 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading/75">
                   {splitScore.timing}
                 </span>
-                <span className="font-subheading text-[10px] font-extrabold uppercase tracking-[0.16em] text-heading sm:text-[11px]">
+                <span className="col-start-4 row-start-2 font-subheading text-[10px] font-extrabold uppercase tracking-[0.16em] text-heading sm:text-[11px]">
                   {splitScore.rightShort}
                 </span>
               </div>
