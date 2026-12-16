@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
@@ -179,12 +180,15 @@ export default function ParallaxStripSlider({
   const [incoming, setIncoming] = useState(null);
   const [caption, setCaption] = useState(0);
   const [direction, setDirection] = useState("next");
+  const [isPaused, setIsPaused] = useState(false);
 
   const rootRef = useRef(null);
   const progressRef = useRef(null);
   const stripsRef = useRef([]);
   const zoomRef = useRef([]);
   const isAnimating = useRef(false);
+  const swipeRef = useRef(null);
+  const didSwipeRef = useRef(false);
 
   const total = slides.length;
 
@@ -206,13 +210,36 @@ export default function ParallaxStripSlider({
   );
 
   useEffect(() => {
-    if (!autoplay || total < 2) return undefined;
+    const root = rootRef.current;
+    if (!root) return undefined;
+
+    let isVisible = true;
+    const syncPaused = () => setIsPaused(!isVisible || document.hidden);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry?.isIntersecting ?? true;
+        syncPaused();
+      },
+      { threshold: 0.1 },
+    );
+
+    observer.observe(root);
+    document.addEventListener("visibilitychange", syncPaused);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncPaused);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!autoplay || total < 2 || isPaused) return undefined;
     if (prefersReducedMotion()) return undefined;
     const id = window.setInterval(() => {
       if (!isAnimating.current) onNext();
     }, AUTOPLAY_INTERVAL);
     return () => window.clearInterval(id);
-  }, [autoplay, total, onNext]);
+  }, [autoplay, total, isPaused, onNext]);
 
   useLayoutEffect(() => {
     if (incoming === null) return undefined;
@@ -331,11 +358,36 @@ export default function ParallaxStripSlider({
 
   const activeSlide = slides[caption] ?? slides[0];
 
+  const handlePointerDown = (e) => {
+    didSwipeRef.current = false;
+    swipeRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handlePointerUp = (e) => {
+    const start = swipeRef.current;
+    swipeRef.current = null;
+    if (!start || isAnimating.current || total < 2) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      didSwipeRef.current = true;
+      if (dx < 0) onNext();
+      else onPrev();
+    }
+  };
+
+  const handlePointerCancel = () => {
+    swipeRef.current = null;
+  };
+
   return (
     <div
       ref={rootRef}
       style={{ backgroundColor }}
-      className={`parallax-strip-slider relative h-full w-full overflow-hidden ${className}`.trim()}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerCancel}
+      className={`parallax-strip-slider relative h-full w-full touch-pan-y overflow-hidden ${className}`.trim()}
     >
       <div className="absolute inset-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -352,16 +404,48 @@ export default function ParallaxStripSlider({
       )}
 
       {showControls && total > 1 && (
-        <div
-          className="absolute inset-0 z-20 cursor-pointer"
-          onClick={(e) => {
-            if (isAnimating.current) return;
-            const rect = e.currentTarget.getBoundingClientRect();
-            const isLeft = e.clientX < rect.left + rect.width / 2;
-            if (isLeft) onPrev();
-            else onNext();
-          }}
-        />
+        <>
+          <div
+            className="absolute inset-0 z-20 cursor-pointer"
+            onClick={(e) => {
+              if (didSwipeRef.current) {
+                didSwipeRef.current = false;
+                return;
+              }
+              if (isAnimating.current) return;
+              const rect = e.currentTarget.getBoundingClientRect();
+              const isLeft = e.clientX < rect.left + rect.width / 2;
+              if (isLeft) onPrev();
+              else onNext();
+            }}
+          />
+          <button
+            type="button"
+            aria-label="Previous slide"
+            onPointerDown={(e) => e.stopPropagation()}
+            onPointerUp={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              onPrev();
+            }}
+            className="absolute left-3 top-1/2 z-30 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-background/80 text-heading shadow-sm backdrop-blur-sm transition-colors hover:bg-background hover:text-maroon focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+          >
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next slide"
+            onPointerDown={(e) => e.stopPropagation()}
+            onPointerUp={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              onNext();
+            }}
+            className="absolute right-3 top-1/2 z-30 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-background/80 text-heading shadow-sm backdrop-blur-sm transition-colors hover:bg-background hover:text-maroon focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+          >
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
+        </>
       )}
 
       {showProgressBar && (
@@ -382,7 +466,7 @@ export default function ParallaxStripSlider({
 
       {showCounter && (
         <div
-          className="pointer-events-none absolute bottom-4 right-5 z-10 text-xs font-medium tabular-nums"
+          className="pointer-events-none absolute bottom-4 right-4 z-20 rounded-full bg-background/80 px-2.5 py-1 text-xs font-medium tabular-nums backdrop-blur-sm"
           style={{ color: accentColor }}
           aria-label={activeSlide.title}
         >

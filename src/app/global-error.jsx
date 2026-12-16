@@ -3,6 +3,17 @@
 export default function GlobalError({ error, reset }) {
   return (
     <html lang="en">
+      <head>
+        <style>{`
+          .global-error-retry:focus-visible {
+            outline: 2px solid #66142A;
+            outline-offset: 3px;
+          }
+          .global-error-retry:hover {
+            opacity: 0.9;
+          }
+        `}</style>
+      </head>
       <body
         style={{
           margin: 0,
@@ -12,7 +23,8 @@ export default function GlobalError({ error, reset }) {
           backgroundColor: "#FBF7F6",
           color: "#221E1E",
           fontFamily: "system-ui, -apple-system, sans-serif",
-          padding: "2rem",
+          padding: "clamp(1rem, 4vw, 2rem)",
+          boxSizing: "border-box",
         }}
       >
         <div style={{ maxWidth: "46rem", marginInline: "auto", width: "100%" }}>
@@ -30,10 +42,11 @@ export default function GlobalError({ error, reset }) {
           <h1
             style={{
               marginTop: "1rem",
-              fontSize: "clamp(2.5rem, 7vw, 5.5rem)",
+              fontSize: "clamp(2.25rem, 8vw, 5.5rem)",
               fontWeight: 800,
               lineHeight: 0.9,
               textTransform: "uppercase",
+              color: "#221E1E",
             }}
           >
             PITCH BLACKOUT.
@@ -41,7 +54,7 @@ export default function GlobalError({ error, reset }) {
           <p
             style={{
               marginTop: "1.25rem",
-              color: "rgba(34, 30, 30, 0.76)",
+              color: "rgba(34, 30, 30, 0.74)",
               lineHeight: 1.6,
               fontSize: "1.05rem",
             }}
@@ -53,8 +66,10 @@ export default function GlobalError({ error, reset }) {
             <p
               style={{
                 marginTop: "0.75rem",
-                color: "rgba(34, 30, 30, 0.76)",
+                color: "rgba(34, 30, 30, 0.74)",
                 fontSize: "0.8rem",
+                overflowWrap: "anywhere",
+                wordBreak: "break-all",
               }}
             >
               Digest: {error.digest}
@@ -63,8 +78,10 @@ export default function GlobalError({ error, reset }) {
           <button
             type="button"
             onClick={() => reset()}
+            className="global-error-retry"
             style={{
               marginTop: "2rem",
+              minHeight: "44px",
               padding: "0.9rem 1.8rem",
               borderRadius: "9999px",
               border: "none",

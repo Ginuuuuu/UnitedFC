@@ -6,16 +6,16 @@ import { DIVUP_HERO } from "@/data/divup";
 
 export function DivupHeroSection() {
   return (
-    <section className="relative flex h-[100svh] items-center overflow-hidden bg-background pt-[var(--navbar-height)]">
-      {/* Diagonal maroon geometric accents inspired by the DIVUP official cover, without borders */}
+    <section className="relative flex h-[100svh] items-center overflow-hidden bg-background pt-[var(--navbar-height)] [@media(max-height:520px)]:h-auto [@media(max-height:520px)]:min-h-[100svh] [@media(max-height:520px)]:overflow-visible">
+      {/* Diagonal grey geometric accents inspired by the DIVUP official cover, without borders */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 h-[42vh] w-[28vw] min-w-[140px] bg-primary/75"
+        className="pointer-events-none absolute right-0 top-0 h-[42vh] w-[28vw] min-w-[140px] bg-surface"
         style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%)" }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[26vh] bg-primary/85"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[26vh] bg-section"
         style={{ clipPath: "polygon(0 72%, 100% 0, 100% 100%, 0 100%)" }}
       />
       <div
@@ -23,7 +23,7 @@ export function DivupHeroSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 22% 45%, rgba(102, 20, 42, 0.14) 0%, rgba(251, 247, 246, 0) 58%)",
+            "radial-gradient(circle at 22% 45%, rgba(34, 30, 30, 0.10) 0%, rgba(251, 247, 246, 0) 58%)",
         }}
       />
 
@@ -41,8 +41,8 @@ export function DivupHeroSection() {
             {DIVUP_HERO.title}
           </h1>
 
-          <div className="mt-3 inline-block bg-primary px-4 py-1.5">
-            <span className="font-body text-xs font-bold uppercase tracking-[0.22em] text-on-primary sm:text-sm">
+          <div className="mt-3 inline-block bg-surface px-4 py-1.5">
+            <span className="font-body text-xs font-bold uppercase tracking-[0.22em] text-heading sm:text-sm">
               {DIVUP_HERO.tagline}
             </span>
           </div>
@@ -58,7 +58,7 @@ export function DivupHeroSection() {
           <div className="mt-8 flex flex-wrap items-center gap-6">
             <a
               href="#concept"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-body text-xs font-semibold uppercase tracking-[0.16em] text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring sm:text-sm"
             >
               <span>Read Regulations</span>
               <ArrowDown size={15} className="text-accent" aria-hidden="true" />

@@ -116,7 +116,7 @@ function SponsorTrack({ items }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit ENOMOTIA website"
-                className={`${styles.sponsorItem} transition-opacity hover:opacity-80 focus:outline-none`}
+                className={`${styles.sponsorItem} min-h-[44px] rounded-md py-1 transition-opacity hover:opacity-80 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring`}
               >
                 {content}
               </a>
@@ -140,7 +140,7 @@ export function SponsorMarqueeSection({ className = "" }) {
   return (
     <section
       aria-label={FOOTBALL_SPONSORS.title}
-      className={`w-full bg-background pt-6 pb-20 sm:pt-8 sm:pb-28 ${className}`.trim()}
+      className={`w-full bg-background pt-4 pb-16 sm:pt-6 sm:pb-20 ${className}`.trim()}
     >
       <div className="mx-auto w-[92%] md:w-[68%]">
         <div className="overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">

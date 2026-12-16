@@ -39,12 +39,12 @@ export const LifelineMarkerColumn = forwardRef(function LifelineMarkerColumn(
         }}
       >
         <span
-          className="absolute left-0 top-[var(--lifeline-rail)] z-10 h-[10px] w-px -translate-y-1/2 bg-divider transition-colors duration-300 group-hover:bg-primary"
+          className="absolute left-0 top-[var(--lifeline-rail)] z-10 h-[10px] w-px -translate-y-1/2 bg-divider transition-colors duration-300 group-hover:bg-maroon"
           aria-hidden="true"
         />
 
         <div className="flex w-full flex-col items-start text-left">
-          <p className="mb-5 h-4 text-[11px] font-medium leading-4 tabular-nums text-text/70 transition-colors duration-300 group-hover:text-primary">
+          <p className="mb-5 h-4 text-[11px] font-medium leading-4 tabular-nums text-text/70 transition-colors duration-300 group-hover:text-maroon">
             {age}
           </p>
 
@@ -96,13 +96,13 @@ export const LifelineMarkerColumn = forwardRef(function LifelineMarkerColumn(
                           {"\u00A0"}
                           {image.video ? (
                             <Film
-                              className="ml-0.5 inline-block h-3 w-3 -translate-y-px text-primary/70 transition-colors duration-300 group-hover:text-primary"
+                              className="ml-0.5 inline-block h-3 w-3 -translate-y-px text-primary/70 transition-colors duration-300 group-hover:text-maroon"
                               strokeWidth={1.75}
                               aria-hidden="true"
                             />
                           ) : (
                             <ImageIcon
-                              className="ml-0.5 inline-block h-3 w-3 -translate-y-px text-primary/70 transition-colors duration-300 group-hover:text-primary"
+                              className="ml-0.5 inline-block h-3 w-3 -translate-y-px text-primary/70 transition-colors duration-300 group-hover:text-maroon"
                               strokeWidth={1.75}
                               aria-hidden="true"
                             />

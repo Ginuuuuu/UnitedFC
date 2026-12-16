@@ -3,7 +3,7 @@ import styles from "./HomeSections.module.css";
 
 export function QuoteBannerSection() {
   return (
-    <section aria-label={QUOTE_DATA.eyebrow} className="w-full bg-primary">
+    <section aria-label={QUOTE_DATA.eyebrow} className="w-full bg-secondary">
       <div className={`${styles.container} py-20 md:py-28`}>
         <div className="mx-auto max-w-4xl text-center">
           <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">

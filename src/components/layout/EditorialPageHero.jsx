@@ -1,7 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useState } from "react";
+import { EnomotiaText } from "@/components/ui/EnomotiaText";
+import { useSectionTransition } from "@/components/layout/SectionTransition";
 
 /**
  * Full-screen minimalist editorial hero for all non-Home pages.
@@ -57,10 +60,14 @@ function buildCrestMaskStyle(side) {
         `rgba(${MASK_ALPHA_RGB}, 1) 100%`,
       ];
 
-  const maskGradient = `linear-gradient(90deg, ${stops.join(", ")})`;
+  const horizontalGradient = `linear-gradient(90deg, ${stops.join(", ")})`;
+  const verticalFeather =
+    "linear-gradient(180deg, transparent 0%, black 14%, black 86%, transparent 100%)";
   return {
-    maskImage: maskGradient,
-    WebkitMaskImage: maskGradient,
+    maskImage: `${horizontalGradient}, ${verticalFeather}`,
+    maskComposite: "intersect",
+    WebkitMaskImage: `${horizontalGradient}, ${verticalFeather}`,
+    WebkitMaskComposite: "source-in",
   };
 }
 
@@ -98,6 +105,7 @@ const CREST_BACKDROP_SLOTS = [
     positionClass: "left-2 sm:left-5 lg:left-8",
     imageAlignClass: "object-left sm:object-center",
     maskStyle: buildCrestMaskStyle("left"),
+    flowClass: "animate-[crestFlowLeft_8s_ease-in-out_infinite]",
   },
   {
     side: "right",
@@ -106,6 +114,7 @@ const CREST_BACKDROP_SLOTS = [
     positionClass: "right-2 sm:right-5 lg:right-8",
     imageAlignClass: "object-right sm:object-center",
     maskStyle: buildCrestMaskStyle("right"),
+    flowClass: "animate-[crestFlowRight_8s_ease-in-out_infinite]",
   },
 ];
 
@@ -133,15 +142,24 @@ export function EditorialPageHero({
   backgroundNumberAriaLabel = "",
   wordClassName = "text-text/80",
   hideWord = false,
+  wordPlacement = "center",
+  wordUppercase = false,
+  zoomWordOnScroll = false,
   bottomCenterLabel = "",
   bottomCenterAriaLabel = "",
   bottomCenterSlot = null,
 }) {
   const [hoveredTeam, setHoveredTeam] = useState(null);
+  const reduceMotion = useReducedMotion();
+  const transitionProgress = useSectionTransition();
+  const { scrollYProgress: fallbackProgress } = useScroll();
+  const activeProgress = transitionProgress ?? fallbackProgress;
+  const scrollScale = useTransform(activeProgress, [0, 1], [1, 1.55]);
   const factor = word.length <= 5 ? word.length * 0.62 : word.length * 0.54;
   const displayWidthStyle = {
-    fontSize: `clamp(3.75rem, calc(94vw / ${factor.toFixed(2)}), 22rem)`,
+    fontSize: `clamp(2.25rem, calc(86vw / ${factor.toFixed(2)}), 22rem)`,
   };
+  const hasMultipleWords = word.includes(" ");
   const [leftTeamLine1, leftTeamLine2] = splitTeamNameTwoLines(splitScore?.leftLabel);
   const [rightTeamLine1, rightTeamLine2] = splitTeamNameTwoLines(splitScore?.rightLabel);
   const hasMatchLogoBackdrop =
@@ -149,10 +167,23 @@ export function EditorialPageHero({
     Boolean(splitScore?.leftLogo || splitScore?.rightLogo);
 
   return (
-    <section className="hero-original-typography relative flex h-[100svh] w-full flex-col overflow-hidden bg-background pt-[var(--navbar-height)]">
+    <section className="hero-original-typography relative flex h-[100svh] w-full flex-col overflow-hidden bg-background pt-[var(--navbar-height)] [@media(max-height:520px)]:h-auto [@media(max-height:520px)]:min-h-[100svh] [@media(max-height:520px)]:overflow-visible">
       {hasMatchLogoBackdrop ? (
         <>
-          {/* Balanced Respective Team Crest Backdrop with Direct Per-Crest Cosine Fade */}
+          <style>{`
+            @keyframes crestFlowLeft {
+              0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+              50% { transform: translate3d(8px, -10px, 0) scale(1.025); }
+            }
+            @keyframes crestFlowRight {
+              0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+              50% { transform: translate3d(-8px, 10px, 0) scale(1.025); }
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .crest-flow-node { animation: none !important; }
+            }
+          `}</style>
+          {/* Balanced Respective Team Crest Backdrop Flowing Seamlessly Into UI */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden"
@@ -173,7 +204,7 @@ export function EditorialPageHero({
                 <div
                   key={slot.side}
                   style={slot.maskStyle}
-                  className={`absolute top-1/2 h-[58svh] w-[44vw] -translate-y-1/2 transition-all duration-700 ease-out sm:h-[66svh] sm:w-[36vw] lg:h-[72svh] lg:w-[34vw] ${slot.positionClass} ${interactionClass}`}
+                  className={`crest-flow-node absolute top-1/2 h-[58svh] w-[44vw] -translate-y-1/2 transition-all duration-700 ease-out sm:h-[66svh] sm:w-[36vw] lg:h-[72svh] lg:w-[34vw] ${slot.positionClass} ${slot.flowClass} ${interactionClass}`}
                 >
                   <Image
                     src={logoSrc}
@@ -213,10 +244,14 @@ export function EditorialPageHero({
         </>
       ) : null}
 
-      <div className="relative z-20 mx-auto flex h-full w-full max-w-[var(--container-max)] flex-col justify-between px-[var(--section-padding-x)] pb-8 pt-4 sm:pb-10">
+      <div className="relative z-20 mx-auto flex min-h-0 w-full max-w-[var(--container-max)] flex-1 flex-col justify-between px-[var(--section-padding-x)] pb-16 pt-3 sm:pb-10 sm:pt-4">
         {splitScore && scorePlacement === "below" ? (
           hideWord ? (
-            <div className="relative flex flex-1 items-center justify-center overflow-hidden">
+            <div
+              className={`relative flex flex-1 justify-center overflow-hidden ${
+                wordPlacement === "top" ? "items-start pt-4 sm:pt-8" : "items-center"
+              }`}
+            >
               <h1 className="sr-only">
                 {word}
                 {backgroundNumberAriaLabel ? ` — ${backgroundNumberAriaLabel}` : ""}
@@ -234,13 +269,13 @@ export function EditorialPageHero({
                 >
                   <div className="flex h-[clamp(5.75rem,min(28vw,42svh),28rem)] items-center justify-center">
                     <span
-                      className="text-center font-heading font-extrabold leading-[0.78] tracking-tight text-primary tabular-nums transition-transform duration-500 [text-shadow:0_6px_30px_rgba(251,247,246,0.96)] hover:scale-[1.03]"
+                      className="text-center font-heading font-extrabold leading-[0.78] tracking-tight text-primary tabular-nums transition-transform duration-500 [text-shadow:0_6px_30px_rgba(251, 247, 246,0.96)] hover:scale-[1.03]"
                       style={{ fontSize: "clamp(6.25rem, min(32vw, 48svh), 32rem)" }}
                     >
                       {splitScore.leftScore}
                     </span>
                   </div>
-                  <p className="mt-2 font-heading text-[10px] font-extrabold uppercase leading-snug tracking-[0.06em] text-heading [text-shadow:0_2px_16px_rgba(251,247,246,0.98)] sm:mt-3 sm:text-sm sm:tracking-[0.12em] md:text-base">
+                  <p className="mt-2 font-heading text-[10px] font-extrabold uppercase leading-snug tracking-[0.06em] text-heading [text-shadow:0_2px_16px_rgba(251, 247, 246,0.98)] sm:mt-3 sm:text-sm sm:tracking-[0.12em] md:text-base">
                     <span className="block">{leftTeamLine1}</span>
                     {leftTeamLine2 ? <span className="block">{leftTeamLine2}</span> : null}
                   </p>
@@ -274,13 +309,13 @@ export function EditorialPageHero({
                 >
                   <div className="flex h-[clamp(5.75rem,min(28vw,42svh),28rem)] items-center justify-center">
                     <span
-                      className="text-center font-heading font-extrabold leading-[0.78] tracking-tight text-primary tabular-nums transition-transform duration-500 [text-shadow:0_6px_30px_rgba(251,247,246,0.96)] hover:scale-[1.03]"
+                      className="text-center font-heading font-extrabold leading-[0.78] tracking-tight text-primary tabular-nums transition-transform duration-500 [text-shadow:0_6px_30px_rgba(251, 247, 246,0.96)] hover:scale-[1.03]"
                       style={{ fontSize: "clamp(6.25rem, min(32vw, 48svh), 32rem)" }}
                     >
                       {splitScore.rightScore}
                     </span>
                   </div>
-                  <p className="mt-2 font-heading text-[10px] font-extrabold uppercase leading-snug tracking-[0.06em] text-heading [text-shadow:0_2px_16px_rgba(251,247,246,0.98)] sm:mt-3 sm:text-sm sm:tracking-[0.12em] md:text-base">
+                  <p className="mt-2 font-heading text-[10px] font-extrabold uppercase leading-snug tracking-[0.06em] text-heading [text-shadow:0_2px_16px_rgba(251, 247, 246,0.98)] sm:mt-3 sm:text-sm sm:tracking-[0.12em] md:text-base">
                     <span className="block">{rightTeamLine1}</span>
                     {rightTeamLine2 ? <span className="block">{rightTeamLine2}</span> : null}
                   </p>
@@ -291,7 +326,9 @@ export function EditorialPageHero({
             <div className="relative flex flex-1 flex-col items-center justify-start overflow-hidden pt-2 sm:pt-4">
               {/* Large Top Headline Shifted High Over Top Edge of Scores */}
               <h1
-                className={`relative z-20 w-full select-none whitespace-nowrap text-center font-heading font-semibold lowercase leading-[0.8] tracking-[-0.02em] ${wordClassName}`}
+                className={`relative z-20 w-full select-none ${
+                  hasMultipleWords ? "whitespace-normal sm:whitespace-nowrap" : "whitespace-nowrap"
+                } text-center font-heading font-semibold lowercase leading-[0.8] tracking-[-0.02em] ${wordClassName}`}
                 style={displayWidthStyle}
               >
                 {word}
@@ -305,12 +342,12 @@ export function EditorialPageHero({
                 aria-hidden="true"
                 className="relative z-10 flex w-full flex-1 select-none items-center justify-center"
               >
-                <div className="grid w-full -translate-y-[15px] grid-cols-3 items-end gap-2 px-2 sm:gap-6 sm:px-8">
+                <div className="grid w-full -translate-y-[15px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2 px-2 sm:gap-6 sm:px-8">
                   {/* Left Column: Score 2 with 2-Line Team Name Right Below */}
-                  <div className="flex flex-col items-center justify-end text-center">
+                  <div className="flex min-w-0 flex-col items-center justify-end text-center">
                     <span
                       className="text-center font-heading font-extrabold leading-[0.78] tracking-tight text-primary/45 tabular-nums"
-                      style={{ fontSize: "clamp(6.5rem, min(25vw, 37svh), 21rem)" }}
+                      style={{ fontSize: "clamp(3.5rem, min(22vw, 32svh), 21rem)" }}
                     >
                       {splitScore.leftScore}
                     </span>
@@ -324,7 +361,7 @@ export function EditorialPageHero({
                   <div className="flex flex-col items-center justify-end text-center">
                     <span
                       className="font-heading font-extrabold leading-[0.78] tracking-tight text-heading/35"
-                      style={{ fontSize: "clamp(5.5rem, min(18vw, 25svh), 15rem)" }}
+                      style={{ fontSize: "clamp(2.5rem, min(14vw, 22svh), 15rem)" }}
                     >
                       -
                     </span>
@@ -339,10 +376,10 @@ export function EditorialPageHero({
                   </div>
 
                   {/* Right Column: Score 1 with 2-Line Team Name Right Below */}
-                  <div className="flex flex-col items-center justify-end text-center">
+                  <div className="flex min-w-0 flex-col items-center justify-end text-center">
                     <span
                       className="text-center font-heading font-extrabold leading-[0.78] tracking-tight text-primary/45 tabular-nums"
-                      style={{ fontSize: "clamp(6.5rem, min(25vw, 37svh), 21rem)" }}
+                      style={{ fontSize: "clamp(3.5rem, min(22vw, 32svh), 21rem)" }}
                     >
                       {splitScore.rightScore}
                     </span>
@@ -356,7 +393,11 @@ export function EditorialPageHero({
             </div>
           )
         ) : (
-          <div className="relative flex flex-1 items-center justify-center overflow-hidden">
+          <div
+            className={`relative flex flex-1 justify-center overflow-hidden ${
+              wordPlacement === "top" ? "items-start pt-4 sm:pt-8" : "items-center"
+            }`}
+          >
             {splitScore ? (
               <div
                 aria-hidden="true"
@@ -390,21 +431,33 @@ export function EditorialPageHero({
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-0 flex select-none items-center justify-center whitespace-nowrap font-sports font-normal leading-none tracking-[0.06em] text-primary/35"
-                style={{ fontSize: "clamp(6.5rem, 26vw, 27rem)" }}
+                style={{ fontSize: "clamp(4rem, 24vw, 27rem)" }}
               >
                 {backgroundNumber}
               </span>
             ) : null}
 
-            <h1
-              className={`relative z-10 w-full select-none whitespace-nowrap text-center font-heading font-semibold lowercase leading-[0.88] tracking-[-0.02em] ${wordClassName}`}
-              style={displayWidthStyle}
+            <motion.h1
+              className={`relative z-10 w-full select-none ${
+                hasMultipleWords ? "whitespace-normal sm:whitespace-nowrap" : "whitespace-nowrap"
+              } text-center font-heading font-semibold ${
+                wordUppercase ? "uppercase" : "lowercase"
+              } leading-[0.88] tracking-[-0.02em] ${wordClassName}`}
+              style={
+                zoomWordOnScroll && !reduceMotion
+                  ? {
+                      ...displayWidthStyle,
+                      scale: scrollScale,
+                      transformOrigin: wordPlacement === "top" ? "center top" : "center center",
+                    }
+                  : displayWidthStyle
+              }
             >
               {word}
               {backgroundNumberAriaLabel ? (
                 <span className="sr-only"> — {backgroundNumberAriaLabel}</span>
               ) : null}
-            </h1>
+            </motion.h1>
           </div>
         )}
 
@@ -430,13 +483,15 @@ export function EditorialPageHero({
               </div>
 
               {bullets.length > 0 ? (
-                <ul className="space-y-1.5 font-body text-xs font-medium text-text sm:text-sm md:justify-self-end">
+                <ul className="space-y-1.5 font-body text-xs font-medium leading-snug text-text sm:text-sm md:justify-self-end">
                   {bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-center gap-2.5">
+                    <li key={bullet} className="flex items-start gap-2.5 leading-snug">
                       <span className="font-bold text-primary" aria-hidden="true">
                         +
                       </span>
-                      <span>{bullet}</span>
+                      <span>
+                        <EnomotiaText text={bullet} />
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -464,7 +519,7 @@ export function EditorialPageHero({
             <p
               className={`max-w-md font-body text-base font-medium leading-snug text-heading sm:text-lg ${
                 hasMatchLogoBackdrop
-                  ? "[text-shadow:0_1px_12px_rgba(251,247,246,0.98),0_0_22px_rgba(251,247,246,0.95)]"
+                  ? "[text-shadow:0_1px_12px_rgba(251, 247, 246,0.98),0_0_22px_rgba(251, 247, 246,0.95)]"
                   : ""
               }`}
             >
@@ -473,18 +528,20 @@ export function EditorialPageHero({
 
             {bullets.length > 0 ? (
               <ul
-                className={`space-y-1.5 font-body text-xs font-medium text-text sm:text-sm ${
+                className={`space-y-1.5 font-body text-xs font-medium leading-snug text-text sm:text-sm ${
                   hasMatchLogoBackdrop
-                    ? "[text-shadow:0_1px_12px_rgba(251,247,246,0.98),0_0_22px_rgba(251,247,246,0.95)]"
+                    ? "[text-shadow:0_1px_12px_rgba(251, 247, 246,0.98),0_0_22px_rgba(251, 247, 246,0.95)]"
                     : ""
                 }`}
               >
                 {bullets.map((bullet) => (
-                  <li key={bullet} className="flex items-center gap-2.5">
+                  <li key={bullet} className="flex items-start gap-2.5 leading-snug">
                     <span className="font-bold text-primary" aria-hidden="true">
                       +
                     </span>
-                    <span>{bullet}</span>
+                    <span>
+                      <EnomotiaText text={bullet} />
+                    </span>
                   </li>
                 ))}
               </ul>

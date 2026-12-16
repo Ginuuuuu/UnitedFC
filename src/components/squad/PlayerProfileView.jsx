@@ -16,6 +16,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { ROUTES } from "@/constants";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
@@ -35,8 +36,8 @@ const PORTRAIT_EDGE_MASK_STYLE = {
 };
 
 const RADAR_EDGE_MASK_STYLE = {
-  maskImage: "radial-gradient(ellipse 92% 92% at 50% 50%, black 70%, transparent 100%)",
-  WebkitMaskImage: "radial-gradient(ellipse 92% 92% at 50% 50%, black 70%, transparent 100%)",
+  maskImage: "radial-gradient(ellipse 94% 94% at 50% 50%, black 86%, transparent 100%)",
+  WebkitMaskImage: "radial-gradient(ellipse 94% 94% at 50% 50%, black 86%, transparent 100%)",
 };
 
 const ATTRIBUTE_ITEMS = [
@@ -54,6 +55,58 @@ function formatStat(value) {
     return "—";
   }
   return String(value);
+}
+
+function RecentMatchList({ recentMatches }) {
+  if (recentMatches.length === 0) {
+    return (
+      <p className="w-full rounded-[6px] bg-section/95 px-3 py-2 text-left font-body text-xs text-text">
+        No recent fixtures logged.
+      </p>
+    );
+  }
+
+  return (
+    <ul aria-label="Recent match performances" className="w-full space-y-2 text-left">
+      {recentMatches.map((row, index) => (
+        <li
+          key={`${row.md ?? "md"}-${row.opponentShort ?? "opp"}-${index}`}
+          className="rounded-[6px] border-0 bg-gradient-to-b from-section via-section/90 to-transparent px-3 py-2 shadow-none"
+        >
+          <div className="flex justify-center">
+            <span className="inline-flex items-center gap-1 rounded-full bg-background px-2 py-0.5 font-body text-[10px] font-bold leading-none text-heading tabular-nums">
+              <span>{formatStat(row.rating)}</span>
+              <Star size={10} className="fill-primary text-primary" aria-hidden="true" />
+            </span>
+          </div>
+
+          <div className="mt-1 grid grid-cols-[2.4rem_1fr_2.4rem] items-center">
+            <div className="text-center">
+              <span className="mx-auto flex h-5 w-6 items-center justify-center rounded-[6px] bg-primary/12 font-body text-[10px] font-bold leading-none text-primary">
+                UT
+              </span>
+              <span className="mt-0.5 block font-body text-[10px] font-bold uppercase tracking-[0.08em] text-text">
+                UTF
+              </span>
+            </div>
+
+            <p className="text-center font-sports text-xl leading-none tracking-wide text-heading tabular-nums sm:text-2xl">
+              {formatStat(row.score)}
+            </p>
+
+            <div className="text-center">
+              <span className="mx-auto flex h-5 w-6 items-center justify-center rounded-[6px] bg-background font-body text-[10px] font-bold leading-none text-heading">
+                {getOpponentChipCode(row.opponentShort)}
+              </span>
+              <span className="mt-0.5 block font-body text-[10px] font-bold uppercase tracking-[0.08em] text-text">
+                {formatStat(row.opponentShort)}
+              </span>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 function formatPlainNumber(number) {
@@ -174,9 +227,9 @@ function PentagonAttributeRadar({ attributes, className = "" }) {
   const glowId = `radar-glow-${safeId}`;
 
   const cx = 280;
-  const cy = 240;
-  const maxRadius = 148;
-  const labelRadius = 192;
+  const cy = 244;
+  const maxRadius = 136;
+  const labelRadius = 186;
 
   const getPoint = (index, radius) => {
     const angle = -Math.PI / 2 + (index * 2 * Math.PI) / 5;
@@ -212,8 +265,8 @@ function PentagonAttributeRadar({ attributes, className = "" }) {
     >
       <defs>
         <radialGradient id={gradId} cx="50%" cy="50%" r="58%">
-          <stop offset="0%" stopColor="rgba(102, 20, 42, 0.36)" />
-          <stop offset="100%" stopColor="rgba(102, 20, 42, 0.08)" />
+          <stop offset="0%" stopColor="rgba(34, 30, 30, 0.36)" />
+          <stop offset="100%" stopColor="rgba(34, 30, 30, 0.08)" />
         </radialGradient>
         <filter id={glowId} x="-25%" y="-25%" width="150%" height="150%">
           <feGaussianBlur stdDeviation="12" />
@@ -251,8 +304,8 @@ function PentagonAttributeRadar({ attributes, className = "" }) {
 
       <polygon
         points={dataPolygonPoints}
-        fill="rgba(102, 20, 42, 0.16)"
-        stroke="rgba(102, 20, 42, 0.62)"
+        fill="rgba(34, 30, 30, 0.16)"
+        stroke="rgba(34, 30, 30, 0.62)"
         strokeWidth={2}
         strokeLinejoin="round"
       />
@@ -263,18 +316,18 @@ function PentagonAttributeRadar({ attributes, className = "" }) {
             cx={vertex.x.toFixed(1)}
             cy={vertex.y.toFixed(1)}
             r={4.75}
-            fill="rgba(102, 20, 42, 0.88)"
+            fill="rgba(34, 30, 30, 0.88)"
           />
           <text
             x={vertex.labelPos.x.toFixed(1)}
-            y={(vertex.labelPos.y - 7).toFixed(1)}
+            y={(vertex.labelPos.y - 10).toFixed(1)}
             textAnchor="middle"
             dominantBaseline="middle"
           >
             <tspan
               x={vertex.labelPos.x.toFixed(1)}
-              fill="rgba(34, 30, 30, 0.68)"
-              fontSize="13"
+              fill="rgba(34, 30, 30, 0.9)"
+              fontSize="19"
               fontWeight="700"
               letterSpacing="1.8"
             >
@@ -282,9 +335,9 @@ function PentagonAttributeRadar({ attributes, className = "" }) {
             </tspan>
             <tspan
               x={vertex.labelPos.x.toFixed(1)}
-              dy="20"
-              fill="rgba(102, 20, 42, 0.92)"
-              fontSize="19"
+              dy="26"
+              fill="rgba(34, 30, 30, 0.92)"
+              fontSize="25"
               fontWeight="800"
             >
               {vertex.score}
@@ -330,14 +383,89 @@ function PerformanceTableRow({ row }) {
   );
 }
 
+function PerformanceMobileCard({ row }) {
+  return (
+    <li className="rounded-[6px] bg-section/65 p-3.5">
+      <div className="flex items-start justify-between gap-3 border-b border-divider/60 pb-2.5">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-baseline gap-2">
+            <span className="font-sports text-base font-bold tracking-wide text-primary tabular-nums">
+              {formatStat(row.md)}
+            </span>
+            <span className="font-body text-xs font-bold uppercase tracking-[0.14em] text-text">
+              {formatStat(row.venue)}
+            </span>
+          </div>
+          <p className="mt-0.5 font-body text-sm font-bold text-heading">
+            {formatStat(row.opponent)}
+          </p>
+        </div>
+
+        <div className="flex shrink-0 flex-col items-end gap-1">
+          <span className="font-sports text-lg font-bold leading-none tracking-wide text-heading tabular-nums">
+            {formatStat(row.score)}
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-background px-2 py-0.5 font-sports text-sm font-extrabold leading-none tracking-wide text-primary tabular-nums">
+            {formatStat(row.rating)}
+            <Star size={10} className="fill-primary text-primary" aria-hidden="true" />
+          </span>
+        </div>
+      </div>
+
+      <dl className="mt-2.5 grid grid-cols-3 gap-2">
+        <div>
+          <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-text">
+            Min
+          </dt>
+          <dd className="mt-0.5 font-body text-sm font-semibold text-heading tabular-nums">
+            {formatStat(row.minutes)}
+          </dd>
+        </div>
+        <div>
+          <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-text">
+            Goals
+          </dt>
+          <dd className="mt-0.5 font-sports text-xl font-extrabold leading-none tracking-wide text-primary tabular-nums">
+            {formatStat(row.goals)}
+          </dd>
+        </div>
+        <div>
+          <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-text">
+            Assists
+          </dt>
+          <dd className="mt-0.5 font-sports text-xl font-extrabold leading-none tracking-wide text-heading tabular-nums">
+            {formatStat(row.assists)}
+          </dd>
+        </div>
+      </dl>
+
+      <div className="mt-2.5 border-t border-divider/60 pt-2">
+        <span className="font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-text">
+          Key Stat:{" "}
+        </span>
+        <span className="font-body text-xs font-medium text-heading">
+          {formatStat(row.keyStat)}
+        </span>
+      </div>
+    </li>
+  );
+}
+
 export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null }) {
   const prefersReducedMotion = useReducedMotion();
+  const isMdUp = useMediaQuery("(min-width: 768px)");
   const [showGoals, setShowGoals] = useState(false);
   const [showMatch, setShowMatch] = useState(false);
   const [showAllMatches, setShowAllMatches] = useState(false);
 
+  const firstOverlayRef = useRef(null);
   const tableSectionRef = useRef(null);
   const tableContentRef = useRef(null);
+
+  const { scrollYProgress: firstOverlapProgress } = useScroll({
+    target: firstOverlayRef,
+    offset: ["start end", "start 22%"],
+  });
 
   const { scrollYProgress: sectionOverlapProgress } = useScroll({
     target: tableSectionRef,
@@ -348,6 +476,10 @@ export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null
     target: tableContentRef,
     offset: ["start 92%", "start 55%"],
   });
+
+  const firstHeroBlur = useTransform(firstOverlapProgress, [0, 0.85], ["blur(0px)", "blur(14px)"]);
+  const firstHeroOpacity = useTransform(firstOverlapProgress, [0, 0.92], [1, 0.2]);
+  const firstHeroScale = useTransform(firstOverlapProgress, [0, 1], [1, 0.96]);
 
   const heroBlur = useTransform(sectionOverlapProgress, [0, 0.85], ["blur(0px)", "blur(14px)"]);
   const heroOpacity = useTransform(sectionOverlapProgress, [0, 0.92], [1, 0.2]);
@@ -408,21 +540,26 @@ export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null
       : [lastMatchRow]
     : [];
 
+  const isMobileMatchesOpen = !isMdUp && showMatch;
+  const disableMobileStickyHero = !isMdUp && showGoals && !showMatch;
+
   return (
-    <main className="relative bg-background">
-      {/* Section 1: Sticky Editorial Spotlight Hero — Preserves Original Hero Typography */}
+    <main className="relative overflow-x-clip bg-background">
+      {/* Section 1: Sticky Editorial Spotlight Hero */}
       <section
         aria-label={`${fullName} spotlight`}
-        className="hero-original-typography sticky top-[var(--navbar-height)] z-10 flex min-h-[calc(100svh-var(--navbar-height))] flex-col overflow-x-clip bg-background pt-4 pb-8 md:pt-6 md:pb-10"
+        className={`hero-original-typography z-10 flex min-h-[calc(100svh-var(--navbar-height))] flex-col overflow-x-clip bg-background pt-4 md:sticky md:top-[var(--navbar-height)] md:pt-6 md:pb-10 ${
+          disableMobileStickyHero ? "relative pb-12" : "sticky top-[var(--navbar-height)] pb-24"
+        }`}
       >
         <motion.div
           style={
-            prefersReducedMotion
-              ? undefined
+            prefersReducedMotion || disableMobileStickyHero
+              ? { filter: "none", opacity: 1, transform: "none" }
               : {
-                  filter: heroBlur,
-                  opacity: heroOpacity,
-                  scale: heroScale,
+                  filter: firstHeroBlur,
+                  opacity: firstHeroOpacity,
+                  scale: firstHeroScale,
                   transformOrigin: "center center",
                 }
           }
@@ -432,63 +569,65 @@ export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null
             {fullName} — #{plainNumber} {player.role}
           </h1>
 
-          {/* Top Row — Mobile: #Number + Role Left, Prev/Next Right | Desktop: Role + Quote + Name Left, Prev/Next + Oversized Jersey Number Right */}
-          <div className="relative z-30 flex flex-wrap items-start justify-between gap-4 md:flex-nowrap md:gap-8">
-            <div className="flex items-baseline gap-2 md:hidden">
-              <span className="font-sports text-4xl leading-none tracking-wider text-primary">
-                #{plainNumber}
-              </span>
-              <span className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-text">
-                {player.role}
-              </span>
-            </div>
+          {/* Top Row — Mobile: #Number & Role Left, Prev/Next Right | Desktop: Role + Quote + Name Left, Prev/Next + Oversized Jersey Number Right */}
+          <div className="relative z-30 flex flex-col gap-1">
+            <div className="flex flex-nowrap items-start justify-between gap-3 md:gap-8">
+              <div className="flex min-w-0 flex-1 items-baseline gap-2 md:hidden">
+                <span className="shrink-0 font-sports text-4xl leading-none tracking-wider text-primary">
+                  #{plainNumber}
+                </span>
+                <span className="min-w-0 font-body text-[11px] font-bold uppercase leading-snug tracking-[0.18em] text-text">
+                  {player.role}
+                </span>
+              </div>
 
-            <div className="hidden max-w-md md:block">
-              <p className="font-body text-[11px] font-bold uppercase tracking-[0.22em] text-primary">
-                {player.role}
-              </p>
-              <blockquote className="mt-2 font-heading text-lg font-extrabold uppercase leading-[1.12] tracking-tight text-heading lg:text-xl">
-                &ldquo;{player.quote}&rdquo;
-              </blockquote>
-              <p className="mt-1.5 font-body text-xs font-semibold uppercase tracking-[0.16em] text-text">
-                {fullName}
-              </p>
-            </div>
+              <div className="hidden min-w-0 max-w-md flex-1 md:block">
+                <p className="font-body text-[11px] font-bold uppercase tracking-[0.22em] text-primary">
+                  {player.role}
+                </p>
+                <blockquote className="mt-2 font-heading text-lg font-extrabold uppercase leading-[1.12] tracking-tight text-heading lg:text-xl">
+                  &ldquo;{player.quote}&rdquo;
+                </blockquote>
+                <p className="mt-1.5 font-body text-xs font-semibold uppercase tracking-[0.16em] text-text">
+                  {fullName}
+                </p>
+              </div>
 
-            <div className="ml-auto flex flex-col items-end gap-3">
-              <nav
-                aria-label="Player navigation"
-                className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2"
-              >
-                {prevPlayer ? (
-                  <Link
-                    href={`${ROUTES.SQUAD}/${prevPlayer.id}`}
-                    aria-label={`Previous player: ${prevPlayer.fullName}`}
-                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 font-body text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:text-primary focus:outline-none focus-visible:text-primary sm:px-3"
-                  >
-                    <ChevronLeft size={14} aria-hidden="true" />
-                    <span>Prev</span>
-                  </Link>
-                ) : null}
+              <div className="ml-auto flex shrink-0 flex-col items-end gap-3">
+                <nav
+                  aria-label="Player navigation"
+                  className="flex flex-nowrap items-center justify-end gap-1 sm:gap-2"
+                >
+                  {prevPlayer ? (
+                    <Link
+                      href={`${ROUTES.SQUAD}/${prevPlayer.id}`}
+                      aria-label={`Previous player: ${prevPlayer.fullName}`}
+                      className="inline-flex min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 font-body text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:text-maroon focus:outline-none focus-visible:text-maroon"
+                    >
+                      <ChevronLeft size={14} aria-hidden="true" />
+                      <span>Prev</span>
+                    </Link>
+                  ) : null}
 
-                {nextPlayer ? (
-                  <Link
-                    href={`${ROUTES.SQUAD}/${nextPlayer.id}`}
-                    aria-label={`Next player: ${nextPlayer.fullName}`}
-                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 font-body text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:text-primary focus:outline-none focus-visible:text-primary sm:px-3"
-                  >
-                    <span>Next</span>
-                    <ChevronRight size={14} aria-hidden="true" />
-                  </Link>
-                ) : null}
-              </nav>
+                  {nextPlayer ? (
+                    <Link
+                      href={`${ROUTES.SQUAD}/${nextPlayer.id}`}
+                      aria-label={`Next player: ${nextPlayer.fullName}`}
+                      className="inline-flex min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 font-body text-xs font-bold uppercase tracking-[0.16em] text-heading transition-colors hover:text-maroon focus:outline-none focus-visible:text-maroon"
+                    >
+                      <span>Next</span>
+                      <ChevronRight size={14} aria-hidden="true" />
+                    </Link>
+                  ) : null}
+                </nav>
 
-              <span
-                aria-hidden="true"
-                className="pointer-events-none hidden select-none font-sports text-[5.5rem] leading-[0.78] tracking-tight text-heading/20 md:block lg:text-[7.25rem]"
-              >
-                {plainNumber}
-              </span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none hidden select-none font-sports text-[5.5rem] leading-[0.78] tracking-tight text-heading/20 md:block lg:text-[7.25rem]"
+                >
+                  {plainNumber}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -508,7 +647,7 @@ export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 select-none md:hidden"
               >
-                <AutoFitBgName lines={mobileNameLines} maxFontPx={120} minFontPx={44} />
+                <AutoFitBgName lines={mobileNameLines} maxFontPx={120} minFontPx={28} />
               </div>
 
               <div
@@ -545,215 +684,217 @@ export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null
               </p>
             </div>
 
-            {/* Left Flank: Total Goals <-> Compact 2×2 Goal Breakdown */}
-            <div className="relative z-30 w-full md:absolute md:bottom-0 md:left-0 md:w-[15.5rem] lg:w-[17rem]">
-              <AnimatePresence mode="wait" initial={false}>
-                {!showGoals ? (
-                  <motion.div
-                    key="goals-summary"
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.22,
-                      ease: EASE_EDITORIAL,
-                    }}
-                  >
-                    <p className="font-body text-[11px] font-bold uppercase tracking-[0.2em] text-text">
-                      TOTAL GOALS
-                    </p>
-                    <p className="mt-0.5 font-sports text-5xl leading-none tracking-wide text-primary tabular-nums">
-                      {formatStat(player.totalGoals)}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setShowGoals(true)}
-                      aria-expanded={false}
-                      aria-label="See goal breakdown"
-                      className="mt-2 inline-flex cursor-pointer items-center whitespace-nowrap bg-transparent p-0 font-body text-[11px] font-bold uppercase tracking-[0.18em] text-heading underline decoration-primary decoration-1 underline-offset-4 transition-colors hover:text-primary focus:outline-none focus-visible:text-primary"
+            {/* Opposite Bottom Flanks (Mobile: Side-by-Side 2-Col | Desktop: Absolute Left & Right) */}
+            <div className="grid w-full grid-cols-2 items-start gap-4 md:contents">
+              {/* Left Flank: Total Goals <-> Compact 2×2 Goal Breakdown */}
+              <div
+                className={`relative z-30 w-full md:absolute md:bottom-0 md:left-0 md:w-[15.5rem] lg:w-[17rem] ${
+                  showGoals ? "col-span-2" : ""
+                }`}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  {!showGoals ? (
+                    <motion.div
+                      key="goals-summary"
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.22,
+                        ease: EASE_EDITORIAL,
+                      }}
                     >
-                      See
-                    </button>
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="goals-breakdown"
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.22,
-                      ease: EASE_EDITORIAL,
-                    }}
-                  >
-                    <div className="flex items-baseline justify-between gap-3">
-                      <p className="font-body text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
-                        GOAL BREAKDOWN
+                      <p className="font-body text-[11px] font-bold uppercase tracking-[0.2em] text-text">
+                        TOTAL GOALS
                       </p>
-                      <span className="font-sports text-xl leading-none tracking-wide text-primary tabular-nums">
+                      <p className="mt-0.5 font-sports text-5xl leading-none tracking-wide text-primary tabular-nums">
                         {formatStat(player.totalGoals)}
-                      </span>
-                    </div>
-
-                    <dl className="mt-2 grid grid-cols-2 gap-x-5 gap-y-1.5">
-                      {goalBreakdownItems.map((item) => (
-                        <div key={item.label} className="flex items-baseline justify-between gap-2">
-                          <dt className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-text">
-                            {item.label}
-                          </dt>
-                          <dd className="font-sports text-lg leading-none tracking-wide text-heading tabular-nums">
-                            {formatStat(item.value)}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-
-                    <button
-                      type="button"
-                      onClick={() => setShowGoals(false)}
-                      aria-expanded={true}
-                      aria-label="Hide goal breakdown"
-                      className="mt-2 inline-flex cursor-pointer items-center whitespace-nowrap bg-transparent p-0 font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary underline decoration-primary decoration-1 underline-offset-4 transition-opacity hover:opacity-80 focus:outline-none focus-visible:opacity-80"
-                    >
-                      Hide
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Right Flank: Best Match <-> Sleek Vertical 5-Match Stack */}
-            <div className="relative z-30 w-full text-left md:absolute md:bottom-0 md:right-0 md:w-[15.5rem] md:text-right lg:w-[17rem]">
-              <AnimatePresence mode="wait" initial={false}>
-                {!showMatch ? (
-                  <motion.div
-                    key="match-summary"
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.22,
-                      ease: EASE_EDITORIAL,
-                    }}
-                    className="flex flex-col items-start md:items-end"
-                  >
-                    <p className="font-body text-[11px] font-bold uppercase tracking-[0.2em] text-text">
-                      BEST MATCH
-                    </p>
-                    <p className="mt-0.5 font-heading text-base font-extrabold leading-snug tracking-tight text-heading sm:text-lg">
-                      {formatStat(player.bestMatch)}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setShowMatch(true)}
-                      aria-expanded={false}
-                      aria-label="See recent match cards"
-                      className="mt-2 inline-flex cursor-pointer items-center whitespace-nowrap bg-transparent p-0 font-body text-[11px] font-bold uppercase tracking-[0.18em] text-heading underline decoration-primary decoration-1 underline-offset-4 transition-colors hover:text-primary focus:outline-none focus-visible:text-primary"
-                    >
-                      See
-                    </button>
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="match-stack"
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.24,
-                      ease: EASE_EDITORIAL,
-                    }}
-                    className="flex w-full flex-col items-start md:items-end"
-                  >
-                    <div className="mb-2 flex w-full items-center justify-between">
-                      <p className="font-body text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
-                        {recentMatches[0]?.competition || "DIVUP5"}
                       </p>
-                      <BarChart3 size={15} className="text-primary" aria-hidden="true" />
-                    </div>
-
-                    {recentMatches.length > 0 ? (
-                      <ul
-                        aria-label="Recent match performances"
-                        className="w-full space-y-2 text-left"
+                      <button
+                        type="button"
+                        onClick={() => setShowGoals(true)}
+                        aria-expanded={false}
+                        aria-label="See goal breakdown"
+                        className="-mx-2 mt-1 inline-flex min-h-[44px] cursor-pointer items-center whitespace-nowrap bg-transparent px-2.5 font-body text-[11px] font-bold uppercase tracking-[0.18em] text-heading underline decoration-primary decoration-1 underline-offset-4 transition-colors hover:text-maroon hover:decoration-maroon focus:outline-none focus-visible:text-maroon"
                       >
-                        {recentMatches.map((row, index) => (
-                          <li
-                            key={`${row.md ?? "md"}-${row.opponentShort ?? "opp"}-${index}`}
-                            className="rounded-[6px] bg-section/95 px-3 py-2 shadow-[0_6px_16px_rgba(34,30,30,0.06)]"
-                          >
-                            <div className="flex justify-center">
-                              <span className="inline-flex items-center gap-1 rounded-full bg-background px-2 py-0.5 font-body text-[10px] font-bold leading-none text-heading tabular-nums">
-                                <span>{formatStat(row.rating)}</span>
-                                <Star
-                                  size={10}
-                                  className="fill-primary text-primary"
-                                  aria-hidden="true"
-                                />
-                              </span>
-                            </div>
-
-                            <div className="mt-1 grid grid-cols-[2.4rem_1fr_2.4rem] items-center">
-                              <div className="text-center">
-                                <span className="mx-auto flex h-5 w-6 items-center justify-center rounded-[6px] bg-primary/12 font-body text-[10px] font-bold leading-none text-primary">
-                                  UT
-                                </span>
-                                <span className="mt-0.5 block font-body text-[10px] font-bold uppercase tracking-[0.08em] text-text">
-                                  UTF
-                                </span>
-                              </div>
-
-                              <p className="text-center font-sports text-xl leading-none tracking-wide text-heading tabular-nums sm:text-2xl">
-                                {formatStat(row.score)}
-                              </p>
-
-                              <div className="text-center">
-                                <span className="mx-auto flex h-5 w-6 items-center justify-center rounded-[6px] bg-background font-body text-[10px] font-bold leading-none text-heading">
-                                  {getOpponentChipCode(row.opponentShort)}
-                                </span>
-                                <span className="mt-0.5 block font-body text-[10px] font-bold uppercase tracking-[0.08em] text-text">
-                                  {formatStat(row.opponentShort)}
-                                </span>
-                              </div>
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="w-full rounded-[6px] bg-section/95 px-3 py-2 text-left font-body text-xs text-text">
-                        No recent fixtures logged.
-                      </p>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => setShowMatch(false)}
-                      aria-expanded={true}
-                      aria-label="Hide recent match cards"
-                      className="mt-2.5 inline-flex cursor-pointer items-center whitespace-nowrap bg-transparent p-0 font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary underline decoration-primary decoration-1 underline-offset-4 transition-opacity hover:opacity-80 focus:outline-none focus-visible:opacity-80"
+                        See
+                      </button>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="goals-breakdown"
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.22,
+                        ease: EASE_EDITORIAL,
+                      }}
                     >
-                      Hide
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <p className="font-body text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
+                          GOAL BREAKDOWN
+                        </p>
+                        <span className="font-sports text-xl leading-none tracking-wide text-primary tabular-nums">
+                          {formatStat(player.totalGoals)}
+                        </span>
+                      </div>
+
+                      <dl className="mt-2 grid grid-cols-2 gap-x-5 gap-y-1.5">
+                        {goalBreakdownItems.map((item) => (
+                          <div
+                            key={item.label}
+                            className="flex items-baseline justify-between gap-2"
+                          >
+                            <dt className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-text">
+                              {item.label}
+                            </dt>
+                            <dd className="font-sports text-lg leading-none tracking-wide text-heading tabular-nums">
+                              {formatStat(item.value)}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+
+                      <button
+                        type="button"
+                        onClick={() => setShowGoals(false)}
+                        aria-expanded={true}
+                        aria-label="Hide goal breakdown"
+                        className="-mx-2 mt-1 inline-flex min-h-[44px] cursor-pointer items-center whitespace-nowrap bg-transparent px-2.5 font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary underline decoration-primary decoration-1 underline-offset-4 transition-opacity hover:opacity-80 focus:outline-none focus-visible:opacity-80"
+                      >
+                        Hide
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Right Flank: Best Match <-> Sleek Vertical 5-Match Stack (Desktop inline; Mobile toggles See/Hide in place) */}
+              <div className="relative z-30 w-full text-right md:absolute md:bottom-0 md:right-0 md:w-[15.5rem] lg:w-[17rem]">
+                <AnimatePresence mode="wait" initial={false}>
+                  {!showMatch || isMobileMatchesOpen ? (
+                    <motion.div
+                      key="match-summary"
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.22,
+                        ease: EASE_EDITORIAL,
+                      }}
+                      className="flex flex-col items-end"
+                    >
+                      <p className="font-body text-[11px] font-bold uppercase tracking-[0.2em] text-text">
+                        BEST MATCH
+                      </p>
+                      <p className="mt-0.5 font-heading text-base font-extrabold leading-snug tracking-tight text-heading sm:text-lg">
+                        {formatStat(player.bestMatch)}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setShowMatch((prev) => !prev)}
+                        aria-expanded={showMatch}
+                        aria-label={
+                          showMatch ? "Hide recent match cards" : "See recent match cards"
+                        }
+                        className={`-mr-2 mt-1 inline-flex min-h-[44px] cursor-pointer items-center whitespace-nowrap bg-transparent px-2.5 font-body text-[11px] font-bold uppercase tracking-[0.18em] underline decoration-primary decoration-1 underline-offset-4 focus:outline-none ${
+                          showMatch
+                            ? "text-primary transition-opacity hover:opacity-80 focus-visible:opacity-80"
+                            : "text-heading transition-colors hover:text-maroon hover:decoration-maroon focus-visible:text-maroon"
+                        }`}
+                      >
+                        {showMatch ? "Hide" : "See"}
+                      </button>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="match-stack"
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.24,
+                        ease: EASE_EDITORIAL,
+                      }}
+                      className="flex w-full flex-col items-end"
+                    >
+                      <div className="mb-2 flex w-full items-center justify-between">
+                        <p className="font-body text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
+                          {recentMatches[0]?.competition || "DIVUP5"}
+                        </p>
+                        <BarChart3 size={15} className="text-primary" aria-hidden="true" />
+                      </div>
+
+                      <RecentMatchList recentMatches={recentMatches} />
+
+                      <button
+                        type="button"
+                        onClick={() => setShowMatch(false)}
+                        aria-expanded={true}
+                        aria-label="Hide recent match cards"
+                        className="-mx-2 mt-1 inline-flex min-h-[44px] cursor-pointer items-center whitespace-nowrap bg-transparent px-2.5 font-body text-[11px] font-bold uppercase tracking-[0.18em] text-primary underline decoration-primary decoration-1 underline-offset-4 transition-opacity hover:opacity-80 focus:outline-none focus-visible:opacity-80"
+                      >
+                        Hide
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
           </div>
         </motion.div>
       </section>
 
+      {/* Permanent sentinel at the start edge of the first hovering layer over Section 1 */}
+      <div ref={firstOverlayRef} aria-hidden="true" className="pointer-events-none h-0 w-full" />
+
+      {/* Mobile-only Sticky Match Overlay Layer (hovers over Section 1 with gradient backdrop; Section 2 hovers over it) */}
+      {isMobileMatchesOpen ? (
+        <section
+          aria-label="Recent match performances"
+          style={TABLE_GRADIENT_BG}
+          className="sticky top-[var(--navbar-height)] z-20 -mt-20 flex min-h-[calc(100svh-var(--navbar-height))] flex-col overflow-x-clip pt-14 pb-24 md:hidden"
+        >
+          <motion.div
+            style={
+              prefersReducedMotion
+                ? { filter: "none", opacity: 1, transform: "none" }
+                : {
+                    filter: heroBlur,
+                    opacity: heroOpacity,
+                    scale: heroScale,
+                    transformOrigin: "center center",
+                  }
+            }
+            className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)] will-change-[transform,opacity,filter]"
+          >
+            <div className="mb-2.5 flex w-full items-center justify-between">
+              <p className="font-body text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
+                {recentMatches[0]?.competition || "DIVUP5"}
+              </p>
+              <BarChart3 size={15} className="text-primary" aria-hidden="true" />
+            </div>
+
+            <RecentMatchList recentMatches={recentMatches} />
+          </motion.div>
+        </section>
+      ) : null}
+
       {/* Section 2: Card-Organized Player Specs, Season Totals, Pentagon Radar Card & Matchday Table Card */}
       <section
         ref={tableSectionRef}
         aria-labelledby="season-performance-heading"
-        style={TABLE_GRADIENT_BG}
-        className="relative z-20 min-h-[100svh] overflow-x-clip pt-44 pb-24 md:pt-52 md:pb-28"
+        style={disableMobileStickyHero ? undefined : TABLE_GRADIENT_BG}
+        className={`relative z-30 min-h-[100svh] overflow-x-clip bg-background pb-36 sm:pb-40 md:pt-52 ${
+          disableMobileStickyHero ? "pt-8" : "pt-10"
+        }`}
       >
         <motion.div
           ref={tableContentRef}
           style={
-            prefersReducedMotion
-              ? undefined
+            prefersReducedMotion || disableMobileStickyHero
+              ? { opacity: 1, transform: "none", filter: "none" }
               : {
                   opacity: tableOpacity,
                   y: tableY,
@@ -780,12 +921,14 @@ export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null
             </div>
 
             <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-              {bioSpecs.map((spec) => {
+              {bioSpecs.map((spec, index) => {
                 const SpecIcon = spec.icon;
                 return (
                   <div
                     key={spec.label}
-                    className="rounded-[6px] bg-section p-4 shadow-[0_8px_20px_rgba(34,30,30,0.04)]"
+                    className={`rounded-[6px] border-0 bg-gradient-to-b from-section via-section/90 to-transparent p-4 shadow-none${
+                      index === bioSpecs.length - 1 ? " col-span-2 sm:col-span-1" : ""
+                    }`}
                   >
                     <dt className="flex items-center gap-1.5 font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-text">
                       <SpecIcon size={15} className="shrink-0 text-primary" aria-hidden="true" />
@@ -803,7 +946,7 @@ export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null
           {/* 2. Main 12-Column Organized Cards: Season Stats & Bars Left + Pentagon Radar Card Right */}
           <div className="mt-6 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
             {/* Left Card: Season Totals + Attribute Breakdown */}
-            <div className="flex flex-col justify-between gap-6 rounded-[6px] bg-section p-6 shadow-[0_8px_24px_rgba(34,30,30,0.04)] lg:col-span-6">
+            <div className="flex flex-col justify-between gap-6 rounded-[6px] border-0 bg-gradient-to-b from-section via-section/90 to-transparent p-4 shadow-none sm:p-6 lg:col-span-6">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h3 className="font-subheading text-xs font-extrabold uppercase tracking-[0.2em] text-primary">
@@ -814,10 +957,15 @@ export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null
                   </span>
                 </div>
 
-                <dl className="mt-4 grid grid-cols-3 gap-3">
-                  {seasonStats.map((stat) => (
-                    <div key={stat.label} className="rounded-[6px] bg-background p-4">
-                      <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-text sm:text-[11px]">
+                <dl className="mt-4 grid grid-cols-2 gap-2.5 min-[400px]:grid-cols-3 sm:gap-3">
+                  {seasonStats.map((stat, index) => (
+                    <div
+                      key={stat.label}
+                      className={`rounded-[6px] bg-background p-2.5 sm:p-4${
+                        index === 2 ? " col-span-2 min-[400px]:col-span-1" : ""
+                      }`}
+                    >
+                      <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.06em] text-text sm:text-[11px] sm:tracking-[0.14em]">
                         {stat.label}
                       </dt>
                       <dd className="mt-2 font-sports text-3xl font-extrabold leading-none tracking-tight text-heading tabular-nums sm:text-4xl">
@@ -827,17 +975,17 @@ export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null
                   ))}
                 </dl>
 
-                <dl className="mt-3 grid grid-cols-2 gap-3">
-                  <div className="flex items-baseline justify-between gap-2 rounded-[6px] bg-background px-4 py-3">
-                    <dt className="font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-text">
+                <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3">
+                  <div className="flex items-baseline justify-between gap-2 rounded-[6px] bg-background px-3 py-3 sm:px-4">
+                    <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.06em] text-text sm:text-[11px] sm:tracking-[0.14em]">
                       Open Play
                     </dt>
                     <dd className="font-sports text-xl font-extrabold leading-none text-heading tabular-nums">
                       {formatStat(goalBreakdown.openPlay)}
                     </dd>
                   </div>
-                  <div className="flex items-baseline justify-between gap-2 rounded-[6px] bg-background px-4 py-3">
-                    <dt className="font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-text">
+                  <div className="flex items-baseline justify-between gap-2 rounded-[6px] bg-background px-3 py-3 sm:px-4">
+                    <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.06em] text-text sm:text-[11px] sm:tracking-[0.14em]">
                       Set Pieces
                     </dt>
                     <dd className="font-sports text-xl font-extrabold leading-none text-heading tabular-nums">
@@ -894,7 +1042,7 @@ export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null
             </div>
 
             {/* Right Card: Large Dedicated Faded-Style Pentagon Radar Card */}
-            <div className="flex flex-col justify-between rounded-[6px] bg-section p-6 shadow-[0_8px_24px_rgba(34,30,30,0.04)] lg:col-span-6">
+            <div className="flex flex-col justify-between rounded-[6px] border-0 bg-gradient-to-b from-section via-section/90 to-transparent p-4 shadow-none sm:p-6 lg:col-span-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="font-subheading text-xs font-extrabold uppercase tracking-[0.2em] text-primary">
                   Attribute Radar
@@ -904,7 +1052,7 @@ export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null
                 </span>
               </div>
 
-              <div className="mt-4 flex flex-1 items-center justify-center rounded-[6px] bg-background p-4 sm:p-6">
+              <div className="mt-4 flex flex-1 items-center justify-center rounded-[6px] bg-background p-2 sm:p-4">
                 <div style={RADAR_EDGE_MASK_STYLE} className="w-full max-w-[30rem]">
                   <PentagonAttributeRadar attributes={attributes} className="h-auto w-full" />
                 </div>
@@ -913,7 +1061,7 @@ export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null
           </div>
 
           {/* 3. Dedicated Matchday Performance Table Card */}
-          <div className="mt-6 rounded-[6px] bg-section p-6 shadow-[0_8px_24px_rgba(34,30,30,0.04)] sm:p-8">
+          <div className="mt-6 rounded-[6px] border-0 bg-gradient-to-b from-section via-section/90 to-transparent p-4 shadow-none sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="font-subheading text-xs font-extrabold uppercase tracking-[0.2em] text-primary">
                 {showAllMatches ? "All Recent Matches" : "Last Match"}
@@ -925,76 +1073,89 @@ export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null
               </span>
             </div>
 
-            <div className="mt-5 overflow-x-auto rounded-[6px] bg-background p-3 sm:p-5">
+            <div className="mt-5 rounded-[6px] bg-background p-3 sm:p-5">
               {visibleMatchRows.length > 0 ? (
-                <table className="w-full min-w-[48rem] text-left">
-                  <thead>
-                    <tr>
-                      <th
-                        scope="col"
-                        className="pb-4 pl-3 pr-4 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
-                      >
-                        MD
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-4 pb-4 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
-                      >
-                        Opponent
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-4 pb-4 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
-                      >
-                        Score
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-4 pb-4 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
-                      >
-                        Venue
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-4 pb-4 text-right font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
-                      >
-                        Min
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-4 pb-4 text-right font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
-                      >
-                        Goals
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-4 pb-4 text-right font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
-                      >
-                        Assists
-                      </th>
-                      <th
-                        scope="col"
-                        className="pb-4 pl-8 pr-4 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
-                      >
-                        Key Stat
-                      </th>
-                      <th
-                        scope="col"
-                        className="pb-4 pl-4 pr-3 text-right font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
-                      >
-                        Rating
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
+                <>
+                  <ul aria-label="Matchday performance summary" className="space-y-3 md:hidden">
                     {visibleMatchRows.map((row, index) => (
-                      <PerformanceTableRow
-                        key={`${row.md ?? "md"}-${row.opponent ?? "opp"}-${index}`}
+                      <PerformanceMobileCard
+                        key={`mobile-${row.md ?? "md"}-${row.opponent ?? "opp"}-${index}`}
                         row={row}
                       />
                     ))}
-                  </tbody>
-                </table>
+                  </ul>
+
+                  <div className="hidden overflow-x-auto md:block">
+                    <table className="w-full min-w-[48rem] text-left">
+                      <thead>
+                        <tr>
+                          <th
+                            scope="col"
+                            className="pb-4 pl-3 pr-4 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
+                          >
+                            MD
+                          </th>
+                          <th
+                            scope="col"
+                            className="px-4 pb-4 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
+                          >
+                            Opponent
+                          </th>
+                          <th
+                            scope="col"
+                            className="px-4 pb-4 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
+                          >
+                            Score
+                          </th>
+                          <th
+                            scope="col"
+                            className="px-4 pb-4 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
+                          >
+                            Venue
+                          </th>
+                          <th
+                            scope="col"
+                            className="px-4 pb-4 text-right font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
+                          >
+                            Min
+                          </th>
+                          <th
+                            scope="col"
+                            className="px-4 pb-4 text-right font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
+                          >
+                            Goals
+                          </th>
+                          <th
+                            scope="col"
+                            className="px-4 pb-4 text-right font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
+                          >
+                            Assists
+                          </th>
+                          <th
+                            scope="col"
+                            className="pb-4 pl-8 pr-4 font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
+                          >
+                            Key Stat
+                          </th>
+                          <th
+                            scope="col"
+                            className="pb-4 pl-4 pr-3 text-right font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary"
+                          >
+                            Rating
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {visibleMatchRows.map((row, index) => (
+                          <PerformanceTableRow
+                            key={`${row.md ?? "md"}-${row.opponent ?? "opp"}-${index}`}
+                            row={row}
+                          />
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
               ) : (
                 <p className="font-body text-sm text-text">
                   No matchday performance records available yet.
@@ -1008,7 +1169,7 @@ export function PlayerProfileView({ player, prevPlayer = null, nextPlayer = null
                   type="button"
                   onClick={() => setShowAllMatches((prev) => !prev)}
                   aria-expanded={showAllMatches}
-                  className="inline-flex cursor-pointer items-center whitespace-nowrap bg-transparent p-0 font-subheading text-xs font-bold uppercase tracking-[0.18em] text-heading underline decoration-primary decoration-2 underline-offset-8 transition-colors hover:text-primary focus:outline-none focus-visible:text-primary"
+                  className="-mx-2 inline-flex min-h-[44px] cursor-pointer items-center whitespace-nowrap bg-transparent px-2.5 font-subheading text-xs font-bold uppercase tracking-[0.18em] text-heading underline decoration-primary decoration-2 underline-offset-8 transition-colors hover:text-maroon hover:decoration-maroon focus:outline-none focus-visible:text-maroon"
                 >
                   {showAllMatches ? "Less" : "More"}
                 </button>

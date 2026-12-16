@@ -12,4 +12,8 @@
     --stat-value-size: 3rem;
     --body-size: 0.95rem;
   }
+
+  html {
+    scroll-padding-top: var(--navbar-height);
+  }
 }

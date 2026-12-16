@@ -9,7 +9,9 @@ import {
 } from "next/font/google";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { Footer } from "@/components/layout/Footer";
+import { GlobalMatchScoreBar } from "@/components/layout/GlobalMatchScoreBar";
 import { Navbar } from "@/components/layout/Navbar";
+import { ScrollToTopButton } from "@/components/layout/ScrollToTopButton";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -76,10 +78,12 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${spaceGrotesk.variable} ${manrope.variable} ${inter.variable} ${leagueSpartan.variable} ${dmSans.variable} ${bebasNeue.variable} ${parisienne.variable}`}
     >
-      <body className="flex min-h-screen flex-col bg-background font-body text-text antialiased">
+      <body className="flex min-h-screen flex-col overflow-x-clip bg-background font-body text-text antialiased">
         <Navbar />
         <div className="flex-1 pt-[var(--navbar-height)]">{children}</div>
         <Footer />
+        <GlobalMatchScoreBar />
+        <ScrollToTopButton />
         <CookieConsent />
       </body>
     </html>

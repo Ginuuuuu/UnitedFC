@@ -78,8 +78,8 @@ export function DivupNumberedCard({
 
   if (layout === "inline") {
     return (
-      <div className={`rounded-[6px] p-6 sm:p-7 ${surfaceClass}`}>
-        <div className="grid grid-cols-[2.75rem_1fr] items-baseline gap-4">
+      <div className={`rounded-[6px] p-5 sm:p-7 ${surfaceClass}`}>
+        <div className="grid grid-cols-[2.25rem_minmax(0,1fr)] items-baseline gap-3 sm:grid-cols-[2.75rem_1fr] sm:gap-4">
           <span className={numberClass}>{number}</span>
           <div>
             <h3 className={`${titleClass} sm:text-2xl`}>{title}</h3>
@@ -97,7 +97,7 @@ export function DivupNumberedCard({
   }
 
   return (
-    <div className={`rounded-[6px] p-6 sm:p-7 ${surfaceClass}`}>
+    <div className={`rounded-[6px] p-5 sm:p-7 ${surfaceClass}`}>
       <span className={numberClass}>{number}</span>
       <h3 className={`mt-2.5 ${titleClass}`}>{title}</h3>
       <p

@@ -10,15 +10,15 @@ export const metadata = {
 
 export default function StoryPage() {
   return (
-    <main className="bg-background">
+    <main className="overflow-x-clip bg-background">
       <SectionTransitionPair
         firstSection={
           <EditorialPageHero
             word="journey"
             description="Born in response to 'no football culture' — our mission, Day-count log, crest reveal, and 150/150 closed trials."
             bullets={[
-              "From Day 01 spark to full club mission",
               "Crest reveal & Tamil Nadu roots",
+              "From Day 01 spark to full club mission",
               "150/150 trials closed ahead of Matchday 01",
             ]}
           />

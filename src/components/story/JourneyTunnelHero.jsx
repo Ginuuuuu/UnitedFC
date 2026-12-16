@@ -20,6 +20,7 @@ const FOOTBALL_COUNT = 9;
 const TUNNEL_FOOTBALLS = Array.from({ length: FOOTBALL_COUNT }, (_, i) => {
   const goldenAngle = i * 137.5 * (Math.PI / 180);
   const radiusFactorX = 0.34 + (i % 3) * 0.06;
+  const mobileRadiusFactorX = 0.22 + (i % 3) * 0.04;
   const radiusFactorY = 0.3 + (i % 2) * 0.08;
 
   return {
@@ -27,6 +28,7 @@ const TUNNEL_FOOTBALLS = Array.from({ length: FOOTBALL_COUNT }, (_, i) => {
     angleCos: Math.cos(goldenAngle),
     angleSin: Math.sin(goldenAngle),
     radiusFactorX,
+    mobileRadiusFactorX,
     radiusFactorY,
     baseRotationZ: (i % 2 === 0 ? 1 : -1) * (12 + (i % 5) * 8),
     spinDirection: i % 2 === 0 ? 1 : -1,
@@ -44,7 +46,11 @@ function useCameraParallax(enabled) {
   const y = useSpring(rawY, SPRING_CONFIG);
 
   useEffect(() => {
-    if (!enabled) return undefined;
+    if (!enabled) {
+      rawX.set(0);
+      rawY.set(0);
+      return undefined;
+    }
 
     const onMove = (event) => {
       rawX.set((event.clientX / window.innerWidth - 0.5) * 2);
@@ -66,10 +72,14 @@ function TunnelFootball({ ball, progress, pointer, total, stage, reduceMotion })
   const localProgress = useTransform(progress, [start, end], [0, 1]);
 
   const farZ = stage.isMobile ? -1200 : -1700;
-  const nearZ = stage.isMobile ? 350 : 500;
+  const nearZ = stage.isMobile ? 220 : 500;
   const z = useTransform(localProgress, [0, 1], [farZ, nearZ]);
 
-  const opacity = useTransform(localProgress, [0, 0.18, 0.82, 0.98], [0, 1, 1, 0]);
+  const opacity = useTransform(
+    localProgress,
+    stage.isMobile ? [0, 0.16, 0.65, 0.85] : [0, 0.18, 0.82, 0.98],
+    [0, 1, 1, 0],
+  );
   const spinDeg = useTransform(
     localProgress,
     [0, 1],
@@ -77,11 +87,12 @@ function TunnelFootball({ ball, progress, pointer, total, stage, reduceMotion })
   );
 
   const baseSize = stage.isMobile
-    ? Math.max(96, Math.min(136, stage.width * 0.28))
+    ? Math.max(68, Math.min(108, stage.width * 0.22))
     : Math.max(132, Math.min(200, stage.width * 0.135));
   const ballSize = Math.round(baseSize * ball.sizeFactor);
 
-  const baseX = ball.angleCos * (stage.width * ball.radiusFactorX);
+  const radiusFactorX = stage.isMobile ? ball.mobileRadiusFactorX : ball.radiusFactorX;
+  const baseX = ball.angleCos * (stage.width * radiusFactorX);
   const baseY = ball.angleSin * (stage.height * ball.radiusFactorY);
   const panStrength = stage.isMobile ? 20 : 45;
 
@@ -125,20 +136,29 @@ export function JourneyTunnelHero() {
     width: 1440,
     height: 900,
     isMobile: false,
+    mounted: false,
+    canParallax: false,
   });
 
   useEffect(() => {
+    const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
     const updateDimensions = () => {
       setStage({
         width: window.innerWidth,
         height: window.innerHeight,
         isMobile: window.innerWidth < 768,
+        mounted: true,
+        canParallax: finePointerQuery.matches,
       });
     };
 
     updateDimensions();
     window.addEventListener("resize", updateDimensions);
-    return () => window.removeEventListener("resize", updateDimensions);
+    finePointerQuery.addEventListener("change", updateDimensions);
+    return () => {
+      window.removeEventListener("resize", updateDimensions);
+      finePointerQuery.removeEventListener("change", updateDimensions);
+    };
   }, []);
 
   const { scrollYProgress } = useScroll({
@@ -154,11 +174,17 @@ export function JourneyTunnelHero() {
 
   const tunnelProgress = useTransform(smoothProgress, [0, 0.78], [0.12, 1]);
   const sectionFadeOut = useTransform(smoothProgress, [0.7, 0.98], [1, 0]);
-  const titleScale = useTransform(smoothProgress, [0, 0.72], [0.88, 1.15]);
+  const titleScale = useTransform(
+    smoothProgress,
+    [0, 0.72],
+    stage.isMobile ? [0.92, 1.04] : [0.88, 1.15],
+  );
   const titleY = useTransform(smoothProgress, [0.68, 0.98], [0, -48]);
   const promptOpacity = useTransform(smoothProgress, [0, 0.16], [1, 0]);
 
-  const pointer = useCameraParallax(!reduceMotion);
+  const pointer = useCameraParallax(
+    !reduceMotion && stage.mounted && !stage.isMobile && stage.canParallax,
+  );
 
   return (
     <section ref={trackRef} className={styles.scrollTrack} aria-label="How and where we came from">
@@ -167,24 +193,26 @@ export function JourneyTunnelHero() {
           className={styles.contentFadeLayer}
           style={reduceMotion ? undefined : { opacity: sectionFadeOut }}
         >
-          <div
-            className={styles.spacePlane}
-            style={{
-              perspective: stage.isMobile ? "900px" : "1200px",
-            }}
-          >
-            {TUNNEL_FOOTBALLS.map((ball) => (
-              <TunnelFootball
-                key={ball.index}
-                ball={ball}
-                progress={tunnelProgress}
-                pointer={pointer}
-                total={TUNNEL_FOOTBALLS.length}
-                stage={stage}
-                reduceMotion={Boolean(reduceMotion)}
-              />
-            ))}
-          </div>
+          {stage.mounted ? (
+            <div
+              className={styles.spacePlane}
+              style={{
+                perspective: stage.isMobile ? "900px" : "1200px",
+              }}
+            >
+              {TUNNEL_FOOTBALLS.map((ball) => (
+                <TunnelFootball
+                  key={ball.index}
+                  ball={ball}
+                  progress={tunnelProgress}
+                  pointer={pointer}
+                  total={TUNNEL_FOOTBALLS.length}
+                  stage={stage}
+                  reduceMotion={Boolean(reduceMotion)}
+                />
+              ))}
+            </div>
+          ) : null}
 
           <motion.div
             style={reduceMotion ? undefined : { scale: titleScale, y: titleY }}
@@ -200,7 +228,7 @@ export function JourneyTunnelHero() {
               <br />
               We Came From.
             </h1>
-            <p className={`mt-5 max-w-md font-body text-text ${styles.subtitle}`}>
+            <p className={`mt-3 max-w-md font-body text-text sm:mt-5 ${styles.subtitle}`}>
               Scroll through the years, pitches, and spirit that shaped United Thamizhagam FC from
               day one.
             </p>

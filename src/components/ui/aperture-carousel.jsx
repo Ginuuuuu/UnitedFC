@@ -179,7 +179,7 @@ const AP_CSS = [
   ".ap-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;pointer-events:none}",
   ".ap-ring{position:absolute;left:0;top:0;border-radius:50%;border:1px solid var(--ap-ink);pointer-events:none;opacity:0}",
   ".ap-shade{position:absolute;inset:auto 0 0 0;height:52%;background:linear-gradient(to top,rgba(34,30,30,.78),rgba(34,30,30,.32) 55%,rgba(34,30,30,0));pointer-events:none}",
-  ".ap-text{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(46px,7.5vh,78px);right:clamp(160px,22vw,280px);pointer-events:none}",
+  ".ap-text{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(46px,7.5vh,78px);right:clamp(220px,24vw,300px);pointer-events:none}",
   ".ap-line{display:block;overflow:hidden}",
   ".ap-line>span{display:block;animation:ap-rise .9s cubic-bezier(.2,.8,.2,1) both}",
   ".ap-title{font-family:var(--font-heading),sans-serif;font-weight:800;font-size:clamp(30px,4.4vw,64px);line-height:1.02;letter-spacing:-.02em}",
@@ -187,8 +187,9 @@ const AP_CSS = [
   ".ap-cap>span{animation-delay:.08s}",
   ".ap-bottom-right{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(46px,7.5vh,78px);display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:10}",
   ".ap-count{font-family:var(--font-subheading),monospace;font-weight:600;font-size:12px;line-height:1;letter-spacing:.14em;pointer-events:none;opacity:.85}",
-  ".ap-news-link{font-family:var(--font-subheading),sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-decoration:none;transition:opacity .2s ease;cursor:pointer}",
+  ".ap-news-link{font-family:var(--font-subheading),sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-decoration:none;transition:opacity .2s ease;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}",
   ".ap-news-link:hover{opacity:.78}",
+  ".ap-news-link:focus-visible{outline:2px solid var(--ap-ink);outline-offset:4px;border-radius:6px}",
   ".ap-track{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(20px,3.5vh,36px);height:1px;background:color-mix(in srgb,var(--ap-ink) 28%,transparent);pointer-events:none}",
   ".ap-fill{height:100%;background:var(--ap-ink);transform-origin:left;transform:scaleX(0)}",
   ".ap-fill[data-run='1']{animation:ap-fill var(--ap-dur) linear forwards}",
@@ -196,6 +197,7 @@ const AP_CSS = [
   ".ap-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
   "@keyframes ap-rise{from{transform:translateY(105%)}to{transform:none}}",
   "@keyframes ap-fill{to{transform:scaleX(1)}}",
+  "@media (max-width:767.98px){.ap-root{min-height:100svh}.ap-shade{height:78%}.ap-track{bottom:92px}.ap-text{left:20px;right:20px;bottom:162px}.ap-title{font-size:clamp(22px,5.5vw,64px)}.ap-bottom-right{left:20px;right:20px;bottom:108px;flex-direction:row;justify-content:space-between;align-items:center}}",
   "@media (prefers-reduced-motion:reduce){.ap-line>span{animation:none}}",
 ].join("\n");
 
@@ -365,7 +367,7 @@ export default function ApertureCarousel({
     <div
       ref={rootRef}
       className={["ap-root", className].filter(Boolean).join(" ")}
-      style={{ height, "--ap-ink": ink, "--ap-dur": autoplay + "ms", ...style }}
+      style={{ minHeight: height, "--ap-ink": ink, "--ap-dur": autoplay + "ms", ...style }}
       data-paused={paused ? "1" : "0"}
       role="region"
       aria-roledescription="carousel"
@@ -374,6 +376,9 @@ export default function ApertureCarousel({
       onKeyDown={onKey}
       onPointerDown={onDown}
       onPointerUp={onUp}
+      onPointerCancel={() => {
+        down.current = null;
+      }}
     >
       <style>{AP_CSS}</style>
       <div className="ap-layer">

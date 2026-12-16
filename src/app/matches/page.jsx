@@ -1,7 +1,11 @@
 import Image from "next/image";
 import { EditorialPageHero } from "@/components/layout/EditorialPageHero";
 import { SectionTransitionPair } from "@/components/layout/SectionTransition";
+import { MatchColumnsSection } from "@/components/matches/MatchColumnsSection";
+import { MatchStatsMobilePanel } from "@/components/matches/MatchStatsMobilePanel";
+import { NextMatchCorporateSection } from "@/components/matches/NextMatchCorporateSection";
 import { RevealBlock } from "@/components/ui/MotionPrimitives";
+import { PlayerCutoutCollage } from "@/components/ui/PlayerCutoutCollage";
 import { MATCHES_PAGE_DATA } from "@/data/matches";
 
 export const metadata = {
@@ -25,7 +29,7 @@ function LedgerCard({
   rowSurface = "bg-section",
 }) {
   return (
-    <div className={`rounded-[6px] ${cardSurface} p-6 sm:p-8`}>
+    <div className={`rounded-[6px] ${cardSurface} p-4 sm:p-8`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-subheading text-xl font-bold text-heading sm:text-2xl">{title}</h3>
         <span
@@ -35,7 +39,7 @@ function LedgerCard({
         </span>
       </div>
 
-      <div className="mt-5 grid grid-cols-[1fr_4.5rem_4.5rem] gap-3 px-4 py-1.5 font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)_4.25rem_3.5rem] gap-2 px-3 py-1.5 font-subheading text-[11px] font-bold uppercase tracking-[0.08em] text-primary sm:grid-cols-[1fr_4.5rem_4.5rem] sm:gap-3 sm:px-4 sm:tracking-[0.16em]">
         <span>{columns[0]}</span>
         <span className="text-right">{columns[1]}</span>
         <span className="text-right">{columns[2]}</span>
@@ -46,9 +50,9 @@ function LedgerCard({
           {rows.map((entry) => (
             <li
               key={entry.player}
-              className={`grid grid-cols-[1fr_4.5rem_4.5rem] items-center gap-3 rounded-[6px] ${rowSurface} px-4 py-3 font-body text-sm text-heading`}
+              className={`grid grid-cols-[minmax(0,1fr)_4.25rem_3.5rem] items-center gap-2 rounded-[6px] ${rowSurface} px-3 py-2.5 font-body text-sm text-heading sm:grid-cols-[1fr_4.5rem_4.5rem] sm:gap-3 sm:px-4 sm:py-3`}
             >
-              <span className="font-semibold">{entry.player}</span>
+              <span className="min-w-0 break-words font-semibold">{entry.player}</span>
               {renderRowValues(entry)}
             </li>
           ))}
@@ -62,110 +66,123 @@ function LedgerCard({
   );
 }
 
-function FixtureCard({
-  tag,
-  competition,
-  homeTeam,
-  awayTeam,
-  centerValue,
-  centerToneClass,
-  details,
-  cardSurface = "bg-background",
-  tileSurface = "bg-section",
-}) {
+function PastMatchScorecard({ pastGame, splitScore }) {
+  const venue = pastGame?.venue ?? "Chennai Grassroots Complex";
+  const competition = pastGame?.competition ?? "DIVUP5 • Matchday 01";
+  const homeTeam = pastGame?.homeTeam ?? splitScore?.leftLabel ?? "United Thamizhagam FC";
+  const awayTeam = pastGame?.opponent ?? splitScore?.rightLabel ?? "Madras Sporting Club";
+  const homeLogo = pastGame?.homeLogo ?? splitScore?.leftLogo;
+  const awayLogo = pastGame?.opponentLogo ?? splitScore?.rightLogo;
+  const scoreDisplay = pastGame
+    ? `${pastGame.goalsFor} - ${pastGame.goalsAgainst}`
+    : `${splitScore?.leftScore ?? "—"} - ${splitScore?.rightScore ?? "—"}`;
+  const timingDisplay = pastGame?.timing ?? splitScore?.timing ?? "FT";
+
   return (
     <article
-      className={`rounded-[6px] ${cardSurface} p-6 shadow-[0_10px_28px_rgba(34,30,30,0.05)] sm:p-8`}
+      aria-label="Past match scorecard"
+      className="mx-auto flex w-full flex-col justify-between rounded-2xl bg-background px-4 py-5 text-heading shadow-[0_20px_60px_rgba(34, 30, 30,0.08)] sm:min-h-[380px] sm:rounded-[20px] sm:px-12 sm:py-10 lg:w-3/4 lg:min-h-[430px] lg:px-16 lg:py-12"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
-          {tag}
-        </p>
-        <span
-          className={`rounded-[6px] ${tileSurface} px-2.5 py-1 font-subheading text-[11px] font-semibold uppercase tracking-[0.14em] text-text`}
-        >
-          {competition}
-        </span>
-      </div>
+      <style>{`
+        @keyframes matchLogoFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-6px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .match-logo-flow { animation: none !important; }
+        }
+      `}</style>
 
-      <div
-        className={`mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-4 rounded-[6px] ${tileSurface} p-5 sm:p-6`}
-      >
-        <div>
-          <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text">
-            Home
-          </p>
-          <h3 className="mt-1 font-subheading text-lg font-extrabold leading-tight text-heading sm:text-xl">
+      {/* Top Center: Stadium / Venue & Matchweek */}
+      <header className="text-center">
+        <p className="font-subheading text-xs font-bold uppercase tracking-[0.18em] text-heading sm:text-base sm:tracking-[0.22em] lg:text-lg">
+          {venue}
+        </p>
+        <p className="mt-1 font-body text-[11px] font-medium tracking-[0.06em] text-text sm:mt-2 sm:text-sm">
+          {competition}
+        </p>
+      </header>
+
+      {/* Center 3-Column Scoreboard with Flowing Team Logos */}
+      <div className="my-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 py-2 sm:my-auto sm:gap-8 sm:py-6 lg:gap-12">
+        {/* Left: Home Crest + Name + Home Label */}
+        <div className="flex min-w-0 flex-col items-center text-center">
+          <div className="match-logo-flow flex h-11 w-11 items-center justify-center rounded-full bg-section p-1.5 shadow-[0_12px_32px_rgba(34, 30, 30,0.08)] transition-transform duration-500 hover:scale-105 animate-[matchLogoFloat_6s_ease-in-out_infinite] sm:h-28 sm:w-28 sm:p-4 lg:h-36 lg:w-36">
+            {homeLogo ? (
+              <Image
+                src={homeLogo}
+                alt={homeTeam}
+                width={140}
+                height={140}
+                unoptimized
+                className="h-full w-full object-contain drop-shadow-[0_6px_14px_rgba(34, 30, 30,0.12)]"
+              />
+            ) : null}
+          </div>
+          <h3 className="mt-2 w-full break-words font-subheading text-[11px] font-bold leading-tight text-heading sm:mt-4 sm:text-xl lg:text-2xl">
             {homeTeam}
           </h3>
+          <p className="mt-0.5 font-body text-[10px] font-medium text-text sm:mt-1 sm:text-sm">
+            Home
+          </p>
         </div>
 
-        <span
-          className={`px-2 font-sports text-5xl leading-none tracking-wider tabular-nums sm:text-6xl ${centerToneClass}`}
-        >
-          {centerValue}
-        </span>
-
-        <div className="text-right">
-          <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text">
-            Away
+        {/* Center: Large Score + Match Minute/Status */}
+        <div className="flex flex-col items-center justify-center px-1 text-center sm:px-6">
+          <p className="font-heading text-3xl font-extrabold leading-none tracking-tight text-heading tabular-nums sm:text-7xl lg:text-8xl">
+            {scoreDisplay}
           </p>
-          <h3 className="mt-1 font-subheading text-lg font-extrabold leading-tight text-heading sm:text-xl">
+          <p className="mt-1.5 font-subheading text-[11px] font-semibold tracking-[0.12em] text-text sm:mt-4 sm:text-base lg:text-lg">
+            {timingDisplay}
+          </p>
+        </div>
+
+        {/* Right: Away Crest + Name + Away Label */}
+        <div className="flex min-w-0 flex-col items-center text-center">
+          <div className="match-logo-flow flex h-11 w-11 items-center justify-center rounded-full bg-section p-1.5 shadow-[0_12px_32px_rgba(34, 30, 30,0.08)] transition-transform duration-500 hover:scale-105 animate-[matchLogoFloat_6s_ease-in-out_infinite_1.2s] sm:h-28 sm:w-28 sm:p-4 lg:h-36 lg:w-36">
+            {awayLogo ? (
+              <Image
+                src={awayLogo}
+                alt={awayTeam}
+                width={140}
+                height={140}
+                unoptimized
+                className="h-full w-full object-contain drop-shadow-[0_6px_14px_rgba(34, 30, 30,0.12)]"
+              />
+            ) : null}
+          </div>
+          <h3 className="mt-2 w-full break-words font-subheading text-[11px] font-bold leading-tight text-heading sm:mt-4 sm:text-xl lg:text-2xl">
             {awayTeam}
           </h3>
+          <p className="mt-0.5 font-body text-[10px] font-medium text-text sm:mt-1 sm:text-sm">
+            Away
+          </p>
         </div>
       </div>
 
-      <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {details.map((item) => (
-          <div key={item.label} className={`rounded-[6px] ${tileSurface} p-4`}>
-            <dt className="font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
-              {item.label}
-            </dt>
-            <dd className="mt-1.5 font-body text-sm font-medium text-heading">{item.value}</dd>
-          </div>
-        ))}
-      </dl>
+      {/* Bottom: Subtle Match Date & Scorers Summary */}
+      <footer className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center font-body text-[11px] text-text sm:gap-x-6 sm:text-sm">
+        <span>{pastGame?.date ?? "—"}</span>
+        <span aria-hidden="true">&bull;</span>
+        <span>{pastGame?.scorersSummary ?? "Awaiting fixture result"}</span>
+      </footer>
     </article>
   );
 }
 
 export default function MatchesPage() {
-  const { hero, stats, matchTimeline, matchdayNotes, fixtures, upcomingChecklist } =
-    MATCHES_PAGE_DATA;
+  const { hero, stats, fixtures, upcomingChecklist } = MATCHES_PAGE_DATA;
   const { pastGame, nextGame, pastSection, nextSection } = fixtures;
   const { splitScore } = hero;
 
-  const pastGameDetails = [
-    { label: "Date", value: pastGame ? pastGame.date : "—" },
-    { label: "Venue", value: pastGame ? pastGame.venue : "—" },
-    { label: "Goal Scorers", value: pastGame ? pastGame.scorersSummary : "—" },
-    { label: "Cards", value: pastGame ? pastGame.cardsSummary : "—" },
-  ];
-
-  const nextGameDetails = [
-    { label: "Date", value: nextGame ? nextGame.date : "To be announced" },
-    { label: "Venue", value: nextGame ? nextGame.venue : "To be confirmed" },
-    {
-      label: "Competition",
-      value: nextGame ? nextGame.competition : "Pre-season / DIVUP5 Opener",
-    },
-    { label: "Status", value: nextGame ? nextGame.status : "Pending fixture confirmation" },
-  ];
-
   return (
-    <main className="bg-background">
+    <main className="overflow-x-clip bg-background">
       <SectionTransitionPair
         firstSection={
           <EditorialPageHero
             word={hero.word}
             description={hero.description}
             bullets={hero.bullets}
-            splitScore={splitScore}
-            scorePlacement="below"
-            hideWord
-            backgroundNumberAriaLabel={hero.scoreAriaLabel}
-            wordClassName="text-text/80"
           />
         }
         secondSection={
@@ -173,30 +190,20 @@ export default function MatchesPage() {
             {/* Section 2: Dedicated Past Match Result Section */}
             <section
               id="past-match"
-              className="relative overflow-hidden scroll-mt-24 bg-secondary py-20 text-on-primary md:py-28"
+              className="relative overflow-hidden scroll-mt-24 bg-section py-20 text-heading md:py-28"
             >
-              <div className="pointer-events-none absolute inset-0 select-none" aria-hidden="true">
-                <Image
-                  src="/images/matches-lineup-bg.jpg"
-                  alt=""
-                  fill
-                  unoptimized
-                  sizes="100vw"
-                  className="object-cover object-[50%_48%] opacity-48"
-                />
-                <div className="absolute inset-0 bg-linear-to-b from-secondary/88 via-primary/32 to-secondary/92" />
-              </div>
+              <PlayerCutoutCollage variant="flanks" />
 
               <div className="relative z-10 mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
                 <RevealBlock className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                   <div className="max-w-2xl">
-                    <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
+                    <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
                       {pastSection.eyebrow}
                     </p>
-                    <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-on-primary sm:text-5xl">
+                    <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
                       {pastSection.title}
                     </h2>
-                    <p className="mt-4 font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
+                    <p className="mt-4 font-body text-sm leading-relaxed text-text sm:text-base">
                       {pastSection.subtitle}
                     </p>
                   </div>
@@ -206,86 +213,82 @@ export default function MatchesPage() {
                   </span>
                 </RevealBlock>
 
-                <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-                  <RevealBlock delay={0.05} className="lg:col-span-7 text-heading">
-                    <FixtureCard
-                      tag="Past Game"
-                      competition={pastGame ? pastGame.competition : "Pre-Matchday State"}
-                      homeTeam="United Thamizhagam FC"
-                      awayTeam={pastGame ? pastGame.opponent : "—"}
-                      centerValue={pastGame ? pastGame.score : "— : —"}
-                      centerToneClass="text-primary"
-                      details={pastGameDetails}
-                      cardSurface="bg-background"
-                      tileSurface="bg-section"
-                    />
+                <div className="mt-12 space-y-10">
+                  <RevealBlock delay={0.05}>
+                    <PastMatchScorecard pastGame={pastGame} splitScore={splitScore} />
                   </RevealBlock>
 
                   <RevealBlock
                     delay={0.09}
-                    className="rounded-[6px] bg-background p-6 text-heading shadow-[0_10px_28px_rgba(34,30,30,0.05)] sm:p-8 lg:col-span-5"
+                    className="mx-auto w-full rounded-xl bg-gradient-to-b from-background via-background/90 to-transparent p-4 text-heading sm:rounded-[6px] sm:bg-none sm:bg-background sm:p-8 sm:shadow-[0_10px_28px_rgba(34, 30, 30,0.05)] lg:w-3/4"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
+                    <div className="flex items-center justify-between gap-2 sm:flex-wrap sm:gap-3">
+                      <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary sm:text-xs sm:tracking-[0.2em]">
                         Opening Day Outcome
                       </p>
-                      <span className="rounded-[6px] bg-primary px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-on-primary">
+                      <span className="shrink-0 rounded-[6px] bg-primary px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-on-primary">
                         +3 League Pts
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-subheading text-2xl font-extrabold leading-snug text-heading">
+                    <h3 className="mt-3 font-subheading text-lg font-extrabold leading-snug text-heading sm:mt-4 sm:text-2xl">
                       Home win sealed in the 78th minute at Chennai Grassroots Complex.
                     </h3>
-                    <p className="mt-3 font-body text-sm leading-relaxed text-text">
+                    <p className="mt-2 font-body text-xs leading-relaxed text-text sm:mt-3 sm:text-sm">
                       Vikramaditya S. opened the scoring before Madras Sporting Club equalized after
                       halftime, with Roshan Dev curling home the decisive match-winner late in the
                       second half.
                     </p>
 
-                    <div className="mt-6 grid grid-cols-3 gap-3">
-                      <div className="rounded-[6px] bg-section p-4 text-center">
-                        <p className="font-sports text-3xl leading-none tracking-wide text-primary tabular-nums sm:text-4xl">
+                    <div className="mt-4 grid grid-cols-3 gap-2 sm:mt-6 sm:grid-cols-4 sm:gap-3">
+                      <div className="rounded-lg bg-gradient-to-b from-section to-section/30 px-2 py-2.5 text-center sm:rounded-[6px] sm:bg-none sm:bg-section sm:p-4">
+                        <p className="font-sports text-2xl leading-none tracking-wide text-primary tabular-nums sm:text-4xl">
                           {pastGame ? pastGame.goalsFor : "—"}
                         </p>
-                        <p className="mt-1.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading">
+                        <p className="mt-1 font-subheading text-[9px] font-bold uppercase tracking-[0.12em] text-heading sm:mt-1.5 sm:text-[10px] sm:tracking-[0.14em]">
                           Goals For
                         </p>
                       </div>
-                      <div className="rounded-[6px] bg-section p-4 text-center">
-                        <p className="font-sports text-3xl leading-none tracking-wide text-heading tabular-nums sm:text-4xl">
+                      <div className="rounded-lg bg-gradient-to-b from-section to-section/30 px-2 py-2.5 text-center sm:rounded-[6px] sm:bg-none sm:bg-section sm:p-4">
+                        <p className="font-sports text-2xl leading-none tracking-wide text-heading tabular-nums sm:text-4xl">
                           {pastGame ? pastGame.goalsAgainst : "—"}
                         </p>
-                        <p className="mt-1.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading">
+                        <p className="mt-1 font-subheading text-[9px] font-bold uppercase tracking-[0.12em] text-heading sm:mt-1.5 sm:text-[10px] sm:tracking-[0.14em]">
                           Conceded
                         </p>
                       </div>
-                      <div className="rounded-[6px] bg-section p-4 text-center">
-                        <p className="font-sports text-3xl leading-none tracking-wide text-primary tabular-nums sm:text-4xl">
+                      <div className="rounded-lg bg-gradient-to-b from-section to-section/30 px-2 py-2.5 text-center sm:rounded-[6px] sm:bg-none sm:bg-section sm:p-4">
+                        <p className="font-sports text-2xl leading-none tracking-wide text-primary tabular-nums sm:text-4xl">
                           +1
                         </p>
-                        <p className="mt-1.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading">
+                        <p className="mt-1 font-subheading text-[9px] font-bold uppercase tracking-[0.12em] text-heading sm:mt-1.5 sm:text-[10px] sm:tracking-[0.14em]">
                           Goal Diff
                         </p>
                       </div>
-                    </div>
-
-                    <div className="mt-5 rounded-[6px] bg-section p-4">
-                      <p className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-                        Verified Scoring Sequence
-                      </p>
-                      <p className="mt-1.5 font-body text-xs font-semibold text-heading sm:text-sm">
-                        {pastGame ? pastGame.scorersSummary : "Awaiting fixture result"}
-                      </p>
+                      <div className="col-span-3 flex items-center justify-between gap-3 rounded-lg bg-gradient-to-b from-section to-section/30 px-3 py-2.5 text-left sm:col-span-1 sm:block sm:rounded-[6px] sm:bg-none sm:bg-section sm:p-4 sm:text-center">
+                        <span className="shrink-0 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-text sm:hidden">
+                          Cards
+                        </span>
+                        <p className="text-right font-subheading text-[11px] font-bold leading-snug text-heading sm:text-center sm:text-sm">
+                          {pastGame ? pastGame.cardsSummary : "—"}
+                        </p>
+                        <p className="hidden font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-text sm:mt-1.5 sm:block">
+                          Cards
+                        </p>
+                      </div>
                     </div>
                   </RevealBlock>
                 </div>
               </div>
             </section>
 
-            {/* Section 3: Matchday Stats — Asymmetric 12-Column Card Grid */}
-            <section id="match-stats" className="scroll-mt-24 bg-background py-20 md:py-28">
-              <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-16">
+            {/* Section 3: Matchday Stats — Mobile Interactive Ledger + Desktop Asymmetric 12-Column Grid */}
+            <section id="match-stats" className="scroll-mt-24 bg-background py-16 md:py-28">
+              <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)] md:hidden">
+                <MatchStatsMobilePanel stats={stats} />
+              </div>
+
+              <div className="mx-auto hidden w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] md:grid lg:grid-cols-12 lg:gap-16">
                 {/* Left Column: Header + 3 Summary Stat Cards */}
                 <RevealBlock className="lg:col-span-5">
                   <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
@@ -298,13 +301,13 @@ export default function MatchesPage() {
                     {stats.emptyStatus}
                   </p>
 
-                  <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <div className="mt-8 grid grid-cols-3 gap-2.5 sm:gap-4">
                     {stats.summaryFields.map((field) => (
-                      <div key={field.key} className="rounded-[6px] bg-surface p-5 sm:p-6">
-                        <p className="font-sports text-5xl leading-none tracking-wide text-primary tabular-nums sm:text-6xl">
+                      <div key={field.key} className="rounded-[6px] bg-surface p-3.5 sm:p-6">
+                        <p className="font-sports text-3xl leading-none tracking-wide text-primary tabular-nums sm:text-6xl">
                           {formatStatValue(stats.totals[field.key])}
                         </p>
-                        <p className="mt-3 font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-heading">
+                        <p className="mt-2 font-subheading text-[10px] font-bold uppercase tracking-[0.1em] text-heading sm:mt-3 sm:text-[11px] sm:tracking-[0.14em]">
                           {field.label}
                         </p>
                       </div>
@@ -357,315 +360,15 @@ export default function MatchesPage() {
               </div>
             </section>
 
-            {/* Section 4: Key Match Events & Tactical Breakdown */}
-            <section
-              id="match-breakdown"
-              className="scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
-            >
-              <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
-                <RevealBlock className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-                  <div className="max-w-2xl">
-                    <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
-                      {matchTimeline.eyebrow}
-                    </p>
-                    <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-on-primary sm:text-5xl">
-                      {matchTimeline.title}
-                    </h2>
-                    <p className="mt-4 font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
-                      {matchTimeline.subtitle}
-                    </p>
-                  </div>
+            {/* Section 4: Three-Column Matches Record (Lost | Matches | Won) */}
+            <MatchColumnsSection />
 
-                  <span className="inline-flex self-start rounded-[6px] bg-background px-3.5 py-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-primary lg:self-end">
-                    {matchTimeline.matchTag}
-                  </span>
-                </RevealBlock>
-
-                <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-                  {/* Left: Chronological Match Timeline Card */}
-                  <RevealBlock
-                    delay={0.05}
-                    className="rounded-[6px] bg-background p-6 text-heading shadow-[0_10px_28px_rgba(34,30,30,0.05)] sm:p-8 lg:col-span-7"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <h3 className="font-subheading text-xl font-bold text-heading sm:text-2xl">
-                        Match Timeline
-                      </h3>
-                      <span className="rounded-[6px] bg-section px-2.5 py-1 font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
-                        {matchTimeline.events.length} Key Moments
-                      </span>
-                    </div>
-
-                    <ol className="mt-6 space-y-3">
-                      {matchTimeline.events.map((event) => {
-                        const isClubGoal = event.type === "Goal" && event.team === "UTFC";
-
-                        return (
-                          <li
-                            key={`${event.minute}-${event.title}`}
-                            className="grid grid-cols-[4rem_1fr] items-start gap-4 rounded-[6px] bg-section p-4 sm:grid-cols-[4.5rem_1fr] sm:p-5"
-                          >
-                            <div className="flex flex-col items-start gap-2">
-                              <span
-                                className={`inline-flex w-full items-center justify-center rounded-[6px] px-2 py-1.5 font-sports text-2xl leading-none tracking-wide tabular-nums ${
-                                  isClubGoal
-                                    ? "bg-primary text-on-primary"
-                                    : "bg-surface text-heading"
-                                }`}
-                              >
-                                {event.minute}
-                              </span>
-                            </div>
-
-                            <div>
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="rounded-[6px] bg-background px-2 py-0.5 font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-                                  {event.type}
-                                </span>
-                                <span className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-text">
-                                  {event.team}
-                                </span>
-                              </div>
-                              <h4 className="mt-2 font-subheading text-base font-extrabold leading-snug text-heading sm:text-lg">
-                                {event.title}
-                              </h4>
-                              <p className="mt-1.5 font-body text-sm leading-relaxed text-text">
-                                {event.detail}
-                              </p>
-                            </div>
-                          </li>
-                        );
-                      })}
-                    </ol>
-                  </RevealBlock>
-
-                  {/* Right: Tactical Breakdown, Squad Discipline & Venue Notes Cards */}
-                  <RevealBlock delay={0.1} className="space-y-5 text-heading lg:col-span-5">
-                    <div className="rounded-[6px] bg-background p-6 shadow-[0_10px_28px_rgba(34,30,30,0.05)]">
-                      <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                        {matchdayNotes.eyebrow}
-                      </p>
-                      <h3 className="mt-2 font-subheading text-2xl font-extrabold leading-tight text-heading sm:text-3xl">
-                        {matchdayNotes.title}
-                      </h3>
-                      <p className="mt-2 font-body text-sm leading-relaxed text-text">
-                        {matchdayNotes.subtitle}
-                      </p>
-                    </div>
-
-                    {matchdayNotes.items.map((note) => (
-                      <article
-                        key={note.code}
-                        className="rounded-[6px] bg-background p-6 shadow-[0_10px_28px_rgba(34,30,30,0.05)]"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
-                            {note.code} • {note.category}
-                          </span>
-                          <span className="rounded-[6px] bg-surface px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading">
-                            {note.metric}
-                          </span>
-                        </div>
-
-                        <h4 className="mt-3 font-subheading text-xl font-bold leading-snug text-heading">
-                          {note.title}
-                        </h4>
-                        <p className="mt-2 font-body text-sm leading-relaxed text-text">
-                          {note.detail}
-                        </p>
-
-                        <ul className="mt-4 space-y-2 rounded-[6px] bg-section p-4 font-body text-xs leading-relaxed text-heading sm:text-sm">
-                          {note.highlights.map((point) => (
-                            <li key={point} className="flex items-start gap-2.5">
-                              <span className="font-bold text-primary" aria-hidden="true">
-                                +
-                              </span>
-                              <span>{point}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </article>
-                    ))}
-                  </RevealBlock>
-                </div>
-              </div>
-            </section>
-
-            {/* Section 5: Dedicated Next Match Section (Separated Cleanly from Past Match) */}
-            <section
-              id="next-match"
-              className="scroll-mt-24 bg-background pt-20 pb-36 md:pt-28 md:pb-44"
-            >
-              <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
-                <RevealBlock className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-                  <div className="max-w-2xl">
-                    <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                      {nextSection.eyebrow}
-                    </p>
-                    <h2 className="mt-3 font-heading text-4xl font-extrabold leading-tight text-heading sm:text-5xl">
-                      {nextSection.title}
-                    </h2>
-                    <p className="mt-4 font-body text-sm leading-relaxed text-text sm:text-base">
-                      {nextSection.subtitle}
-                    </p>
-                  </div>
-
-                  <span className="inline-flex self-start rounded-[6px] bg-surface px-4 py-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-primary lg:self-end">
-                    {nextSection.badge}
-                  </span>
-                </RevealBlock>
-
-                {/* Featured Next Fixture Card + Matchday Access Briefing */}
-                <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-                  <RevealBlock delay={0.05} className="lg:col-span-7">
-                    <FixtureCard
-                      tag="Next Game"
-                      competition={nextGame ? nextGame.competition : "Post-Trials Schedule"}
-                      homeTeam="United Thamizhagam FC"
-                      awayTeam={nextGame ? nextGame.opponent : "TBD"}
-                      centerValue={nextGame ? nextGame.kickoff : "TBD"}
-                      centerToneClass="text-heading/80"
-                      details={nextGameDetails}
-                      cardSurface="bg-surface"
-                      tileSurface="bg-background"
-                    />
-                  </RevealBlock>
-
-                  <RevealBlock
-                    delay={0.09}
-                    className="rounded-[6px] bg-surface p-6 sm:p-8 lg:col-span-5"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                        {upcomingChecklist.eyebrow}
-                      </p>
-                      <span className="rounded-[6px] bg-background px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
-                        Home Fixture
-                      </span>
-                    </div>
-
-                    <h3 className="mt-4 font-subheading text-2xl font-extrabold leading-snug text-heading">
-                      {upcomingChecklist.title}
-                    </h3>
-                    <p className="mt-3 font-body text-sm leading-relaxed text-text">
-                      {upcomingChecklist.subtitle}
-                    </p>
-
-                    <dl className="mt-6 space-y-3">
-                      <div className="flex items-center justify-between rounded-[6px] bg-background px-4 py-3">
-                        <dt className="font-subheading text-xs font-bold uppercase tracking-[0.14em] text-primary">
-                          Gates Open
-                        </dt>
-                        <dd className="font-body text-sm font-semibold text-heading">15:30 IST</dd>
-                      </div>
-                      <div className="flex items-center justify-between rounded-[6px] bg-background px-4 py-3">
-                        <dt className="font-subheading text-xs font-bold uppercase tracking-[0.14em] text-primary">
-                          Team Warm-Up
-                        </dt>
-                        <dd className="font-body text-sm font-semibold text-heading">15:50 IST</dd>
-                      </div>
-                      <div className="flex items-center justify-between rounded-[6px] bg-background px-4 py-3">
-                        <dt className="font-subheading text-xs font-bold uppercase tracking-[0.14em] text-primary">
-                          Entry Access
-                        </dt>
-                        <dd className="font-body text-sm font-semibold text-heading">South Gate</dd>
-                      </div>
-                    </dl>
-                  </RevealBlock>
-                </div>
-
-                {/* 4-Column Structured Preparation & Checklist Cards */}
-                <RevealBlock delay={0.12} className="mt-12">
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-                    {upcomingChecklist.items.map((item) => (
-                      <article
-                        key={item.step}
-                        className="flex flex-col justify-between rounded-[6px] bg-surface p-6"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-3">
-                            <span className="font-sports text-3xl leading-none tracking-wider text-primary">
-                              {item.step}
-                            </span>
-                            <span className="rounded-[6px] bg-background px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading">
-                              {item.value}
-                            </span>
-                          </div>
-                          <h3 className="mt-4 font-subheading text-lg font-extrabold leading-snug text-heading">
-                            {item.label}
-                          </h3>
-                          <p className="mt-2 font-body text-sm leading-relaxed text-text">
-                            {item.detail}
-                          </p>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                </RevealBlock>
-              </div>
-            </section>
-
-            {/* Sticky Bottom Score Bar — Team Crests Vertically Centered Directly With Score Digits */}
-            <div
-              aria-label="Matchday live or last score bar"
-              className="pointer-events-none sticky bottom-0 z-50 flex w-full items-end justify-center pt-7 pb-3"
-              style={{
-                background:
-                  "linear-gradient(0deg, rgba(251, 247, 246, 0.99) 0%, rgba(251, 247, 246, 0.97) 68%, rgba(251, 247, 246, 0.72) 86%, transparent 100%)",
-              }}
-            >
-              <div className="pointer-events-auto mx-auto inline-grid grid-cols-[auto_minmax(2.5rem,auto)_auto_minmax(2.5rem,auto)_auto] items-center gap-x-2 gap-y-1.5 text-center sm:gap-x-2.5">
-                {/* Row 1 Left: Club Crest Centered Directly With Score Digit */}
-                <div className="row-start-1 mr-2 flex items-center justify-center self-center sm:mr-3">
-                  {splitScore.leftLogo ? (
-                    <Image
-                      src={splitScore.leftLogo}
-                      alt={splitScore.leftLabel}
-                      width={40}
-                      height={40}
-                      unoptimized
-                      className="h-9 w-9 object-contain sm:h-10 sm:w-10"
-                    />
-                  ) : null}
-                </div>
-
-                {/* Row 1: Scores & Hyphen Compactly Grouped on Exact Center Baseline */}
-                <span className="row-start-1 font-heading text-4xl font-extrabold leading-[0.86] tracking-tight text-primary tabular-nums sm:text-5xl">
-                  {splitScore.leftScore}
-                </span>
-                <span className="row-start-1 font-heading text-2xl font-bold leading-[0.86] text-heading/55 sm:text-3xl">
-                  -
-                </span>
-                <span className="row-start-1 font-heading text-4xl font-extrabold leading-[0.86] tracking-tight text-primary tabular-nums sm:text-5xl">
-                  {splitScore.rightScore}
-                </span>
-
-                {/* Row 1 Right: Club Crest Centered Directly With Score Digit */}
-                <div className="row-start-1 ml-2 flex items-center justify-center self-center sm:ml-3">
-                  {splitScore.rightLogo ? (
-                    <Image
-                      src={splitScore.rightLogo}
-                      alt={splitScore.rightLabel}
-                      width={40}
-                      height={40}
-                      unoptimized
-                      className="h-9 w-9 object-contain sm:h-10 sm:w-10"
-                    />
-                  ) : null}
-                </div>
-
-                {/* Row 2: Short Team Labels & Match Timing Aligned Under Scores */}
-                <span className="col-start-2 row-start-2 font-subheading text-[10px] font-extrabold uppercase tracking-[0.16em] text-heading sm:text-[11px]">
-                  {splitScore.leftShort}
-                </span>
-                <span className="col-start-3 row-start-2 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading/75">
-                  {splitScore.timing}
-                </span>
-                <span className="col-start-4 row-start-2 font-subheading text-[10px] font-extrabold uppercase tracking-[0.16em] text-heading sm:text-[11px]">
-                  {splitScore.rightShort}
-                </span>
-              </div>
-            </div>
+            {/* Section 5: Corporate Styled Interactive Next Match Fixture */}
+            <NextMatchCorporateSection
+              nextGame={nextGame}
+              nextSection={nextSection}
+              upcomingChecklist={upcomingChecklist}
+            />
           </div>
         }
       />

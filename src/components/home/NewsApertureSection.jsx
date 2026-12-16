@@ -15,7 +15,7 @@ export function NewsApertureSection() {
   return (
     <section
       aria-label="Latest United Thamizhagam FC news showcase"
-      className="relative z-20 w-full bg-secondary"
+      className="relative z-20 min-h-[100svh] w-full bg-section"
     >
       <ApertureCarousel
         slides={APERTURE_NEWS_SLIDES}

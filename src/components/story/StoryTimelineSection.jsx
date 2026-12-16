@@ -2,7 +2,8 @@
 
 import { ArrowUpRight, X } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { RevealBlock } from "@/components/ui/MotionPrimitives";
 import { JOURNEY_MILESTONES, JOURNEY_TIMELINE_HEADER } from "@/data/journey";
 
@@ -13,6 +14,15 @@ function getEventParagraphs(events) {
 export function StoryTimelineSection() {
   const [selectedYear, setSelectedYear] = useState("ALL");
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
+
+  useEffect(() => {
+    if (!lightboxPhoto) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setLightboxPhoto(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxPhoto]);
 
   const visibleChapters =
     selectedYear === "ALL"
@@ -49,7 +59,7 @@ export function StoryTimelineSection() {
               role="tab"
               aria-selected={selectedYear === "ALL"}
               onClick={() => setSelectedYear("ALL")}
-              className={`cursor-pointer rounded-full px-4 py-2 font-subheading text-xs font-bold uppercase tracking-[0.14em] transition-colors focus:outline-none ${
+              className={`min-h-[44px] cursor-pointer rounded-full px-4 py-2.5 font-subheading text-xs font-bold uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-section ${
                 selectedYear === "ALL"
                   ? "bg-primary text-on-primary"
                   : "bg-surface text-text hover:text-heading"
@@ -67,7 +77,7 @@ export function StoryTimelineSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedYear(yearKey)}
-                  className={`cursor-pointer rounded-full px-4 py-2 font-subheading text-xs font-bold uppercase tracking-[0.14em] tabular-nums transition-colors focus:outline-none ${
+                  className={`min-h-[44px] cursor-pointer rounded-full px-4 py-2.5 font-subheading text-xs font-bold uppercase tracking-[0.14em] tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-section ${
                     active
                       ? "bg-primary text-on-primary"
                       : "bg-surface text-text hover:text-heading"
@@ -101,8 +111,8 @@ export function StoryTimelineSection() {
                       : "lg:order-1 lg:col-span-6"
                   }`}
                 >
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-sports text-6xl leading-none tracking-wide text-primary sm:text-7xl">
+                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                    <span className="font-sports text-5xl leading-none tracking-wide text-primary sm:text-7xl">
                       {chapter.year}
                     </span>
                     <span className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-text">
@@ -124,7 +134,7 @@ export function StoryTimelineSection() {
                     <button
                       type="button"
                       onClick={() => setLightboxPhoto({ ...photo, year: chapter.year })}
-                      className="mt-6 inline-flex cursor-pointer items-center gap-1.5 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80 focus:outline-none"
+                      className="mt-6 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-md py-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-section"
                     >
                       <span>View Chapter Frame</span>
                       <ArrowUpRight size={14} aria-hidden="true" />
@@ -145,7 +155,7 @@ export function StoryTimelineSection() {
                       type="button"
                       onClick={() => setLightboxPhoto({ ...photo, year: chapter.year })}
                       aria-label={`Inspect ${chapter.year} photograph`}
-                      className="group relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-xl shadow-[0_18px_45px_rgba(34,30,30,0.12)] focus:outline-none"
+                      className="group relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-xl shadow-[0_18px_45px_rgba(34, 30, 30,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-section"
                     >
                       <Image
                         src={photo.src}
@@ -164,43 +174,46 @@ export function StoryTimelineSection() {
       </div>
 
       {/* Lightbox Preview */}
-      {lightboxPhoto ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Chapter ${lightboxPhoto.year} photograph`}
-          className="fixed inset-0 z-[400] flex items-center justify-center bg-secondary/85 p-6 backdrop-blur-sm"
-          onClick={() => setLightboxPhoto(null)}
-        >
-          <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-xl bg-background shadow-2xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between px-5 py-3.5">
-              <p className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-heading">
-                Chapter {lightboxPhoto.year} &mdash; {lightboxPhoto.alt}
-              </p>
-              <button
-                type="button"
-                onClick={() => setLightboxPhoto(null)}
-                aria-label="Close photograph viewer"
-                className="cursor-pointer p-1 text-text transition-colors hover:text-primary focus:outline-none"
+      {lightboxPhoto && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Chapter ${lightboxPhoto.year} photograph`}
+              className="fixed inset-0 z-[400] flex items-center justify-center bg-secondary/85 p-3 backdrop-blur-sm sm:p-6"
+              onClick={() => setLightboxPhoto(null)}
+            >
+              <div
+                className="relative flex max-h-[90svh] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-background shadow-2xl"
+                onClick={(event) => event.stopPropagation()}
               >
-                <X size={18} aria-hidden="true" />
-              </button>
-            </div>
-            <div className="relative aspect-[16/10] w-full">
-              <Image
-                src={lightboxPhoto.src}
-                alt={lightboxPhoto.alt}
-                fill
-                sizes="90vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      ) : null}
+                <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-3.5">
+                  <p className="min-w-0 flex-1 line-clamp-2 font-heading text-xs font-bold uppercase tracking-[0.14em] text-heading sm:text-sm">
+                    Chapter {lightboxPhoto.year} &mdash; {lightboxPhoto.alt}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxPhoto(null)}
+                    aria-label="Close photograph viewer"
+                    className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-text transition-colors hover:text-maroon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                  >
+                    <X size={18} aria-hidden="true" />
+                  </button>
+                </div>
+                <div className="relative aspect-[16/10] w-full min-h-0 shrink">
+                  <Image
+                    src={lightboxPhoto.src}
+                    alt={lightboxPhoto.alt}
+                    fill
+                    sizes="90vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </section>
   );
 }

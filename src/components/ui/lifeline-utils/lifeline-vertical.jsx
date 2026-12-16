@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Film, Image as ImageIcon } from "lucide-react";
+import { Film, Image as ImageIcon, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   getLifelineEventEffect,
@@ -17,8 +17,8 @@ import { getMarkerHeight, hasMarkerContent } from "./lifeline-utils";
 import { useLifelineIntro } from "./use-lifeline-intro";
 import { useLifelineVerticalScroll } from "./use-lifeline-vertical-scroll";
 
-const GRID_CLASS = "grid grid-cols-[2.5rem_1rem_1fr] gap-x-3";
-const RAIL_LEFT = "calc(2.5rem + 0.75rem + 0.5rem)";
+const GRID_CLASS = "grid grid-cols-[3.5rem_1rem_1fr] gap-x-3";
+const RAIL_LEFT = "calc(3.5rem + 0.75rem + 0.5rem)";
 const MAX_ARMED_ENTRIES = 80;
 
 function deterministicVerticalTilt(index, total) {
@@ -60,52 +60,84 @@ function LifelineVerticalEvent({ event }) {
     if (!image || lightboxStart) return;
     const probe = new window.Image();
     probe.src = image.src;
-    const open = () => {
-      if (probe.naturalWidth > 0) {
-        aspectRef.current = probe.naturalHeight / probe.naturalWidth;
-      }
-      setLightboxStart(measureText());
-    };
-    if (probe.complete) {
-      open();
-    } else {
-      probe.onload = open;
-      probe.onerror = open;
+    if (probe.complete && probe.naturalWidth > 0) {
+      aspectRef.current = probe.naturalHeight / probe.naturalWidth;
+    }
+    setLightboxStart(measureText());
+  };
+
+  const triggerEffect = () => {
+    if (effect && fireworks) {
+      fireworks.launch(effect);
     }
   };
 
+  const hasEffect = Boolean(effect && fireworks);
+
   return (
     <>
-      <p
-        ref={textRef}
-        className={cn(
-          "max-w-[18rem] text-left text-[14px] leading-[1.55] tracking-[-0.01em] text-text",
-          (image || effect) && "cursor-pointer",
-        )}
-        onClick={
-          image ? openMedia : effect && fireworks ? () => fireworks.launch(effect) : undefined
-        }
-      >
-        <LifelineEventText event={event} />
-        {image && (
+      {image ? (
+        <div className="flex flex-col items-start gap-1">
+          <button
+            ref={textRef}
+            type="button"
+            onClick={openMedia}
+            className="block min-h-[44px] max-w-[18rem] cursor-pointer rounded-md py-2 text-left text-[14px] leading-[1.55] tracking-[-0.01em] text-text transition-colors hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+          >
+            <LifelineEventText event={event} />
+            <span className="whitespace-nowrap">
+              {" "}
+              {image.video ? (
+                <Film
+                  className="ml-0.5 inline-block h-3.5 w-3.5 -translate-y-px text-primary/75 transition-colors duration-300"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              ) : (
+                <ImageIcon
+                  className="ml-0.5 inline-block h-3.5 w-3.5 -translate-y-px text-primary/75 transition-colors duration-300"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              )}
+            </span>
+          </button>
+          {hasEffect && (
+            <button
+              type="button"
+              onClick={triggerEffect}
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full bg-section px-3 py-1.5 text-xs font-semibold text-maroon transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            >
+              <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <span>Celebrate milestone</span>
+            </button>
+          )}
+        </div>
+      ) : hasEffect ? (
+        <button
+          ref={textRef}
+          type="button"
+          onClick={triggerEffect}
+          className="block min-h-[44px] max-w-[18rem] cursor-pointer rounded-md py-2 text-left text-[14px] leading-[1.55] tracking-[-0.01em] text-text transition-colors hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+        >
+          <LifelineEventText event={event} />
           <span className="whitespace-nowrap">
             {" "}
-            {image.video ? (
-              <Film
-                className="ml-0.5 inline-block h-3 w-3 -translate-y-px text-primary/75 transition-colors duration-300"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-            ) : (
-              <ImageIcon
-                className="ml-0.5 inline-block h-3 w-3 -translate-y-px text-primary/75 transition-colors duration-300"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-            )}
+            <Sparkles
+              className="ml-0.5 inline-block h-3.5 w-3.5 -translate-y-px text-maroon transition-colors duration-300"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
           </span>
-        )}
-      </p>
+        </button>
+      ) : (
+        <p
+          ref={textRef}
+          className="max-w-[18rem] text-left text-[14px] leading-[1.55] tracking-[-0.01em] text-text"
+        >
+          <LifelineEventText event={event} />
+        </p>
+      )}
       {lightboxStart && image && (
         <LifelineLightbox
           photo={image}
@@ -153,7 +185,7 @@ const LifelineVerticalEntry = forwardRef(function LifelineVerticalEntry(
         }}
       >
         <div className={`${GRID_CLASS} items-center`}>
-          <p className="text-right text-[11px] font-medium leading-4 tabular-nums text-primary/80 transition-colors duration-300">
+          <p className="whitespace-nowrap text-right text-xs font-medium leading-4 tabular-nums text-primary/80 transition-colors duration-300">
             {age}
           </p>
 
@@ -161,7 +193,7 @@ const LifelineVerticalEntry = forwardRef(function LifelineVerticalEntry(
             <RailTick />
           </div>
 
-          <p className="whitespace-nowrap text-[15px] font-medium leading-5 tabular-nums text-heading transition-colors duration-300">
+          <p className="min-w-0 break-words text-[15px] font-medium leading-5 tabular-nums text-heading transition-colors duration-300">
             {marker.label ?? marker.year}
           </p>
         </div>
@@ -172,7 +204,7 @@ const LifelineVerticalEntry = forwardRef(function LifelineVerticalEntry(
             <div aria-hidden="true" />
             <div className="min-w-0 text-text transition-colors duration-300">
               {marker.badges && marker.badges.length > 0 && (
-                <div className="mb-3 flex items-center justify-start gap-2">
+                <div className="mb-3 flex flex-wrap items-center justify-start gap-2">
                   {marker.badges.map((badge) => (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -194,14 +226,14 @@ const LifelineVerticalEntry = forwardRef(function LifelineVerticalEntry(
               )}
 
               {photos.length > 0 && (
-                <div className="mt-6 flex flex-wrap items-start">
+                <div className="mt-6 flex flex-wrap items-start gap-4">
                   {photos.map((photo, index) => (
                     <LifelinePhotoCard
                       key={`${photo.src}-${index}`}
                       photo={photo}
                       rotate={photo.rotate ?? deterministicVerticalTilt(index, photos.length)}
-                      width={160}
-                      className={cn("relative", index > 0 && "-ml-8 mt-6")}
+                      disableDrag
+                      className="relative w-[132px] sm:w-[160px]"
                     />
                   ))}
                 </div>
@@ -326,18 +358,15 @@ export function LifelineVertical({ markers, birthYear, title = "Lifeline", mode 
     <article
       ref={sectionRef}
       aria-label={title}
-      className={cn(
-        "relative select-none px-6 pb-10 pt-4 [&_a]:cursor-pointer",
-        !isLayoutReady && "invisible",
-      )}
+      className="relative select-none px-4 pb-10 pt-4 sm:px-6 [&_a]:cursor-pointer"
       style={showIntro ? introStyle : undefined}
     >
       <div className={cn(`${GRID_CLASS} mb-6 items-end`, showIntro && "lifeline-labels-intro")}>
-        <p className="text-right text-[11px] font-medium uppercase leading-4 tracking-[0.08em] text-primary/80 transition-colors duration-300">
+        <p className="text-right text-xs font-medium uppercase leading-4 tracking-[0.08em] text-primary/80 transition-colors duration-300">
           Age
         </p>
         <div aria-hidden="true" />
-        <p className="text-[11px] font-medium uppercase leading-5 tracking-[0.08em] text-primary/80 transition-colors duration-300">
+        <p className="text-xs font-medium uppercase leading-5 tracking-[0.08em] text-primary/80 transition-colors duration-300">
           Years
         </p>
       </div>

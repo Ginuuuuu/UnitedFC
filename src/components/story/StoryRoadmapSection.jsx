@@ -141,109 +141,235 @@ export function StoryRoadmapSection({
 
     const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 769px)", () => {
-      const ctx = gsap.context(() => {
-        const pathLength = pathActive.getTotalLength();
-        gsap.set(pathActive, {
-          strokeDasharray: pathLength,
-          strokeDashoffset: pathLength,
-        });
+    mm.add(
+      {
+        isDesktop: "(min-width: 768px)",
+        isMobile: "(max-width: 767.98px)",
+      },
+      (context) => {
+        const { isMobile } = context.conditions;
 
-        gsap.set(intro, { autoAlpha: 1, y: 0, scale: 1 });
-        gsap.set(viewport, { autoAlpha: 0, scale: 0.98 });
+        const ctx = gsap.context(() => {
+          const pathLength = pathActive.getTotalLength();
+          gsap.set(pathActive, {
+            strokeDasharray: pathLength,
+            strokeDashoffset: pathLength,
+          });
 
-        STEPPED_MILESTONES.forEach((m) => {
-          if (m.isInitialVisible) {
-            gsap.set(`.text-${m.id}`, { autoAlpha: 1, y: 0 });
-            gsap.set(`.dot-${m.id}`, { scale: 1 });
-            gsap.set(`.stem-${m.id}`, { scaleX: 1, scaleY: 1 });
-          } else {
-            gsap.set(`.text-${m.id}`, {
-              autoAlpha: 0,
-              y: m.stemDirection === "up" ? -16 : 16,
-            });
-            gsap.set(`.dot-${m.id}`, { scale: 0 });
-            if (m.stemDirection === "up" || m.stemDirection === "down") {
-              gsap.set(`.stem-${m.id}`, { scaleY: 0 });
+          gsap.set(intro, { autoAlpha: 1, y: 0, scale: 1 });
+          gsap.set(viewport, { autoAlpha: 0, scale: 0.98 });
+
+          STEPPED_MILESTONES.forEach((m) => {
+            if (m.isInitialVisible) {
+              gsap.set(`.text-${m.id}`, { autoAlpha: 1, y: 0 });
+              gsap.set(`.dot-${m.id}`, { scale: 1 });
+              gsap.set(`.stem-${m.id}`, { scaleX: 1, scaleY: 1 });
             } else {
-              gsap.set(`.stem-${m.id}`, { scaleX: 0 });
+              gsap.set(`.text-${m.id}`, {
+                autoAlpha: 0,
+                y: m.stemDirection === "up" ? -16 : 16,
+              });
+              gsap.set(`.dot-${m.id}`, { scale: 0 });
+              if (m.stemDirection === "up" || m.stemDirection === "down") {
+                gsap.set(`.stem-${m.id}`, { scaleY: 0 });
+              } else {
+                gsap.set(`.stem-${m.id}`, { scaleX: 0 });
+              }
             }
+          });
+
+          const masterTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: "bottom bottom",
+              pin: stickyStage,
+              anticipatePin: 1,
+              scrub: 0.4,
+              invalidateOnRefresh: true,
+            },
+            defaults: { ease: "none" },
+          });
+
+          if (!isMobile) {
+            gsap.set(world, { x: 0, y: 0, scale: 1, transformOrigin: "0 0" });
+
+            masterTl
+              .to(intro, {
+                autoAlpha: 0,
+                y: -30,
+                duration: 1.2,
+                ease: "power1.inOut",
+              })
+              .to(
+                viewport,
+                {
+                  autoAlpha: 1,
+                  scale: 1,
+                  duration: 1.2,
+                  ease: "power1.out",
+                },
+                "<0.1",
+              )
+              .to(
+                pathActive,
+                {
+                  strokeDashoffset: pathLength * 0.74,
+                  duration: 1.2,
+                },
+                "<",
+              )
+              .to(world, { x: -650, y: 0, duration: 3.5 })
+              .to(pathActive, { strokeDashoffset: pathLength * 0.54, duration: 3.5 }, "<")
+              .to(".dot-m-2012", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<2.2")
+              .to(".stem-m-2012", { scaleY: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
+              .to(
+                ".text-m-2012",
+                { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" },
+                "<0.1",
+              )
+              .to(world, { x: -650, y: -420, duration: 3.5 })
+              .to(pathActive, { strokeDashoffset: pathLength * 0.34, duration: 3.5 }, "<")
+              .to(".dot-m-2018", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<1.0")
+              .to(".stem-m-2018", { scaleX: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
+              .to(
+                ".text-m-2018",
+                { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" },
+                "<0.1",
+              )
+              .to(".dot-m-2022", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<1.4")
+              .to(".stem-m-2022", { scaleX: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
+              .to(
+                ".text-m-2022",
+                { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" },
+                "<0.1",
+              )
+              .to(world, { x: -1580, y: -480, duration: 4.5 })
+              .to(pathActive, { strokeDashoffset: 0, duration: 4.5 }, "<")
+              .to(".dot-m-2026", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<1.4")
+              .to(".stem-m-2026", { scaleY: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
+              .to(
+                ".text-m-2026",
+                { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" },
+                "<0.1",
+              )
+              .to(".dot-m-2047", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<1.6")
+              .to(".stem-m-2047", { scaleY: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
+              .to(
+                ".text-m-2047",
+                { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" },
+                "<0.1",
+              )
+              .to({}, { duration: 2.2 });
+          } else {
+            const vw = viewport.clientWidth || window.innerWidth || 360;
+            const vh = viewport.clientHeight || window.innerHeight || 760;
+            const s = Math.min(0.75, Math.max(0.47, vw / 700));
+            const pan = (vx, vy, centerFactor = 0.5) => ({
+              x: vw * centerFactor - vx * s,
+              y: vh * 0.53 - vy * s,
+            });
+
+            const pLead = pan(220, 420);
+            const pSpark = pan(560, 420);
+            const pCrest = pan(1220, 420);
+            const pTrials = pan(1210, 620);
+            const pClosed = pan(1195, 760);
+            const pDivup = pan(1840, 880);
+            const pHorizon = pan(2260, 880);
+
+            gsap.set(world, { ...pLead, scale: s, transformOrigin: "0 0" });
+
+            masterTl
+              .to(intro, {
+                autoAlpha: 0,
+                y: -24,
+                duration: 1.0,
+                ease: "power1.inOut",
+              })
+              .to(
+                viewport,
+                {
+                  autoAlpha: 1,
+                  scale: 1,
+                  duration: 1.0,
+                  ease: "power1.out",
+                },
+                "<0.1",
+              )
+              .to(
+                pathActive,
+                {
+                  strokeDashoffset: pathLength * 0.78,
+                  duration: 1.0,
+                },
+                "<",
+              )
+              .to(world, { ...pSpark, duration: 1.8 })
+              .to(pathActive, { strokeDashoffset: pathLength * 0.66, duration: 1.8 }, "<")
+              .to(world, { ...pCrest, duration: 2.4 })
+              .to(pathActive, { strokeDashoffset: pathLength * 0.54, duration: 2.4 }, "<")
+              .to(".dot-m-2012", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<1.2")
+              .to(".stem-m-2012", { scaleY: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
+              .to(
+                ".text-m-2012",
+                { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" },
+                "<0.1",
+              )
+              .to(world, { ...pTrials, duration: 2.2 })
+              .to(pathActive, { strokeDashoffset: pathLength * 0.42, duration: 2.2 }, "<")
+              .to(".dot-m-2018", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<0.9")
+              .to(".stem-m-2018", { scaleX: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
+              .to(
+                ".text-m-2018",
+                { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" },
+                "<0.1",
+              )
+              .to(world, { ...pClosed, duration: 2.0 })
+              .to(pathActive, { strokeDashoffset: pathLength * 0.34, duration: 2.0 }, "<")
+              .to(".dot-m-2022", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<0.9")
+              .to(".stem-m-2022", { scaleX: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
+              .to(
+                ".text-m-2022",
+                { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" },
+                "<0.1",
+              )
+              .to(world, { ...pDivup, duration: 2.6 })
+              .to(pathActive, { strokeDashoffset: pathLength * 0.16, duration: 2.6 }, "<")
+              .to(".dot-m-2026", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<1.1")
+              .to(".stem-m-2026", { scaleY: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
+              .to(
+                ".text-m-2026",
+                { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" },
+                "<0.1",
+              )
+              .to(world, { ...pHorizon, duration: 2.4 })
+              .to(pathActive, { strokeDashoffset: 0, duration: 2.4 }, "<")
+              .to(".dot-m-2047", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<1.0")
+              .to(".stem-m-2047", { scaleY: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
+              .to(
+                ".text-m-2047",
+                { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" },
+                "<0.1",
+              )
+              .to({}, { duration: 1.8 });
           }
-        });
+        }, section);
 
-        const masterTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "bottom bottom",
-            pin: stickyStage,
-            anticipatePin: 1,
-            scrub: 0.4,
-            invalidateOnRefresh: true,
-          },
-          defaults: { ease: "none" },
-        });
+        const handleResize = () => {
+          ScrollTrigger.refresh();
+        };
 
-        masterTl
-          .to(intro, {
-            autoAlpha: 0,
-            y: -30,
-            duration: 1.2,
-            ease: "power1.inOut",
-          })
-          .to(
-            viewport,
-            {
-              autoAlpha: 1,
-              scale: 1,
-              duration: 1.2,
-              ease: "power1.out",
-            },
-            "<0.1",
-          )
-          .to(
-            pathActive,
-            {
-              strokeDashoffset: pathLength * 0.74,
-              duration: 1.2,
-            },
-            "<",
-          )
-          .to(world, { x: -650, y: 0, duration: 3.5 })
-          .to(pathActive, { strokeDashoffset: pathLength * 0.54, duration: 3.5 }, "<")
-          .to(".dot-m-2012", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<2.2")
-          .to(".stem-m-2012", { scaleY: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
-          .to(".text-m-2012", { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" }, "<0.1")
-          .to(world, { x: -650, y: -420, duration: 3.5 })
-          .to(pathActive, { strokeDashoffset: pathLength * 0.34, duration: 3.5 }, "<")
-          .to(".dot-m-2018", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<1.0")
-          .to(".stem-m-2018", { scaleX: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
-          .to(".text-m-2018", { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" }, "<0.1")
-          .to(".dot-m-2022", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<1.4")
-          .to(".stem-m-2022", { scaleX: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
-          .to(".text-m-2022", { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" }, "<0.1")
-          .to(world, { x: -1580, y: -480, duration: 4.5 })
-          .to(pathActive, { strokeDashoffset: 0, duration: 4.5 }, "<")
-          .to(".dot-m-2026", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<1.4")
-          .to(".stem-m-2026", { scaleY: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
-          .to(".text-m-2026", { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" }, "<0.1")
-          .to(".dot-m-2047", { scale: 1, duration: 0.35, ease: "back.out(2)" }, "<1.6")
-          .to(".stem-m-2047", { scaleY: 1, duration: 0.35, ease: "power1.out" }, "<0.05")
-          .to(".text-m-2047", { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" }, "<0.1")
-          .to({}, { duration: 2.2 });
-      }, section);
+        window.addEventListener("resize", handleResize);
 
-      return () => ctx.revert();
-    });
-
-    const handleResize = () => {
-      ScrollTrigger.refresh();
-    };
-
-    window.addEventListener("resize", handleResize);
+        return () => {
+          window.removeEventListener("resize", handleResize);
+          ctx.revert();
+        };
+      },
+    );
 
     return () => {
-      window.removeEventListener("resize", handleResize);
       mm.revert();
     };
   }, []);
@@ -278,7 +404,7 @@ export function StoryRoadmapSection({
             <div className={styles.leadCard}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={imageUrl} alt={imageAlt} draggable={false} className={styles.leadImg} />
-              <div className={styles.leadOverlay} aria-hidden="true">
+              <div className={styles.leadOverlay}>
                 <span className={styles.leadPill}>DAY 01 ONWARD • UNITED THAMIZHAGAM FC</span>
                 <div>
                   <div className={styles.leadKicker}>THE MISSION</div>
@@ -337,48 +463,6 @@ export function StoryRoadmapSection({
               );
             })}
           </div>
-        </div>
-      </div>
-
-      {/* Mobile Vertical Timeline Stage */}
-      <div className={styles.mobileTimelineStage}>
-        <div className={styles.mobileIntro}>
-          <h2 className={styles.mobileTitle}>{introTitle}</h2>
-          <div className={styles.mobileArrow} aria-hidden="true">
-            ↓
-          </div>
-        </div>
-
-        <div className={styles.mobileLeadCard}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={imageUrl} alt={imageAlt} draggable={false} className={styles.mobileLeadImg} />
-          <div className={styles.mobileLeadOverlay}>
-            <span className={styles.mobileLeadPill}>DAY 01 ONWARD • UNITED THAMIZHAGAM FC</span>
-            <div>
-              <div className={styles.mobileLeadKicker}>THE MISSION</div>
-              <div className={styles.mobileLeadHeadline}>
-                Built in Answer to &ldquo;No Football Culture&rdquo;
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.mobileTimelineList}>
-          <div className={styles.mobileVerticalLine} aria-hidden="true" />
-          {STEPPED_MILESTONES.map((m) => (
-            <div key={m.id} className={styles.mobileMilestoneItem}>
-              <div className={styles.mobileMarkerDot} aria-hidden="true" />
-              <div className={styles.mobileCardContent}>
-                <div className={styles.mobileCardMeta}>
-                  <span className={styles.mobileYear}>{m.year}</span>
-                  <span className={styles.mobileMonth}>{m.month}</span>
-                </div>
-                <h3 className={styles.mobileMilestoneTitle}>{m.title}</h3>
-                <div className={styles.mobileSlangQuote}>{m.slangQuote}</div>
-                <p className={styles.mobileMilestoneDesc}>{m.content}</p>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

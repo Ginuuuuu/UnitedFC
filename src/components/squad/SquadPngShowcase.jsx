@@ -48,7 +48,7 @@ export function SquadPngShowcase() {
         </div>
 
         {/* 16-Player Gradient-Edge PNG Cutout Grid — Minimal Captions */}
-        <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-4 sm:gap-x-6 sm:gap-y-10">
           {players.map((player) => (
             <Link
               key={player.id}
@@ -63,7 +63,7 @@ export function SquadPngShowcase() {
               <div className="relative aspect-[4/5] w-full shrink-0">
                 <div
                   className={cn(
-                    "absolute inset-x-2 bottom-0 top-3 origin-bottom",
+                    "absolute inset-x-1 bottom-0 top-3 origin-bottom sm:inset-x-2",
                     !prefersReducedMotion &&
                       "transition-transform duration-500 ease-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04]",
                   )}
@@ -75,7 +75,7 @@ export function SquadPngShowcase() {
                       alt={`${player.fullName} — #${player.number} ${player.role}`}
                       fill
                       unoptimized
-                      sizes="(max-width: 640px) 44vw, (max-width: 1024px) 28vw, 22vw"
+                      sizes="(max-width: 640px) 46vw, 22vw"
                       className="object-contain object-bottom"
                     />
                   ) : null}
@@ -83,10 +83,10 @@ export function SquadPngShowcase() {
               </div>
 
               <div className="mt-3 flex flex-wrap items-baseline justify-center gap-x-2 gap-y-0.5">
-                <span className="font-sports text-xl leading-none tracking-wider text-primary sm:text-2xl">
+                <span className="font-sports text-lg leading-none tracking-wider text-primary sm:text-2xl">
                   #{player.number}
                 </span>
-                <span className="font-subheading text-base font-extrabold leading-tight tracking-tight text-heading transition-colors group-hover:text-primary group-focus-visible:text-primary sm:text-lg">
+                <span className="font-subheading text-sm font-extrabold leading-tight tracking-tight text-heading transition-colors group-hover:text-maroon group-focus-visible:text-maroon sm:text-lg">
                   {player.fullName}
                 </span>
               </div>

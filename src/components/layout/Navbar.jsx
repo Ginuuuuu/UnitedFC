@@ -44,6 +44,9 @@ export function Navbar({ items = mainNavigation }) {
       return undefined;
     }
 
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleClickOutside = (event) => {
       if (
         navRef.current &&
@@ -54,8 +57,11 @@ export function Navbar({ items = mainNavigation }) {
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("pointerdown", handleClickOutside);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("pointerdown", handleClickOutside);
+    };
   }, [mobileMenuOpen]);
 
   const toggleMobileMenu = () => {
@@ -75,7 +81,10 @@ export function Navbar({ items = mainNavigation }) {
       };
 
   return (
-    <header className={`${styles.navbarWrapper} hero-original-typography`} ref={navRef}>
+    <header
+      className={`${styles.navbarWrapper} ${mobileMenuOpen ? styles.navbarWrapperOpen : ""} hero-original-typography`}
+      ref={navRef}
+    >
       <motion.nav
         className={styles.island}
         data-site-nav-inner=""

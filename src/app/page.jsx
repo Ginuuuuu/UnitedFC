@@ -1,13 +1,12 @@
 import {
   ClubVoicesSection,
   HeroSection,
+  HomePathwaySquadStage,
   JourneySection,
   NewsApertureSection,
   ProductsSection,
   QuoteBannerSection,
   SponsorMarqueeSection,
-  SquadShowcaseSection,
-  StatsSection,
 } from "@/components/home";
 
 export const metadata = {
@@ -18,13 +17,12 @@ export const metadata = {
 
 export default function HomePage() {
   return (
-    <main className="bg-background">
+    <main className="overflow-x-clip bg-background">
       <HeroSection />
       <NewsApertureSection />
       <ProductsSection />
       <QuoteBannerSection />
-      <StatsSection />
-      <SquadShowcaseSection />
+      <HomePathwaySquadStage />
       <ClubVoicesSection />
       <JourneySection />
       <SponsorMarqueeSection />

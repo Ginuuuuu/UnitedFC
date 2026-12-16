@@ -1,5 +1,6 @@
 "use client";
 
+import { X } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
@@ -58,10 +59,19 @@ function computeTarget(start) {
 }
 
 export function LifelineLightbox({ photo, rotate, start, getHome, onClosed }) {
-  const [target] = useState(() => computeTarget(start));
+  const [target, setTarget] = useState(() => computeTarget(start));
   const { left, top, width, height } = target;
 
+  useEffect(() => {
+    const onResize = () => {
+      setTarget(computeTarget(start));
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [start]);
+
   const figureRef = useRef(null);
+  const openedAtRef = useRef(0);
   const [reduceMotion] = useState(
     () =>
       typeof window !== "undefined" &&
@@ -90,6 +100,7 @@ export function LifelineLightbox({ photo, rotate, start, getHome, onClosed }) {
   }, [reduceMotion]);
 
   useLayoutEffect(() => {
+    openedAtRef.current = performance.now();
     if (reduceMotion) return;
     let inner = 0;
     const outer = requestAnimationFrame(() => {
@@ -113,37 +124,26 @@ export function LifelineLightbox({ photo, rotate, start, getHome, onClosed }) {
     return () => root.removeEventListener("touchmove", block);
   }, []);
 
-  useEffect(() => {
-    const swallow = (event) => {
-      event.stopPropagation();
-      event.preventDefault();
-    };
-    window.addEventListener("click", swallow, { capture: true, once: true });
-    const timeout = window.setTimeout(() => {
-      window.removeEventListener("click", swallow, { capture: true });
-    }, 500);
-    return () => {
-      window.clearTimeout(timeout);
-      window.removeEventListener("click", swallow, { capture: true });
-    };
-  }, []);
-
-  const dismiss = useCallback(() => {
-    if (closing.current) return;
-    closing.current = true;
-    if (reduceMotion) {
-      onClosed();
-      return;
-    }
-    setSettled(false);
-    setEntered(false);
-    setTransform(toTransform(getHome() ?? start));
-    window.setTimeout(onClosed, OPEN_MS + 120);
-  }, [reduceMotion, onClosed, toTransform, getHome, start]);
+  const dismiss = useCallback(
+    (force = false) => {
+      if (closing.current) return;
+      if (!force && performance.now() - openedAtRef.current < 80) return;
+      closing.current = true;
+      if (reduceMotion) {
+        onClosed();
+        return;
+      }
+      setSettled(false);
+      setEntered(false);
+      setTransform(toTransform(getHome() ?? start));
+      window.setTimeout(onClosed, OPEN_MS + 120);
+    },
+    [reduceMotion, onClosed, toTransform, getHome, start],
+  );
 
   useEffect(() => {
     const onKeyDown = (event) => {
-      if (event.key === "Escape") dismiss();
+      if (event.key === "Escape") dismiss(true);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -167,8 +167,16 @@ export function LifelineLightbox({ photo, rotate, start, getHome, onClosed }) {
           entered ? "opacity-100" : "opacity-0",
         )}
         style={{ transitionDuration: `${OPEN_MS}ms` }}
-        onClick={dismiss}
+        onClick={() => dismiss(false)}
       />
+      <button
+        type="button"
+        onClick={() => dismiss(true)}
+        aria-label="Close media viewer"
+        className="fixed top-4 right-4 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-charcoal text-on-primary shadow-lg transition-colors hover:bg-maroon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2"
+      >
+        <X size={20} aria-hidden="true" />
+      </button>
       <figure
         ref={figureRef}
         className="absolute cursor-zoom-out overflow-hidden rounded-xl shadow-2xl"
@@ -182,7 +190,7 @@ export function LifelineLightbox({ photo, rotate, start, getHome, onClosed }) {
           transition: reduceMotion ? undefined : `transform ${OPEN_MS}ms ${EASE}`,
           willChange: "transform",
         }}
-        onClick={dismiss}
+        onClick={() => dismiss(false)}
         onTransitionEnd={(event) => {
           if (event.propertyName !== "transform") return;
           if (closing.current) onClosed();

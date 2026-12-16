@@ -22,6 +22,7 @@ export function LifelinePhotoCard({
   photo,
   rotate,
   width,
+  disableDrag = false,
   className,
   style,
   animateIntro = false,
@@ -38,10 +39,27 @@ export function LifelinePhotoCard({
     baseX: 0,
     baseY: 0,
     moved: false,
+    capturing: false,
+    handledByPointerUp: false,
     slop: CLICK_SLOP,
   });
 
   const onPointerDown = (event) => {
+    drag.current.handledByPointerUp = false;
+    if (disableDrag || event.pointerType === "touch") {
+      drag.current = {
+        startX: event.clientX,
+        startY: event.clientY,
+        baseX: offset.x,
+        baseY: offset.y,
+        moved: false,
+        capturing: false,
+        handledByPointerUp: false,
+        slop: TOUCH_CLICK_SLOP,
+      };
+      return;
+    }
+
     event.stopPropagation();
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -51,13 +69,15 @@ export function LifelinePhotoCard({
       baseX: offset.x,
       baseY: offset.y,
       moved: false,
-      slop: event.pointerType === "touch" ? TOUCH_CLICK_SLOP : CLICK_SLOP,
+      capturing: true,
+      handledByPointerUp: false,
+      slop: CLICK_SLOP,
     };
     setActive(true);
   };
 
   const onPointerMove = (event) => {
-    if (!active) return;
+    if (!drag.current.capturing || !active) return;
     const dx = event.clientX - drag.current.startX;
     const dy = event.clientY - drag.current.startY;
     if (Math.hypot(dx, dy) > drag.current.slop) drag.current.moved = true;
@@ -83,17 +103,33 @@ export function LifelinePhotoCard({
   };
 
   const onPointerUp = (event) => {
+    if (!drag.current.capturing) return;
     event.currentTarget.releasePointerCapture(event.pointerId);
+    drag.current.capturing = false;
     setActive(false);
     if (!drag.current.moved && !lightboxStart) {
+      drag.current.handledByPointerUp = true;
       setLightboxStart(measureCard());
     }
   };
 
   const onPointerCancel = (event) => {
+    if (!drag.current.capturing) return;
     event.currentTarget.releasePointerCapture(event.pointerId);
+    drag.current.capturing = false;
     setActive(false);
     setOffset({ x: drag.current.baseX, y: drag.current.baseY });
+  };
+
+  const onClick = (event) => {
+    if (drag.current.handledByPointerUp) {
+      drag.current.handledByPointerUp = false;
+      return;
+    }
+    if (!drag.current.moved && !lightboxStart) {
+      event.stopPropagation();
+      setLightboxStart(measureCard());
+    }
   };
 
   return (
@@ -102,20 +138,22 @@ export function LifelinePhotoCard({
         ref={cardRef}
         data-lifeline-interactive=""
         className={cn(
-          "group/photo pointer-events-auto cursor-grab touch-pan-y",
+          "group/photo pointer-events-auto touch-pan-y",
+          disableDrag ? "cursor-pointer" : "cursor-grab",
           active ? "z-50 cursor-grabbing" : "z-20 hover:z-40",
           lightboxStart && "invisible",
           className,
         )}
         style={{
           ...style,
-          width,
+          ...(width !== undefined ? { width } : {}),
           transform: `translate(${offset.x}px, ${offset.y}px) rotate(${rotate}deg)`,
         }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
+        onClick={onClick}
       >
         <div
           className={cn(

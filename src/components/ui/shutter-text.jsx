@@ -3,6 +3,20 @@
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+function buildWordGroups(text) {
+  let runningIndex = 0;
+  return text.split(" ").map((word, wordIdx, words) => {
+    const chars = word.split("").map((char) => {
+      const idx = runningIndex;
+      runningIndex += 1;
+      return { char, idx };
+    });
+    const hasTrailingSpace = wordIdx < words.length - 1;
+    const spaceIdx = hasTrailingSpace ? runningIndex++ : null;
+    return { word, chars, hasTrailingSpace, spaceIdx };
+  });
+}
+
 export default function ShutterText({
   text = "United Thamizhagam FC",
   trigger = "auto",
@@ -14,7 +28,7 @@ export default function ShutterText({
   const [animating, setAnimating] = useState(trigger === "auto");
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, amount: 0.5 });
-  const characters = text.split("");
+  const wordGroups = buildWordGroups(text);
 
   useEffect(() => {
     if (trigger !== "scroll") {
@@ -67,81 +81,113 @@ export default function ShutterText({
       <AnimatePresence mode="wait">
         {animating ? (
           <motion.span key={count} className="flex flex-wrap items-center justify-center">
-            {characters.map((char, i) => (
-              <span key={i} className="relative inline-block overflow-hidden px-[0.1vw]">
-                {/* Main Character */}
-                <motion.span
-                  initial={{ opacity: 0, filter: "blur(10px)" }}
-                  animate={{ opacity: 1, filter: "blur(0px)" }}
-                  transition={{ delay: i * 0.04 + 0.3, duration: 0.8 }}
-                  className={`inline-block font-heading font-extrabold leading-none tracking-tight ${textClassName}`}
-                >
-                  {char === " " ? "\u00A0" : char}
-                </motion.span>
+            {wordGroups.map((group, groupIdx) => (
+              <span key={`${group.word}-${groupIdx}`} className="inline-flex whitespace-nowrap">
+                {group.chars.map(({ char, idx }) => (
+                  <span key={idx} className="relative inline-block overflow-hidden px-[0.1vw]">
+                    {/* Main Character */}
+                    <motion.span
+                      initial={{ opacity: 0, filter: "blur(10px)" }}
+                      animate={{ opacity: 1, filter: "blur(0px)" }}
+                      transition={{ delay: idx * 0.04 + 0.3, duration: 0.8 }}
+                      className={`inline-block font-heading font-extrabold leading-none tracking-tight ${textClassName}`}
+                    >
+                      {char}
+                    </motion.span>
 
-                {/* Top Slice Layer */}
-                <motion.span
-                  aria-hidden="true"
-                  initial={{ x: "-100%", opacity: 0 }}
-                  animate={{ x: "100%", opacity: [0, 1, 0] }}
-                  transition={{
-                    duration: 0.7,
-                    delay: i * 0.04,
-                    ease: "easeInOut",
-                  }}
-                  className="pointer-events-none absolute inset-0 z-10 inline-block font-heading font-extrabold leading-none tracking-tight text-accent"
-                  style={{ clipPath: "polygon(0 0, 100% 0, 100% 35%, 0 35%)" }}
-                >
-                  {char === " " ? "\u00A0" : char}
-                </motion.span>
+                    {/* Top Slice Layer */}
+                    <motion.span
+                      aria-hidden="true"
+                      initial={{ x: "-100%", opacity: 0 }}
+                      animate={{ x: "100%", opacity: [0, 1, 0] }}
+                      transition={{
+                        duration: 0.7,
+                        delay: idx * 0.04,
+                        ease: "easeInOut",
+                      }}
+                      className="pointer-events-none absolute inset-0 z-10 inline-block font-heading font-extrabold leading-none tracking-tight text-accent"
+                      style={{ clipPath: "polygon(0 0, 100% 0, 100% 35%, 0 35%)" }}
+                    >
+                      {char}
+                    </motion.span>
 
-                {/* Middle Slice Layer */}
-                <motion.span
-                  aria-hidden="true"
-                  initial={{ x: "100%", opacity: 0 }}
-                  animate={{ x: "-100%", opacity: [0, 1, 0] }}
-                  transition={{
-                    duration: 0.7,
-                    delay: i * 0.04 + 0.1,
-                    ease: "easeInOut",
-                  }}
-                  className="pointer-events-none absolute inset-0 z-10 inline-block font-heading font-extrabold leading-none tracking-tight text-heading"
-                  style={{
-                    clipPath: "polygon(0 35%, 100% 35%, 100% 65%, 0 65%)",
-                  }}
-                >
-                  {char === " " ? "\u00A0" : char}
-                </motion.span>
+                    {/* Middle Slice Layer */}
+                    <motion.span
+                      aria-hidden="true"
+                      initial={{ x: "100%", opacity: 0 }}
+                      animate={{ x: "-100%", opacity: [0, 1, 0] }}
+                      transition={{
+                        duration: 0.7,
+                        delay: idx * 0.04 + 0.1,
+                        ease: "easeInOut",
+                      }}
+                      className="pointer-events-none absolute inset-0 z-10 inline-block font-heading font-extrabold leading-none tracking-tight text-heading"
+                      style={{
+                        clipPath: "polygon(0 35%, 100% 35%, 100% 65%, 0 65%)",
+                      }}
+                    >
+                      {char}
+                    </motion.span>
 
-                {/* Bottom Slice Layer */}
-                <motion.span
-                  aria-hidden="true"
-                  initial={{ x: "-100%", opacity: 0 }}
-                  animate={{ x: "100%", opacity: [0, 1, 0] }}
-                  transition={{
-                    duration: 0.7,
-                    delay: i * 0.04 + 0.2,
-                    ease: "easeInOut",
-                  }}
-                  className="pointer-events-none absolute inset-0 z-10 inline-block font-heading font-extrabold leading-none tracking-tight text-accent"
-                  style={{
-                    clipPath: "polygon(0 65%, 100% 65%, 100% 100%, 0 100%)",
-                  }}
-                >
-                  {char === " " ? "\u00A0" : char}
-                </motion.span>
+                    {/* Bottom Slice Layer */}
+                    <motion.span
+                      aria-hidden="true"
+                      initial={{ x: "-100%", opacity: 0 }}
+                      animate={{ x: "100%", opacity: [0, 1, 0] }}
+                      transition={{
+                        duration: 0.7,
+                        delay: idx * 0.04 + 0.2,
+                        ease: "easeInOut",
+                      }}
+                      className="pointer-events-none absolute inset-0 z-10 inline-block font-heading font-extrabold leading-none tracking-tight text-accent"
+                      style={{
+                        clipPath: "polygon(0 65%, 100% 65%, 100% 100%, 0 100%)",
+                      }}
+                    >
+                      {char}
+                    </motion.span>
+                  </span>
+                ))}
+                {group.hasTrailingSpace ? (
+                  <span
+                    key={group.spaceIdx}
+                    className="relative inline-block overflow-hidden px-[0.1vw]"
+                  >
+                    <span
+                      className={`inline-block font-heading font-extrabold leading-none tracking-tight ${textClassName}`}
+                    >
+                      {"\u00A0"}
+                    </span>
+                  </span>
+                ) : null}
               </span>
             ))}
           </motion.span>
         ) : (
           <span className="flex flex-wrap items-center justify-center">
-            {characters.map((char, i) => (
-              <span key={i} className="relative inline-block overflow-hidden px-[0.1vw]">
-                <span
-                  className={`inline-block font-heading font-extrabold leading-none tracking-tight ${textClassName}`}
-                >
-                  {char === " " ? "\u00A0" : char}
-                </span>
+            {wordGroups.map((group, groupIdx) => (
+              <span key={`${group.word}-${groupIdx}`} className="inline-flex whitespace-nowrap">
+                {group.chars.map(({ char, idx }) => (
+                  <span key={idx} className="relative inline-block overflow-hidden px-[0.1vw]">
+                    <span
+                      className={`inline-block font-heading font-extrabold leading-none tracking-tight ${textClassName}`}
+                    >
+                      {char}
+                    </span>
+                  </span>
+                ))}
+                {group.hasTrailingSpace ? (
+                  <span
+                    key={group.spaceIdx}
+                    className="relative inline-block overflow-hidden px-[0.1vw]"
+                  >
+                    <span
+                      className={`inline-block font-heading font-extrabold leading-none tracking-tight ${textClassName}`}
+                    >
+                      {"\u00A0"}
+                    </span>
+                  </span>
+                ) : null}
               </span>
             ))}
           </span>

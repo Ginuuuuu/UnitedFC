@@ -1,10 +1,9 @@
 import { ContactForm } from "@/components/contact/ContactForm";
 import { MembershipPricingSection } from "@/components/contact/MembershipPricingTable";
+import { JoinOnboardingStepper } from "@/components/join/JoinOnboardingStepper";
 import { MembershipFaqSection } from "@/components/join/MembershipFaqSection";
 import { EditorialPageHero } from "@/components/layout/EditorialPageHero";
 import { SectionTransitionPair } from "@/components/layout/SectionTransition";
-import { EnomotiaText } from "@/components/ui/EnomotiaText";
-import { RevealBlock } from "@/components/ui/MotionPrimitives";
 import { JOIN_MEMBERSHIP_DATA } from "@/data/join";
 
 export const metadata = {
@@ -17,7 +16,7 @@ export default function JoinPage() {
   const { onboardingSteps } = JOIN_MEMBERSHIP_DATA;
 
   return (
-    <main className="bg-background">
+    <main className="overflow-x-clip bg-background">
       <SectionTransitionPair
         firstSection={
           <EditorialPageHero
@@ -33,100 +32,110 @@ export default function JoinPage() {
         secondSection={<MembershipPricingSection />}
       />
 
-      {/* Pre-Launch Onboarding Steps */}
-      <section id="onboarding" className="scroll-mt-24 bg-background py-20 md:py-28">
-        <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
-          <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-6">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                PRE-LAUNCH ONBOARDING
-              </p>
-              <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-heading sm:text-5xl">
-                Four Steps From Tier Interest to Verified Ballot.
-              </h2>
-            </div>
+      {/* Interactive Pre-Launch Corporate Onboarding Stepper */}
+      <JoinOnboardingStepper steps={onboardingSteps} />
 
-            <p className="font-body text-sm leading-relaxed text-text sm:text-base lg:col-span-5 lg:col-start-8">
-              Provisional supporter sign-up records your tier preference without charging a single
-              rupee early — switching seamlessly to live membership activation once entity banking
-              and payment gateway onboarding complete.
-            </p>
-          </RevealBlock>
-
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {onboardingSteps.map((step, index) => (
-              <RevealBlock key={step.number} delay={index * 0.05} className="h-full">
-                <article className="flex h-full flex-col justify-between rounded-[6px] bg-surface p-6 sm:p-7">
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="font-sports text-4xl leading-none tracking-wider text-primary">
-                        {step.number}
-                      </span>
-                      <span className="rounded-[6px] bg-background px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-heading/85">
-                        {step.phase}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-5 font-subheading text-xl font-extrabold leading-snug text-heading sm:text-2xl">
-                      {step.title}
-                    </h3>
-                    <p className="mt-3 font-body text-sm leading-relaxed text-text">
-                      {step.description}
-                    </p>
-                  </div>
-
-                  <p className="mt-6 rounded-[6px] bg-background px-3.5 py-2.5 font-body text-xs leading-relaxed text-heading/85">
-                    <EnomotiaText text={step.note} />
-                  </p>
-                </article>
-              </RevealBlock>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Pre-Launch Sign-Up Registration */}
+      {/* Corporate Pre-Launch Sign-Up Registration */}
       <section
         id="join-registration"
-        className="scroll-mt-24 bg-primary py-20 text-on-primary md:py-28"
+        className="scroll-mt-24 bg-section py-14 text-heading lg:py-28"
       >
-        <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-12 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-14">
-          <RevealBlock className="lg:col-span-5">
-            <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
-              PRE-LAUNCH SIGN-UP UI
+        <div className="mx-auto grid w-full max-w-[var(--editorial-container-max)] grid-cols-1 items-start gap-6 px-[var(--editorial-padding-x)] lg:grid-cols-12 lg:gap-16">
+          {/* Compact Mobile Header & 3-Up Compliance Summary Strip (< lg) */}
+          <div className="lg:hidden">
+            <p className="font-accent text-lg italic tracking-tight text-focus-ring">
+              / Pre-Launch Sign-Up
             </p>
-            <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-on-primary sm:text-5xl">
-              Register Tier Interest Without Online Checkout.
+            <h2 className="mt-1.5 font-heading text-[1.75rem] font-extrabold leading-[1.08] tracking-tight">
+              <span className="block text-heading">Register Tier Interest Without</span>
+              <span className="block text-focus-ring">Online Checkout.</span>
             </h2>
-            <p className="mt-5 font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
+            <p className="mt-2.5 font-body text-xs leading-relaxed text-text">
+              Entity banking and gateway onboarding are underway. Record your selected tier now so
+              activation turns on seamlessly once live billing opens.
+            </p>
+
+            {/* 3-Up Fade-Up Compliance Summary Strip */}
+            <dl className="mt-4 grid grid-cols-3 divide-x divide-divider/60 rounded-2xl border border-background/80 bg-gradient-to-b from-background via-background/95 to-background/80 p-3 shadow-[0_14px_38px_rgba(34, 30, 30,0.06)]">
+              <div className="pr-2">
+                <dt className="font-subheading text-[9px] font-bold uppercase tracking-[0.08em] text-focus-ring">
+                  Billing Mode
+                </dt>
+                <dd className="mt-1 font-body text-[11px] font-semibold leading-tight text-heading">
+                  ₹0 Pre-Gateway
+                </dd>
+              </div>
+              <div className="px-2">
+                <dt className="font-subheading text-[9px] font-bold uppercase tracking-[0.08em] text-focus-ring">
+                  Tier Sync
+                </dt>
+                <dd className="mt-1 font-body text-[11px] font-semibold leading-tight text-heading">
+                  Auto-Fills Above
+                </dd>
+              </div>
+              <div className="pl-2">
+                <dt className="font-subheading text-[9px] font-bold uppercase tracking-[0.08em] text-focus-ring">
+                  Response
+                </dt>
+                <dd className="mt-1 font-body text-[11px] font-semibold leading-tight text-heading">
+                  24–48 HRS • Mon–Sat
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          {/* Desktop Sticky Header & Specification Strip (lg+) — Unchanged */}
+          <div className="hidden lg:sticky lg:top-[calc(var(--navbar-height)+2rem)] lg:col-span-5 lg:block">
+            <p className="font-accent text-2xl italic tracking-tight text-focus-ring sm:text-[1.75rem]">
+              / Pre-Launch Sign-Up
+            </p>
+            <h2 className="mt-2 font-heading text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl">
+              <span className="block text-heading">Register Tier Interest Without</span>
+              <span className="block text-focus-ring">Online Checkout.</span>
+            </h2>
+            <p className="mt-5 font-body text-sm leading-relaxed text-text sm:text-base">
               Real payment collection requires registered entity onboarding, club banking, and a
               verified merchant payment gateway — all in progress directly by the club. Rather than
               shipping a half-built checkout, this step records your selected tier cleanly so
               onboarding can switch on seamlessly once the gateway is active.
             </p>
 
-            <div className="mt-8 rounded-[6px] bg-background p-5 text-heading shadow-[0_10px_28px_rgba(34,30,30,0.06)] sm:p-6">
-              <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
-                ZERO PRE-GATEWAY BILLING
-              </p>
-              <p className="mt-2 font-body text-xs leading-relaxed text-heading/85 sm:text-sm">
-                Clicking Register on any tier above pre-fills your Membership dispatch. No card
-                details, UPI mandates, or advance fees are collected during pre-launch registration.
-              </p>
-            </div>
-          </RevealBlock>
+            {/* Hairline Compliance Specification Strip */}
+            <dl className="mt-8 divide-y divide-divider border-t border-b border-divider text-xs sm:text-sm">
+              <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <dt className="font-subheading font-bold uppercase tracking-[0.14em] text-text">
+                  Billing Mode
+                </dt>
+                <dd className="font-body font-semibold text-heading sm:text-right">
+                  Zero Pre-Gateway Charging
+                </dd>
+              </div>
+              <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <dt className="font-subheading font-bold uppercase tracking-[0.14em] text-text">
+                  Registration Flow
+                </dt>
+                <dd className="font-body font-semibold text-heading sm:text-right">
+                  Auto-Syncs Selected Tier Above
+                </dd>
+              </div>
+              <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <dt className="font-subheading font-bold uppercase tracking-[0.14em] text-text">
+                  Response Window
+                </dt>
+                <dd className="font-body font-semibold text-heading sm:text-right">
+                  24–48 HRS • Mon–Sat
+                </dd>
+              </div>
+            </dl>
+          </div>
 
           <div className="lg:col-span-7">
-            <RevealBlock delay={0.08}>
-              <div className="rounded-[6px] bg-background p-6 text-heading shadow-[0_10px_28px_rgba(34,30,30,0.06)] sm:p-8 md:p-10">
-                <ContactForm defaultTrack="Membership" />
-              </div>
-            </RevealBlock>
+            <ContactForm defaultTrack="Membership" />
           </div>
         </div>
       </section>
 
-      {/* Membership FAQs */}
+      {/* Corporate Membership FAQs */}
       <MembershipFaqSection />
     </main>
   );

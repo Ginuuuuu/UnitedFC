@@ -32,7 +32,7 @@ export function aggregateLifelinePeople(marker) {
 export function LifelinePeople({ people, allowWrap = false }) {
   return (
     <ul
-      className={`flex items-start gap-5 text-[11px] leading-[1.3] text-text/80 ${
+      className={`flex items-start gap-5 text-xs leading-[1.3] text-text/80 ${
         allowWrap ? "flex-wrap" : "flex-nowrap"
       }`}
     >
@@ -52,7 +52,7 @@ export function LifelinePeople({ people, allowWrap = false }) {
             />
           )}
           <span className="font-medium text-heading">{person.name}</span>
-          {person.role && <span className="text-[10px] text-text">{person.role}</span>}
+          {person.role && <span className="text-xs text-text">{person.role}</span>}
         </li>
       ))}
     </ul>

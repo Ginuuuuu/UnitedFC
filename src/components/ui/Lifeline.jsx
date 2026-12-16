@@ -31,29 +31,19 @@ export function Lifeline(props) {
     getServerBreakpointSnapshot,
   );
 
-  if (isMobile === null) {
-    return <div className="invisible h-full" aria-hidden="true" />;
-  }
-
-  if (isMobile) {
+  if (isMobile === false) {
     return (
       <LifelineFireworksProvider>
-        <div
-          className={
-            props.mode === "embed"
-              ? cn("lifeline-typeset h-full overflow-y-auto pt-5", props.className)
-              : "lifeline-typeset pt-5"
-          }
-        >
-          <LifelineVertical {...props} />
-        </div>
+        <LifelineDesktop {...props} className={cn("lifeline-typeset pt-5", props.className)} />
       </LifelineFireworksProvider>
     );
   }
 
   return (
     <LifelineFireworksProvider>
-      <LifelineDesktop {...props} className={cn("lifeline-typeset pt-5", props.className)} />
+      <div className={cn("lifeline-typeset pt-5 md:hidden", props.className)}>
+        <LifelineVertical {...props} />
+      </div>
     </LifelineFireworksProvider>
   );
 }

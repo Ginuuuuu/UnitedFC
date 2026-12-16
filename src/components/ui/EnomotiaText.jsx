@@ -15,8 +15,8 @@ export function EnomotiaText({ text, inverted = false, linkClassName }) {
   const resolvedLinkClassName =
     linkClassName ??
     (inverted
-      ? "font-semibold text-accent underline decoration-accent/65 underline-offset-4 transition-opacity hover:opacity-80 focus:outline-none"
-      : "font-semibold text-primary underline decoration-primary/45 underline-offset-4 transition-opacity hover:opacity-80 focus:outline-none");
+      ? "font-semibold text-accent underline decoration-accent/65 underline-offset-4 transition-opacity hover:opacity-80 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+      : "font-semibold text-primary underline decoration-primary/45 underline-offset-4 transition-opacity hover:opacity-80 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring");
 
   const parts = text.split(ENOMOTIA_SPLIT_REGEX);
 

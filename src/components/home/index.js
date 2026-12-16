@@ -1,6 +1,7 @@
 export { ClubEcosystemCanvas, ClubEcosystemMobileFlow } from "./ClubEcosystemSection";
 export { ClubVoicesSection } from "./ClubVoicesSection";
 export { HeroSection } from "./HeroSection";
+export { HomePathwaySquadStage } from "./HomePathwaySquadStage";
 export { JourneySection } from "./JourneySection";
 export { NewsApertureSection } from "./NewsApertureSection";
 export { ProductsSection } from "./ProductsSection";

@@ -49,7 +49,7 @@ export function ImagePlayer({
   const currentImage = useMemo(() => images[safeIndex], [images, safeIndex]);
 
   if (!images || images.length === 0) {
-    return <div className="text-accent">No images available</div>;
+    return <div className="text-text">No images available</div>;
   }
 
   if (renderImage) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Award, ShieldCheck, Sparkles, Users, Vote } from "lucide-react";
+import { ArrowLeft, ArrowRight, Award, ChevronDown, ShieldCheck, Users, Vote } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState } from "react";
 import { EnomotiaText } from "@/components/ui/EnomotiaText";
@@ -9,19 +9,10 @@ import { JOIN_MEMBERSHIP_DATA } from "@/data/join";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 
-/**
- * Strictly uses only the core United Thamizhagam FC palette tokens
- * (Warm Ivory bg-background, Warm Blush bg-section, Champagne bg-surface,
- * Deep Maroon bg-primary, Charcoal Ink bg-secondary / text-heading, Champagne Sand text-accent).
- */
-const OLD_PALETTE_FAQ_CONFIG = {
+const FAQ_SPECS = {
   "free-fan-access": {
     icon: Users,
     accentPill: "₹0 Forever • Open Entry",
-    dossierSurface: "bg-primary text-on-primary",
-    subpanelBg: "bg-secondary/35",
-    subpanelLabel: "text-accent",
-    ctaClass: "bg-background text-primary hover:bg-section",
     highlights: [
       { label: "Cost & Commitment", value: "Free Forever • ₹0 Fees" },
       { label: "Routine Polls", value: "Crest, Name & Kit Ideas" },
@@ -31,10 +22,6 @@ const OLD_PALETTE_FAQ_CONFIG = {
   "super-fan-ballot-rights": {
     icon: Vote,
     accentPill: "₹300/yr • Verified Ballot",
-    dossierSurface: "bg-secondary text-on-primary",
-    subpanelBg: "bg-background/10",
-    subpanelLabel: "text-accent",
-    ctaClass: "bg-primary text-on-primary hover:opacity-90",
     highlights: [
       { label: "Annual Tier Dues", value: "₹300 Billed Annually" },
       { label: "Governance Access", value: "Private Secret Ballot" },
@@ -44,10 +31,6 @@ const OLD_PALETTE_FAQ_CONFIG = {
   "member-repeat-cycle-rules": {
     icon: Award,
     accentPill: "Repeat Cycle vs Immediate",
-    dossierSurface: "bg-primary text-on-primary",
-    subpanelBg: "bg-secondary/35",
-    subpanelLabel: "text-accent",
-    ctaClass: "bg-background text-primary hover:bg-section",
     highlights: [
       { label: "Member Tier", value: "₹15,000 × 2 • Repeat Cycle" },
       { label: "Super Member", value: "₹50,000/yr • Immediate" },
@@ -57,14 +40,10 @@ const OLD_PALETTE_FAQ_CONFIG = {
   "zero-pre-gateway-charging": {
     icon: ShieldCheck,
     accentPill: "Checkout Off • ₹0 Charged",
-    dossierSurface: "bg-secondary text-on-primary",
-    subpanelBg: "bg-background/10",
-    subpanelLabel: "text-accent",
-    ctaClass: "bg-primary text-on-primary hover:opacity-90",
     highlights: [
       { label: "Online Billing", value: "Switched Off Pre-Launch" },
       { label: "Dependencies", value: "Entity, Bank & Gateway" },
-      { label: "Draft Status", value: "Pending ENOMOTIA Sign-Off" },
+      { label: "Draft Status", value: "Pending Club Entity Sign-Off" },
     ],
   },
 };
@@ -73,12 +52,23 @@ export function MembershipFaqSection() {
   const { faqs } = JOIN_MEMBERSHIP_DATA;
   const prefersReducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [mobileOpenIndex, setMobileOpenIndex] = useState(0);
   const tabRefs = useRef([]);
+  const panelRef = useRef(null);
 
   const activeFaq = faqs[activeIndex] ?? faqs[0];
-  const activeConfig =
-    OLD_PALETTE_FAQ_CONFIG[activeFaq.id] ?? OLD_PALETTE_FAQ_CONFIG["free-fan-access"];
+  const activeConfig = FAQ_SPECS[activeFaq.id] ?? FAQ_SPECS["free-fan-access"];
   const ActiveIcon = activeConfig.icon;
+
+  const handleSelectTab = (index) => {
+    setActiveIndex(index);
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      panelRef.current?.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    }
+  };
 
   const handleStep = (delta) => {
     setActiveIndex((prev) => (prev + delta + faqs.length) % faqs.length);
@@ -96,55 +86,160 @@ export function MembershipFaqSection() {
       nextIndex = faqs.length - 1;
     }
 
-    if (nextIndex === null) {
-      return;
-    }
-
+    if (nextIndex === null) return;
     event.preventDefault();
     setActiveIndex(nextIndex);
     tabRefs.current[nextIndex]?.focus();
   };
 
   return (
-    <section id="membership-faqs" className="scroll-mt-24 bg-background py-20 md:py-28">
-      <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)]">
-        {/* Editorial Header */}
-        <RevealBlock className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2.5 rounded-full bg-section px-4 py-1.5">
-              <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-              <span className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
-                MEMBERSHIP GOVERNANCE FAQ
-              </span>
-            </div>
+    <section id="membership-faqs" className="scroll-mt-24 bg-background py-14 lg:py-28">
+      {/* Compact Mobile Accordion FAQ Cards (< lg) */}
+      <div className="mx-auto w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)] lg:hidden">
+        <p className="font-accent text-lg italic tracking-tight text-focus-ring">
+          / Membership Governance FAQ
+        </p>
+        <h2 className="mt-1.5 font-heading text-[1.75rem] font-extrabold leading-[1.08] tracking-tight">
+          <span className="text-heading">Plain Answers on Access, </span>
+          <span className="text-focus-ring">Voting &amp; Billing.</span>
+        </h2>
 
-            <h2 className="mt-4 font-heading text-4xl font-extrabold leading-[1.06] tracking-tight text-heading sm:text-5xl">
-              Plain Answers on Access, Voting &amp; Billing.
+        <div className="mt-5 space-y-2.5">
+          {faqs.map((faq, index) => {
+            const isOpen = index === mobileOpenIndex;
+            const spec = FAQ_SPECS[faq.id] ?? FAQ_SPECS["free-fan-access"];
+            const SpecIcon = spec.icon;
+
+            return (
+              <div
+                key={faq.id}
+                className={cn(
+                  "overflow-hidden rounded-2xl border transition-all duration-200",
+                  isOpen
+                    ? "border-divider/80 bg-gradient-to-b from-section via-section/45 to-background shadow-[0_14px_38px_rgba(34, 30, 30,0.06)]"
+                    : "border-divider/55 bg-background shadow-[0_6px_18px_rgba(34, 30, 30,0.03)]",
+                )}
+              >
+                <button
+                  type="button"
+                  id={`mobile-faq-trigger-${faq.id}`}
+                  aria-expanded={isOpen}
+                  aria-controls={`mobile-faq-content-${faq.id}`}
+                  onClick={() => setMobileOpenIndex((prev) => (prev === index ? -1 : index))}
+                  className="flex min-h-[52px] w-full cursor-pointer items-start gap-3 px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring"
+                >
+                  <span
+                    className={cn(
+                      "mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl text-xs font-bold transition-colors",
+                      isOpen ? "bg-primary text-on-primary" : "bg-section text-focus-ring",
+                    )}
+                  >
+                    <SpecIcon size={14} aria-hidden="true" />
+                  </span>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <span className="font-subheading text-[10px] font-bold uppercase tracking-[0.12em] text-focus-ring">
+                        {faq.number} • {faq.topic}
+                      </span>
+                    </div>
+                    <h3 className="mt-1 font-heading text-sm font-extrabold leading-snug text-heading">
+                      {faq.question}
+                    </h3>
+                  </div>
+
+                  <ChevronDown
+                    size={18}
+                    aria-hidden="true"
+                    className={cn(
+                      "mt-1 shrink-0 text-text transition-transform duration-200",
+                      isOpen && "rotate-180 text-heading",
+                    )}
+                  />
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen ? (
+                    <motion.div
+                      id={`mobile-faq-content-${faq.id}`}
+                      role="region"
+                      aria-labelledby={`mobile-faq-trigger-${faq.id}`}
+                      initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="border-t border-divider/60 px-4 pt-3 pb-4">
+                        <p className="font-body text-xs leading-relaxed text-text [&_a]:font-semibold [&_a]:text-heading [&_a]:underline [&_a]:decoration-divider [&_a]:underline-offset-4">
+                          <EnomotiaText text={faq.answer} />
+                        </p>
+
+                        <dl className="mt-3 divide-y divide-divider/60 rounded-xl bg-background/90 px-3 py-1">
+                          {spec.highlights.map((item) => (
+                            <div
+                              key={item.label}
+                              className="flex items-baseline justify-between gap-3 py-2"
+                            >
+                              <dt className="font-subheading text-[9.5px] font-bold uppercase tracking-[0.1em] text-text">
+                                {item.label}
+                              </dt>
+                              <dd className="text-right font-subheading text-[11px] font-bold text-heading">
+                                {item.value}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-5">
+          <a
+            href="#join-registration"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-subheading text-xs font-bold uppercase tracking-[0.14em] text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-focus-ring"
+          >
+            <span>Register Tier Intent</span>
+            <ArrowRight size={14} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      {/* Desktop Split Layout (lg+) — Unchanged */}
+      <div className="mx-auto hidden w-full max-w-[var(--editorial-container-max)] px-[var(--editorial-padding-x)] lg:block">
+        {/* Top Corporate Editorial Header */}
+        <RevealBlock className="grid grid-cols-1 items-end gap-8 border-b border-divider pb-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <p className="font-accent text-2xl italic tracking-tight text-focus-ring sm:text-[1.75rem]">
+              / Membership Governance FAQ
+            </p>
+            <h2 className="mt-2 font-heading text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl">
+              <span className="text-heading">Plain Answers on Access, </span>
+              <span className="text-focus-ring">Voting &amp; Billing.</span>
             </h2>
           </div>
 
-          <div className="lg:col-span-5">
-            <p className="font-body text-sm leading-relaxed text-text sm:text-base">
-              Select any supporter question below to inspect Fan entry access, ₹300 Super Fan ballot
-              rights, Member repeat-cycle election eligibility, and zero pre-gateway billing rules.
-            </p>
-          </div>
+          <p className="font-body text-sm leading-relaxed text-text sm:text-base lg:col-span-5">
+            Select any supporter question below to inspect Fan entry access, ₹300 Super Fan ballot
+            rights, Member repeat-cycle election eligibility, and zero pre-gateway billing rules.
+          </p>
         </RevealBlock>
 
-        {/* Interactive Split Spotlight Architecture */}
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
-          {/* Left Column: Old-Palette Interactive Question Selector Stack */}
+        {/* Corporate Split: Left Hairline Selector Index + Right Executive Answer Dossier */}
+        <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* Left Column: Hairline Question Index */}
           <div
             role="tablist"
             aria-label="Membership governance frequently asked questions"
-            className="flex flex-col justify-between gap-3.5 lg:col-span-5"
+            className="divide-y divide-divider border-b border-divider lg:col-span-5"
           >
             {faqs.map((faq, index) => {
               const isSelected = index === activeIndex;
-              const config =
-                OLD_PALETTE_FAQ_CONFIG[faq.id] ?? OLD_PALETTE_FAQ_CONFIG["free-fan-access"];
-              const Icon = config.icon;
-
               return (
                 <button
                   key={faq.id}
@@ -157,174 +252,133 @@ export function MembershipFaqSection() {
                   aria-selected={isSelected}
                   aria-controls={`faq-stage-${faq.id}`}
                   tabIndex={isSelected ? 0 : -1}
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => handleSelectTab(index)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={cn(
-                    "group flex w-full cursor-pointer items-start justify-between gap-4 rounded-[6px] p-5 text-left transition-all duration-200 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                    isSelected
-                      ? "bg-primary text-on-primary shadow-[0_18px_42px_rgba(102,20,42,0.2)]"
-                      : "bg-section text-heading hover:bg-surface",
-                  )}
+                  className="group flex w-full cursor-pointer items-start gap-4 py-5 text-left transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 >
-                  <div className="flex items-start gap-4">
+                  <div className="mt-1 flex items-center gap-2.5 shrink-0">
                     <span
                       className={cn(
-                        "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] font-sports text-xl leading-none tracking-wider transition-colors",
-                        isSelected
-                          ? "bg-background text-primary"
-                          : "bg-surface text-primary group-hover:bg-background",
+                        "font-subheading text-xs font-bold tabular-nums transition-colors",
+                        isSelected ? "text-focus-ring" : "text-muted group-hover:text-maroon",
                       )}
                     >
                       {faq.number}
                     </span>
-
-                    <div className="min-w-0">
-                      <span
-                        className={cn(
-                          "inline-block rounded-[6px] px-2.5 py-0.5 font-subheading text-[10px] font-bold uppercase tracking-[0.14em]",
-                          isSelected
-                            ? "bg-background/15 text-accent"
-                            : "bg-background text-primary",
-                        )}
-                      >
-                        {faq.topic}
-                      </span>
-
-                      <h3
-                        className={cn(
-                          "mt-2 font-subheading text-base font-extrabold leading-snug sm:text-lg",
-                          isSelected ? "text-on-primary" : "text-heading",
-                        )}
-                      >
-                        {faq.question}
-                      </h3>
-                    </div>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "h-px transition-all duration-300",
+                        isSelected
+                          ? "w-6 bg-focus-ring"
+                          : "w-3 bg-divider group-hover:w-5 group-hover:bg-maroon",
+                      )}
+                    />
                   </div>
 
-                  <Icon
-                    size={18}
-                    aria-hidden="true"
-                    className={cn(
-                      "mt-1 shrink-0 transition-transform duration-200",
-                      isSelected
-                        ? "scale-110 text-accent"
-                        : "text-primary/65 group-hover:scale-105 group-hover:text-primary",
-                    )}
-                  />
+                  <div className="min-w-0 flex-1">
+                    <p
+                      className={cn(
+                        "font-subheading text-[10px] font-bold uppercase tracking-[0.14em]",
+                        isSelected ? "text-focus-ring" : "text-muted",
+                      )}
+                    >
+                      {faq.topic}
+                    </p>
+                    <h3
+                      className={cn(
+                        "mt-1 font-heading text-base font-extrabold leading-snug transition-colors sm:text-lg",
+                        isSelected ? "text-heading" : "text-text/75 group-hover:text-maroon",
+                      )}
+                    >
+                      {faq.question}
+                    </h3>
+                  </div>
                 </button>
               );
             })}
           </div>
 
-          {/* Right Column: Editorial Answer Spotlight Card */}
-          <div className="flex flex-col lg:col-span-7">
+          {/* Right Column: Clean Corporate Answer Dossier */}
+          <div className="lg:col-span-7">
             <div
+              ref={panelRef}
               id={`faq-stage-${activeFaq.id}`}
               role="tabpanel"
               aria-labelledby={`faq-tab-${activeFaq.id}`}
-              className={cn(
-                "flex h-full flex-col justify-between rounded-[6px] p-7 shadow-[0_22px_52px_rgba(34,30,30,0.16)] transition-colors duration-300 sm:p-9",
-                activeConfig.dossierSurface,
-              )}
+              className="scroll-mt-24 rounded-2xl border-0 bg-gradient-to-b from-section via-section/90 to-transparent p-6 shadow-none sm:p-9"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={activeFaq.id}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex flex-1 flex-col justify-between"
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-center gap-2.5">
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-[6px] bg-background/15 text-accent">
-                          <ActiveIcon size={18} aria-hidden="true" />
-                        </span>
-                        <span className="font-subheading text-xs font-bold uppercase tracking-[0.18em] text-accent">
-                          FAQ {activeFaq.number} &bull; {activeFaq.topic}
-                        </span>
-                      </div>
-
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-background/15 px-3.5 py-1 font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-on-primary">
-                        <Sparkles size={12} className="text-accent" aria-hidden="true" />
-                        <span>{activeConfig.accentPill}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-divider pb-4">
+                    <div className="flex items-center gap-2.5">
+                      <ActiveIcon size={16} className="text-focus-ring" aria-hidden="true" />
+                      <span className="font-subheading text-xs font-bold uppercase tracking-[0.16em] text-focus-ring">
+                        FAQ {activeFaq.number} • {activeFaq.topic}
                       </span>
                     </div>
 
-                    <h3 className="mt-6 font-heading text-2xl font-extrabold leading-tight text-on-primary sm:text-3xl">
-                      {activeFaq.question}
-                    </h3>
-
-                    <div className={cn("mt-6 rounded-[6px] p-5 sm:p-6", activeConfig.subpanelBg)}>
-                      <p className="font-body text-sm leading-relaxed text-on-primary/95 sm:text-base [&_a]:text-accent [&_a]:underline [&_a]:decoration-accent/80 [&_a]:underline-offset-4">
-                        <EnomotiaText text={activeFaq.answer} />
-                      </p>
-                    </div>
-
-                    {/* 3 Structured At-a-Glance Spec Pills */}
-                    <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                      {activeConfig.highlights.map((item) => (
-                        <div
-                          key={item.label}
-                          className={cn("rounded-[6px] p-3.5", activeConfig.subpanelBg)}
-                        >
-                          <dt
-                            className={cn(
-                              "font-subheading text-[10px] font-bold uppercase tracking-[0.16em]",
-                              activeConfig.subpanelLabel,
-                            )}
-                          >
-                            {item.label}
-                          </dt>
-                          <dd className="mt-1 font-subheading text-xs font-bold text-on-primary sm:text-sm">
-                            {item.value}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
+                    <span className="font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-heading">
+                      {activeConfig.accentPill}
+                    </span>
                   </div>
 
-                  {/* Interactive Prev/Next Question Navigation & Action */}
-                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <h3 className="mt-5 font-heading text-2xl font-extrabold leading-snug text-heading sm:text-3xl">
+                    {activeFaq.question}
+                  </h3>
+
+                  <p className="mt-4 font-body text-sm leading-relaxed text-text sm:text-base [&_a]:font-semibold [&_a]:text-heading [&_a]:underline [&_a]:decoration-divider [&_a]:underline-offset-4 hover:[&_a]:text-maroon">
+                    <EnomotiaText text={activeFaq.answer} />
+                  </p>
+
+                  {/* Hairline-Divided 3-Column Spec Summary */}
+                  <dl className="mt-7 grid grid-cols-1 divide-y divide-divider border-t border-b border-divider sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                    {activeConfig.highlights.map((item) => (
+                      <div key={item.label} className="py-3.5 sm:px-4 first:sm:pl-0 last:sm:pr-0">
+                        <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-text">
+                          {item.label}
+                        </dt>
+                        <dd className="mt-1 font-subheading text-xs font-bold text-heading sm:text-sm">
+                          {item.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  {/* Controls Bar */}
+                  <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => handleStep(-1)}
                         aria-label="Previous FAQ"
-                        className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-background/15 text-on-primary transition-colors hover:bg-background/25 focus:outline-none focus-visible:outline-2 focus-visible:outline-accent"
+                        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-0 bg-surface/75 text-heading shadow-none transition-colors hover:bg-primary-hover hover:text-on-primary focus-visible:outline-2 focus-visible:outline-focus-ring"
                       >
-                        <ArrowLeft size={16} aria-hidden="true" />
+                        <ArrowLeft size={15} aria-hidden="true" />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleStep(1)}
                         aria-label="Next FAQ"
-                        className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-background/15 text-on-primary transition-colors hover:bg-background/25 focus:outline-none focus-visible:outline-2 focus-visible:outline-accent"
+                        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-0 bg-surface/75 text-heading shadow-none transition-colors hover:bg-primary-hover hover:text-on-primary focus-visible:outline-2 focus-visible:outline-focus-ring"
                       >
-                        <ArrowRight size={16} aria-hidden="true" />
+                        <ArrowRight size={15} aria-hidden="true" />
                       </button>
-
-                      <div className="ml-2 flex items-center gap-1.5" aria-hidden="true">
-                        {faqs.map((item, idx) => (
-                          <span
-                            key={item.id}
-                            className={cn(
-                              "h-2 rounded-full transition-all duration-200",
-                              idx === activeIndex ? "w-6 bg-accent" : "w-2 bg-on-primary/35",
-                            )}
-                          />
-                        ))}
-                      </div>
+                      <span className="ml-2 font-subheading text-xs font-bold tabular-nums text-muted">
+                        {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                        {String(faqs.length).padStart(2, "0")}
+                      </span>
                     </div>
 
                     <a
                       href="#join-registration"
-                      className={cn(
-                        "inline-flex items-center gap-2 whitespace-nowrap rounded-full px-6 py-3 font-subheading text-xs font-bold uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-accent",
-                        activeConfig.ctaClass,
-                      )}
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-3 font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-focus-ring sm:w-auto"
                     >
                       <span>Register Tier Intent</span>
                       <ArrowRight size={14} aria-hidden="true" />

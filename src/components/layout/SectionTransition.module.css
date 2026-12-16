@@ -14,6 +14,16 @@
   overflow: hidden;
 }
 
+@media (max-height: 520px) {
+  .firstSectionWrapper {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+}
+
 .secondSectionWrapper {
   position: relative;
   z-index: 20;

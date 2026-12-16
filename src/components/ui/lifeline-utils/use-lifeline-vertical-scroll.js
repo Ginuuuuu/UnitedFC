@@ -3,6 +3,15 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { clamp } from "./lifeline-utils";
 
+function isDocumentScrollElement(node) {
+  return (
+    !node ||
+    node === document.scrollingElement ||
+    node === document.documentElement ||
+    node === document.body
+  );
+}
+
 function getScrollParent(element) {
   let node = element?.parentElement ?? null;
 
@@ -60,7 +69,7 @@ export function useLifelineVerticalScroll(markerCount, options = {}) {
 
   const applyScroll = useCallback((value) => {
     const scrollParent = scrollParentRef.current;
-    if (!scrollParent) return;
+    if (!isEmbedRef.current || isDocumentScrollElement(scrollParent)) return;
 
     scrollParent.scrollTop = clamp(value, 0, maxScrollRef.current);
   }, []);
@@ -90,12 +99,13 @@ export function useLifelineVerticalScroll(markerCount, options = {}) {
   }, [markerCount]);
 
   useLayoutEffect(() => {
-    const max = measureLayout();
+    measureLayout();
     const scrollParent = scrollParentRef.current;
-    if (!scrollParent) return;
 
     if (!initialized.current) {
-      scrollParent.scrollTop = introSkippedRef.current && !isEmbedRef.current ? max : 0;
+      if (isEmbedRef.current && !isDocumentScrollElement(scrollParent)) {
+        scrollParent.scrollTop = 0;
+      }
       initialized.current = true;
     }
 
@@ -188,7 +198,11 @@ export function useLifelineVerticalScroll(markerCount, options = {}) {
       const scrollParent = scrollParentRef.current;
       if (!scrollParent) return;
 
-      if (!(introAnimatingRef.current && introStartedRef.current)) {
+      if (
+        isEmbedRef.current &&
+        !isDocumentScrollElement(scrollParent) &&
+        !(introAnimatingRef.current && introStartedRef.current)
+      ) {
         scrollParent.scrollTop = clamp(scrollParent.scrollTop, 0, maxScrollRef.current);
       }
 
@@ -225,16 +239,21 @@ export function useLifelineVerticalScroll(markerCount, options = {}) {
 
     const scrollParent = getScrollParent(section);
     scrollParentRef.current = scrollParent;
+    const shouldInterceptScroll = isEmbedRef.current && !isDocumentScrollElement(scrollParent);
 
-    scrollParent?.addEventListener("wheel", preventScroll, { passive: false });
-    scrollParent?.addEventListener("touchmove", preventScroll, { passive: false });
+    if (shouldInterceptScroll) {
+      scrollParent.addEventListener("wheel", preventScroll, { passive: false });
+      scrollParent.addEventListener("touchmove", preventScroll, { passive: false });
+    }
 
     return () => {
       cancelAnimationFrame(frameId);
       resizeObserver?.disconnect();
       window.removeEventListener("resize", scheduleMeasure);
-      scrollParent?.removeEventListener("wheel", preventScroll);
-      scrollParent?.removeEventListener("touchmove", preventScroll);
+      if (shouldInterceptScroll) {
+        scrollParent.removeEventListener("wheel", preventScroll);
+        scrollParent.removeEventListener("touchmove", preventScroll);
+      }
       initialized.current = false;
     };
   }, [markerCount, measureLayout]);

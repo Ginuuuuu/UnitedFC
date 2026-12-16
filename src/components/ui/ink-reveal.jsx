@@ -181,6 +181,19 @@ export default function InkReveal({
     [brushSize, maxStamps, rVary, startLoop],
   );
 
+  const handlePointerDown = useCallback(
+    (e) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      lastPosRef.current = { x, y };
+      addStamp(x, y);
+    },
+    [addStamp],
+  );
+
   const handlePointerMove = useCallback(
     (e) => {
       const canvas = canvasRef.current;
@@ -218,10 +231,13 @@ export default function InkReveal({
   return (
     <canvas
       ref={canvasRef}
+      onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerLeave}
+      onPointerCancel={handlePointerLeave}
       onPointerLeave={handlePointerLeave}
       aria-hidden="true"
-      className={`block h-full w-full touch-none ${className}`}
+      className={`block h-full w-full touch-pan-y ${className}`}
       style={style}
     />
   );

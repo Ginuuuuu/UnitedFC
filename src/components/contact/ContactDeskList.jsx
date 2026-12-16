@@ -33,19 +33,21 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
 
   return (
     <div>
-      <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-accent">
-        {desks.eyebrow}
+      <p className="font-accent text-2xl italic tracking-tight text-focus-ring sm:text-[1.75rem]">
+        / Direct Club Routing
       </p>
-      <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-on-primary sm:text-4xl lg:text-5xl">
-        {desks.title}
+      <h2 className="mt-2 font-heading text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl">
+        <span className="block text-heading">Four Desks. Clear Scope</span>
+        <span className="block text-focus-ring">Before You Write.</span>
       </h2>
       {desks.subtitle ? (
-        <p className="mt-4 max-w-2xl font-body text-sm leading-relaxed text-on-primary/85 sm:text-base">
+        <p className="mt-4 max-w-2xl font-body text-sm leading-relaxed text-text sm:text-base">
           {desks.subtitle}
         </p>
       ) : null}
 
-      <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+      {/* Corporate Hairline Interactive Routing Rows */}
+      <div className="mt-8 divide-y divide-divider border-t border-b border-divider">
         {desks.items.map((item) => {
           const isActive = activeTrack === item.routeValue;
 
@@ -56,89 +58,81 @@ export function ContactDeskList({ desks = CONTACT_DATA.desks }) {
               onClick={() => selectDesk(item.routeValue)}
               aria-pressed={isActive}
               className={cn(
-                "group flex h-full cursor-pointer flex-col justify-between rounded-[6px] p-5 text-left transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background sm:p-6",
-                isActive
-                  ? "bg-background text-heading shadow-[0_18px_44px_rgba(34,30,30,0.28)]"
-                  : "bg-surface text-heading hover:bg-background",
+                "group grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2.5 px-3 py-5 text-left transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:gap-4 sm:px-4 md:grid-cols-[5rem_minmax(0,1fr)_auto]",
+                isActive ? "bg-background" : "bg-transparent hover:bg-background/60",
               )}
             >
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-sports text-2xl leading-none tracking-wider text-primary">
-                    {item.code}
-                  </span>
+              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 pt-0.5 sm:block">
+                <span
+                  className={cn(
+                    "block font-subheading text-xs font-extrabold uppercase tracking-[0.14em]",
+                    isActive ? "text-maroon" : "text-focus-ring group-hover:text-maroon",
+                  )}
+                >
+                  {item.code}
+                </span>
+                <span className="block font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-muted sm:mt-1">
+                  {item.sla}
+                </span>
+              </div>
 
-                  <span
-                    className={cn(
-                      "inline-flex items-center gap-1 rounded-[6px] px-2.5 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.14em]",
-                      isActive ? "bg-primary text-on-primary" : "bg-background text-primary",
-                    )}
-                  >
-                    {isActive ? (
-                      <>
-                        <Check size={11} strokeWidth={2.5} aria-hidden="true" />
-                        <span>Active</span>
-                      </>
-                    ) : (
-                      <span>Select</span>
-                    )}
+              <div className="col-span-2 row-start-2 min-w-0 sm:col-span-1 sm:col-start-2 sm:row-start-1">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h3 className="font-heading text-lg font-extrabold text-heading transition-colors group-hover:text-maroon sm:text-xl">
+                    {item.title}
+                  </h3>
+                  <span className="break-all font-body text-xs font-semibold text-focus-ring sm:break-normal">
+                    {item.email}
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-subheading text-xl font-extrabold text-heading transition-colors group-hover:text-primary sm:text-2xl">
-                  {item.title}
-                </h3>
-
-                <p className="mt-1 break-all font-body text-xs font-semibold text-primary">
-                  {item.email}
+                <p className="mt-1.5 font-body text-xs leading-relaxed text-text sm:text-sm">
+                  {item.explanation}
                 </p>
 
-                <p className="mt-3 font-body text-sm leading-relaxed text-text">
-                  {item.explanation}
+                <p className="mt-2 font-body text-xs font-semibold text-heading/80">
+                  <span className="mr-1.5 font-subheading text-[10px] uppercase tracking-[0.14em] text-muted">
+                    Scope:
+                  </span>
+                  {item.scope}
                 </p>
               </div>
 
-              <dl
+              <span
                 className={cn(
-                  "mt-5 space-y-2.5 rounded-[6px] p-3.5",
-                  isActive ? "bg-section" : "bg-background",
+                  "col-start-2 row-start-1 mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 font-subheading text-[10px] font-bold uppercase tracking-[0.12em] sm:col-start-3 sm:mt-1",
+                  isActive
+                    ? "bg-primary text-on-primary"
+                    : "border border-divider bg-background text-text group-hover:border-maroon group-hover:text-maroon",
                 )}
               >
-                <div>
-                  <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-                    Response SLA
-                  </dt>
-                  <dd className="mt-0.5 font-body text-xs font-semibold text-heading">
-                    {item.sla}
-                  </dd>
-                </div>
-
-                <div>
-                  <dt className="font-subheading text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-                    Routing Scope
-                  </dt>
-                  <dd className="mt-0.5 font-body text-xs leading-relaxed text-text">
-                    {item.scope}
-                  </dd>
-                </div>
-              </dl>
+                {isActive ? (
+                  <>
+                    <Check size={11} strokeWidth={2.5} aria-hidden="true" />
+                    <span>Selected</span>
+                  </>
+                ) : (
+                  <span>Select</span>
+                )}
+              </span>
             </button>
           );
         })}
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
         <Link
           href={ROUTES.JOIN}
-          className="inline-flex items-center gap-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-accent transition-colors hover:text-on-primary"
+          className="inline-flex min-h-[44px] items-center gap-2 py-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-heading underline decoration-divider underline-offset-4 transition-colors hover:text-maroon hover:decoration-maroon"
         >
-          <span>Membership</span>
+          <span>Explore Membership Tiers</span>
           <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
 
         {activeDesk ? (
-          <p className="font-body text-xs font-medium text-on-primary/85">
-            {activeDesk.routingNote} ({activeDesk.email})
+          <p className="break-words font-body text-xs font-medium text-text">
+            {activeDesk.routingNote} (
+            <span className="break-all sm:break-normal">{activeDesk.email}</span>)
           </p>
         ) : null}
       </div>

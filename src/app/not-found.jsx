@@ -9,13 +9,13 @@ export const metadata = {
 
 export default function NotFoundPage() {
   return (
-    <main className="flex min-h-[100svh] items-center bg-background pt-[var(--navbar-height)]">
-      <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)] py-20">
+    <main className="flex min-h-[calc(100svh-var(--navbar-height))] items-center overflow-x-clip bg-background">
+      <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--section-padding-x)] py-12 pb-28 sm:py-20">
         <p className="font-subheading text-xs font-bold uppercase tracking-[0.22em] text-primary">
           STATUS 404 • VAR CHECK COMPLETE
         </p>
 
-        <h1 className="mt-4 font-heading text-[clamp(3.25rem,9vw,7.5rem)] font-extrabold uppercase leading-[0.88] tracking-tight text-heading">
+        <h1 className="mt-4 font-heading text-[clamp(2.25rem,8vw,7.5rem)] font-extrabold uppercase leading-[0.88] tracking-tight text-heading">
           WAY OFFSIDE.
         </h1>
 
@@ -27,7 +27,7 @@ export default function NotFoundPage() {
         <div className="mt-10 flex flex-wrap items-center gap-6">
           <Link
             href={ROUTES.HOME}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-opacity hover:opacity-90 focus:outline-none sm:text-sm"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-subheading text-xs font-semibold uppercase tracking-[0.18em] text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring sm:text-sm"
           >
             <span>Back to Home</span>
             <ArrowRight size={15} className="text-accent" aria-hidden="true" />
@@ -35,7 +35,7 @@ export default function NotFoundPage() {
 
           <Link
             href={ROUTES.DIVUP}
-            className="font-subheading text-sm font-bold uppercase tracking-[0.14em] text-primary transition-opacity hover:opacity-80 focus:outline-none"
+            className="inline-flex min-h-[44px] items-center py-2 font-subheading text-sm font-bold uppercase tracking-[0.14em] text-primary transition-opacity hover:text-maroon hover:opacity-80 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             View DIVUP →
           </Link>

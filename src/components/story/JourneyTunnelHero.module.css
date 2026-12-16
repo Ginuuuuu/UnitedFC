@@ -81,3 +81,23 @@
   gap: 0.35rem;
   pointer-events: none;
 }
+
+@media (max-width: 767.98px) {
+  .centerCopy {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding-top: var(--navbar-height);
+    padding-bottom: 4.5rem;
+  }
+
+  .heroTitle {
+    font-size: clamp(1.85rem, 8.8vw, 2.5rem);
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .scrollPrompt {
+    bottom: 1.25rem;
+  }
+}
